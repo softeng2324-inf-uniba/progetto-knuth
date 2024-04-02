@@ -1,5 +1,5 @@
-###Ispiratore Nome Gruppo : 
-#Knuth
+### *Ispiratore Nome Gruppo :* 
+# Knuth
 
 ***Donald Ervin Knuth*** è un informatico statunitense, vincitore di numerosi premi fra cui il *Turing Award*. 
 Il contributo che ha motivato il riconoscimento di Knuth è stato *analisi degli algoritmi* e *disegno dei linguaggi di programmazione*.
