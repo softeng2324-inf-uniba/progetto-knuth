@@ -8,12 +8,39 @@ import java.util.Set;
 public class Comandi 
 {
     private boolean partitaInCorso;
-    private Tavoliere tavoliere = new Tavoliere();
+    protected Tavoliere tavoliere_partita = new Tavoliere();
 
     private boolean scelta;
     private Set<String> yesAlias;
     private Set<String> noAlias;
     private String s;
+
+    public void setPartitaInCorso(boolean partitaInCorso) {
+        this.partitaInCorso = partitaInCorso;
+    }
+   
+    //funzioni per il comando gioca
+    public void gioca()
+    {
+        boolean isRosso = true;
+        if(partitaInCorso)
+            System.out.println("Una partita e' gia' in corso, impossibile avviarne una nuova");
+        else
+        {
+            partitaInCorso = true;
+            tavoliere_partita = new Tavoliere();
+            
+            tavoliere_partita.tavoliere[0][6].pedina = new Pedina(isRosso);
+            tavoliere_partita.tavoliere[0][6].setPedina_presente(true);
+            tavoliere_partita.tavoliere[6][0].pedina = new Pedina(!isRosso);
+            tavoliere_partita.tavoliere[0][6].setPedina_presente(true);
+            tavoliere_partita.tavoliere[0][0].pedina = new Pedina(isRosso);
+            tavoliere_partita.tavoliere[0][6].setPedina_presente(true);
+            tavoliere_partita.tavoliere[6][6].pedina = new Pedina(!isRosso);
+            tavoliere_partita.tavoliere[0][6].setPedina_presente(true);
+            
+        }
+    }
     
     //Funzioni per comando /esci
     public String getS()
@@ -87,5 +114,8 @@ public class Comandi
         {
             System.out.println("Non puoi uscire da una partita mai iniziata. ");
         }
+        partitaInCorso = false;
     }
+
 }
+
