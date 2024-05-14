@@ -23,7 +23,7 @@ public class Pedina {
      *
      * @param isRosso
      */
-    public Pedina(boolean isRosso) {
+    public Pedina(final boolean isRosso) {
         if (isRosso) {
             this.colore = Colore.rosso;
         } else {
