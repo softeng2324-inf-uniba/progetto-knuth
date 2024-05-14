@@ -15,33 +15,33 @@ public class Caselle {
     public void setPedina(final Pedina pedinainput) {
         this.pedina = pedinainput;
     }
-
+    
     public boolean isPedinapresente() {
         return pedinapresente;
     }
-
+    
     public int getRiga() {
         return riga;
     }
-
+    
     public char getColonna() {
         return colonna;
     }
-
+    
     public void setPedinapresente(final boolean pedinapresenteinput) {
         this.pedinapresente = pedinapresenteinput;
     }
-
+    
     public void setRiga(final int rigainput) {
         this.riga = rigainput;
     }
-
+    
     public void setColonna(final char colonnainput) {
         this.colonna = colonnainput;
     }
-
+    
     public Caselle(final int rigainput,final char colonnainput) {
         this.riga = rigainput;
         this.colonna = colonnainput;
-    }
+    }
 }
