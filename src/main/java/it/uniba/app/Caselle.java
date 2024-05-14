@@ -43,5 +43,5 @@ public class Caselle {
     public Caselle(final int rigainput,final char colonnainput) {
         this.riga = rigainput;
         this.colonna = colonnainput;
-    }
+    }
 }
