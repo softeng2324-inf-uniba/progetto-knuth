@@ -10,11 +10,11 @@ public class Pedina {
      */
     public enum Colore {
         /**
-         * Il colore di una delle pedine può essere rosso.
+         * Il colore di una delle pedine è essere rosso.
          */
         rosso,
         /**
-         * Il colore di una delle pedine può essere blu.
+         * Il colore di una delle pedine è essere blu.
          */
         blu
     }
@@ -25,12 +25,9 @@ public class Pedina {
      * @param isRosso
      */
     public Pedina(boolean isRosso) {
-        if (isRosso)
-        {
+        if (isRosso){
             this.colore = Colore.rosso;
-        }
-        else
-        {
+        } else{
             this.colore = Colore.blu;
         }
     }
