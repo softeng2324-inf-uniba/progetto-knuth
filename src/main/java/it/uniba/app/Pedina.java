@@ -25,20 +25,21 @@ public class Pedina {
      * @param isRosso
      */
     public Pedina(boolean isRosso) {
-        if(isRosso)
+        if (isRosso)
+        {
             this.colore = Colore.rosso;
+        }
         else
+        {
             this.colore = Colore.blu;
-           
+        }
     }
-    
     /**
      * Imposta il colore della pedina a rosso.
      */
     public void setColoreRosso() {
         this.colore = Colore.rosso;
     }
-    
     /**
      * Imposta il colore della pedina a blu.
      */
@@ -53,5 +54,4 @@ public class Pedina {
     public String toString() {
         return "Pedina{" + "colore=" + colore + '}';
     }
-    
 }
