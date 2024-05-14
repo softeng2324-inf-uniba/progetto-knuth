@@ -139,22 +139,14 @@ public class Comandi
     
     public void esci()
     {
-        if(partitaInCorso)
-        {
-            scelta = areYouSure();
-            if(!scelta)  
-                System.out.println("Ritorno alla partita in corso...");
-            else
-            {
-                System.out.println("Chiusura della partita in corso...");
-                totalExit();
-            }
-        }
+        scelta = areYouSure();
+        if(!scelta)  
+            System.out.println("Ritorno alla partita in corso...");
         else
         {
-            System.out.println("Non puoi uscire da una partita mai iniziata. ");
+            System.out.println("Chiusura dell'app in corso...");
+            totalExit();
         }
-        partitaInCorso = false;
     }
 
 }
