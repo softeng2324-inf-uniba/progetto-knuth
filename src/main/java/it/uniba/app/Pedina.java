@@ -1,6 +1,7 @@
 
 package it.uniba.app;
 /**
+ * Class entity
  * Classe per rappresentare la pedina.
  */
 public class Pedina {
