@@ -4,7 +4,6 @@ package it.uniba.app;
  * Classe per rappresentare la pedina.
  */
 public class Pedina {
-
     /**
      * Colore assumibile della pedina.
      */
@@ -25,9 +24,9 @@ public class Pedina {
      * @param isRosso
      */
     public Pedina(boolean isRosso) {
-        if (isRosso){
+        if (isRosso) {
             this.colore = Colore.rosso;
-        } else{
+        } else {
             this.colore = Colore.blu;
         }
     }
