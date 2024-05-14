@@ -7,6 +7,13 @@ import java.util.Set;
 
 public class Comandi 
 {
+    public enum Colore
+    {
+        rosso,
+        blu
+    }
+    private Colore colore;
+
     private boolean partitaInCorso;
     protected Tavoliere tavoliere_partita = new Tavoliere();
 
@@ -18,10 +25,43 @@ public class Comandi
     public void setPartitaInCorso(boolean partitaInCorso) {
         this.partitaInCorso = partitaInCorso;
     }
+
+    //Funzione per la richiesta del colore con il quale il giocatore desidera giocare
+    public boolean scelta_colore()
+    {
+        boolean riuscita=true;
+        System.out.println("Con quale colore vuoi giocare questa partita?\n 1.Rosso \n 2.Blu");
+        String r=getS();
+        if(null == r) {
+            System.out.println("Non e' stata scelta un'opzione valida, riprova.");
+            riuscita=false;
+        } else switch (r) {
+            case "1":
+            case "Rosso":
+            case "rosso":
+                this.colore=Colore.rosso;
+                break;
+            case "2":
+            case "Blu":
+            case "blu":
+                this.colore=Colore.blu;
+                break;
+            default:
+                System.out.println("Non e' stata scelta un'opzione valida, riprova.");
+                riuscita=false;
+                break;
+        }
+        return riuscita;
+    }
    
     //funzioni per il comando gioca
     public void gioca()
     {
+        boolean riuscita=scelta_colore();
+        while(riuscita==false)
+        {
+            riuscita=scelta_colore();
+        }
         boolean isRosso = true;
         if(partitaInCorso)
             System.out.println("Una partita e' gia' in corso, impossibile avviarne una nuova");
@@ -118,4 +158,3 @@ public class Comandi
     }
 
 }
-
