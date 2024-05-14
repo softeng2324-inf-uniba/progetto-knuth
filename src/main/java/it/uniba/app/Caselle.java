@@ -44,5 +44,4 @@ public class Caselle {
         this.riga = rigainput;
         this.colonna = colonnainput;
     }
-
 }
