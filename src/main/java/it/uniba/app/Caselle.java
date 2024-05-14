@@ -8,6 +8,11 @@ public class Caselle {
     private char colonna;
     private Pedina pedina;
 
+    public Caselle(final int rigainput,final char colonnainput) {
+        this.riga = rigainput;
+        this.colonna = colonnainput;
+    }
+    
     public Pedina getPedina() {
         return pedina;
     }
@@ -37,11 +42,6 @@ public class Caselle {
     }
     
     public void setColonna(final char colonnainput) {
-        this.colonna = colonnainput;
-    }
-    
-    public Caselle(final int rigainput,final char colonnainput) {
-        this.riga = rigainput;
         this.colonna = colonnainput;
     }
 }
