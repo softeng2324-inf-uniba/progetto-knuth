@@ -32,7 +32,7 @@ public class Caselle {
         this.pedinapresente = pedinapresenteinput;
     }
 
-    public void setRiga(finale int rigainput) {
+    public void setRiga(final int rigainput) {
         this.riga = rigainput;
     }
 
