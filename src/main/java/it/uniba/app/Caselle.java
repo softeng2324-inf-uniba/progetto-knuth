@@ -1,5 +1,6 @@
 package it.uniba.app;
 /**
+ * Classe entity
  * Oggetto Caselle, caratterizzato da indice di riga e di colonna e da una pedina, che può essere presente o meno.
  */
 public class Caselle {
@@ -8,39 +9,75 @@ public class Caselle {
     private char colonna;
     private Pedina pedina;
 
+    /**
+     * Costruttore oggetto Caselle.
+     * @param colonnainput 
+     * @param rigainput 
+     */
     public Caselle(final int rigainput,final char colonnainput) {
         this.riga = rigainput;
         this.colonna = colonnainput;
     }
     
+    /**
+     * Restituisce il valore dell'attributo pedina.
+     */
     public Pedina getPedina() {
         return pedina;
     }
     
+    /**
+     * Imposta il valore dell'attributo pedina.
+     * @param pedinainput
+     */
     public void setPedina(final Pedina pedinainput) {
         this.pedina = pedinainput;
     }
     
+    /**
+     * Restituisce vero se la casella è occupata da una pedina.
+     * @return 
+     */
     public boolean isPedinapresente() {
         return pedinapresente;
     }
     
+    /**
+     * Restituisce il valore dell'attributo riga.
+     * @return 
+     */
     public int getRiga() {
         return riga;
     }
     
+    /**
+     * Restituisce il valore dell'attributo colonna.
+     * @return 
+     */
     public char getColonna() {
         return colonna;
     }
     
+    /**
+     * Imposta il valore dell'attributo pedinapresente
+     * @param pedinapresenteinput 
+     */
     public void setPedinapresente(final boolean pedinapresenteinput) {
         this.pedinapresente = pedinapresenteinput;
     }
     
+    /**
+     * Imposta il valore dell'attributo riga
+     * @param rigainput 
+     */
     public void setRiga(final int rigainput) {
         this.riga = rigainput;
     }
     
+    /**
+     * Imposta il valore dell'attributo colonna
+     * @param colonnainput 
+     */
     public void setColonna(final char colonnainput) {
         this.colonna = colonnainput;
     }
