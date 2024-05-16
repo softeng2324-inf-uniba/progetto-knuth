@@ -5,7 +5,7 @@ import java.util.Scanner;
 import java.util.Set;
 /**
  * Classe Control
-*Classe che contiene i comandi invocabili dall'utente, definendo quindi la logica dell'applicazione.
+ * Classe che contiene i comandi invocabili dall'utente, definendo quindi la logica dell'applicazione.
 */
 public class Comandi {
     /**
@@ -33,7 +33,7 @@ public class Comandi {
         this.partitaInCorso = isPartitaInCorso;
     }
     /**
-     * Funzione pre la richiesta del colore ocn il quale il giocatore desidera giocare.
+     * Funzione pre la richiesta del colore con il quale il giocatore desidera giocare.
      * @return
      */
     public boolean sceltaColore() {
@@ -126,12 +126,13 @@ public class Comandi {
     }
     /**
      * Funzione per chiedere all'utente se è sicuro di voler chiudere il gioco.
-     * #return
+     * @param stringaDaLeggere
+     * @return
      */
-    public boolean areYouSure() {
+    public boolean areYouSure(final String stringaDaLeggere) {
         yesAlias = setYesAlias();
         noAlias = setNoAlias();
-        System.out.println("Sei sicuro di chiudere il gioco? ");
+        System.out.println(stringaDaLeggere);
         this.s = getS();
         scelta = yesAlias.contains(s);
         if (!scelta) {
@@ -149,18 +150,13 @@ public class Comandi {
      * Funzione per uscire dal gioco.
      */
     public void esci() {
-        if (partitaInCorso) {
-            scelta = areYouSure();
-            if (!scelta)  {
-                System.out.println("Ritorno alla partita in corso...");
-            } else {
-                System.out.println("Chiusura della partita in corso...");
-                totalExit();
-            }
-        }   else {
-            System.out.println("Non puoi uscire da una partita mai iniziata. ");
+        scelta = areYouSure("Sei sicuro di chiudere il gioco? ");
+        if (!scelta)  {
+            System.out.println("Ritorno alla partita in corso...");
+        } else {
+            System.out.println("Chiusura della partita in corso...");
+            totalExit();
         }
-        partitaInCorso = false;
     }
     /**
      * Funzione che restituisce la variabile tavolierePartita.
