@@ -21,17 +21,19 @@ public class Caselle {
 
     /**
      * Restituisce il valore dell'attributo pedina.
+     * @return
      */
     public Pedina getPedina() {
-        return pedina;
+        Pedina pedinatemp = new Pedina(this.pedina.getColoreBoolean());
+        return pedinatemp;
     }
 
     /**
      * Imposta il valore dell'attributo pedina.
-     * @param pedinainput
+     * @param isRosso
      */
-    public void setPedina(final Pedina pedinainput) {
-        this.pedina = pedinainput;
+    public void setPedina(final boolean isRosso) {
+        this.pedina = new Pedina(isRosso);
     }
 
     /**

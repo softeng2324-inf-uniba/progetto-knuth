@@ -45,6 +45,20 @@ public class Pedina {
     }
 
     /**
+     * Restituisce un valore booleano per indicare il colroe della pedina.
+     * @return
+     */
+    public boolean getColoreBoolean() {
+        boolean coloreOutput;
+        if (colore == Colore.rosso) {
+            coloreOutput = true;
+        } else {
+            coloreOutput = false;
+        }
+        return coloreOutput;
+    }
+
+    /**
      * Visualizzazione della pedina col colore.
      */
     @Override

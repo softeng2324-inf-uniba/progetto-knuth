@@ -1,6 +1,5 @@
 package it.uniba.app;
 
-import java.io.InputStreamReader;
 import java.util.LinkedHashSet;
 import java.util.Scanner;
 import java.util.Set;
@@ -78,14 +77,10 @@ public class Comandi {
         } else {
                 partitaInCorso = true;
                 tavolierePartita = new Tavoliere();
-                Pedina pedinaIniziale1 = new Pedina(isRosso);
-                tavoliere[INDICESEI][INDICEZERO].setPedina(pedinaIniziale1);
-                Pedina pedinaIniziale2 = new Pedina(!isRosso);
-                tavoliere[INDICEZERO][INDICEZERO].setPedina(pedinaIniziale2);
-                Pedina pedinaIniziale3 = new Pedina(isRosso);
-                tavoliere[INDICEZERO][INDICESEI].setPedina(pedinaIniziale3);
-                Pedina pedinaIniziale4 = new Pedina(!isRosso);
-                tavoliere[INDICESEI][INDICESEI].setPedina(pedinaIniziale4);
+                tavoliere[INDICESEI][INDICEZERO].setPedina(isRosso);
+                tavoliere[INDICEZERO][INDICEZERO].setPedina(!isRosso);
+                tavoliere[INDICEZERO][INDICESEI].setPedina(isRosso);
+                tavoliere[INDICESEI][INDICESEI].setPedina(!isRosso);
                 tavolierePartita.setTavoliere(tavoliere);
          }
     }
@@ -94,7 +89,7 @@ public class Comandi {
      * @return
      */
     public String getS() {
-        Scanner scan = new Scanner(new InputStreamReader(System.in));
+        Scanner scan = new Scanner(System.in, "UTF-8");
         s = scan.nextLine();
         return s;
     }
@@ -172,6 +167,7 @@ public class Comandi {
      * @return
      */
     public Tavoliere getTavolierePartita() {
-        return tavolierePartita;
+        Tavoliere tavolieretemp = new Tavoliere(this.tavolierePartita.getTavoliere());
+        return tavolieretemp;
     }
 }
