@@ -90,9 +90,9 @@ public class Comandi {
          }
     }
     /**
-     * Funzioni per il comando /esci. 
+     * Funzioni per il comando /esci.
      * @return
-    */
+     */
     public String getS() {
         Scanner scan = new Scanner(new InputStreamReader(System.in));
         s = scan.nextLine();
@@ -136,7 +136,7 @@ public class Comandi {
     public boolean areYouSure() {
         yesAlias = setYesAlias();
         noAlias = setNoAlias();
-        System.out.println("Sei sicuro di chiudere il gioco?"); 
+        System.out.println("Sei sicuro di chiudere il gioco? ");
         this.s = getS();
         scelta = yesAlias.contains(s);
         if (!scelta) {
