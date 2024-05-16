@@ -5,7 +5,7 @@ import java.util.LinkedHashSet;
 import java.util.Scanner;
 import java.util.Set;
 /**
-*Classe Control 
+ *Classe Control 
 *Classe che contiene i comandi invocabili dall'utente, definendo quindi la logica dell'applicazione.
 */
 public class Comandi {
@@ -35,7 +35,7 @@ public class Comandi {
     }
         /**
          *Funzione per la richiesta del colore con il quale il giocatore desidera giocare.
-         *@return 
+          *@return 
          */
     public boolean sceltaColore() {
         boolean riuscita = true;
@@ -90,17 +90,17 @@ public class Comandi {
          }
     }
     /**
-    *Funzioni per comando /esci. 
-    *@return 
+     *Funzioni per comando /esci. 
+     *@return 
     */
     public String getS() {
         Scanner scan = new Scanner(new InputStreamReader(System.in));
         s = scan.nextLine();
         return s;
-    } 
+        } 
     /**
     *Funzione che imposta tutti i possibili alias per la risposta da utente "si".
-     *@return 
+     * @return 
     */
     public Set<String> setYesAlias() {
         Set<String> yeAlias = new LinkedHashSet<>();
@@ -118,7 +118,7 @@ public class Comandi {
     }
     /**
     *Funzione che imposta tutti i possibili alias per la risposta da utente "no".
-     *@return 
+     * @return 
     */
     public Set<String> setNoAlias() {
         Set<String> nAlias = new LinkedHashSet<>();
@@ -130,13 +130,13 @@ public class Comandi {
         return nAlias;
     }
     /**
-    *funzione per chiedere all'utente se è sicuro di voler chiudere il gioco. 
-     *@return 
+     *funzione per chiedere all'utente se è sicuro di voler chiudere il gioco. 
+     * @return 
     */
     public boolean areYouSure() {
         yesAlias = setYesAlias();
         noAlias = setNoAlias();
-        System.out.println("Sei sicuro di chiudere il gioco? "); 
+        System.out.println("Sei sicuro di chiudere il gioco?"); 
         this.s = getS();
         scelta = yesAlias.contains(s);
         if (!scelta) {
@@ -145,7 +145,7 @@ public class Comandi {
         return scelta;
     }
     /**
-     *Funzione per chiudere definitivamente il gioco. 
+     * Funzione per chiudere definitivamente il gioco. 
     */
     public void totalExit() {
         Runtime.getRuntime().halt(0);
@@ -169,7 +169,7 @@ public class Comandi {
     }
     /**
     *Funzione che restituisce la variabile tavolierePartita.
-     *@return 
+     * @return 
     */
     public Tavoliere getTavolierePartita() {
         return tavolierePartita;
