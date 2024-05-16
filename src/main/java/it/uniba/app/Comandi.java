@@ -5,7 +5,7 @@ import java.util.LinkedHashSet;
 import java.util.Scanner;
 import java.util.Set;
 /**
-* Classe Control 
+*Classe Control 
 * Classe che contiene i comandi invocabili dall'utente, definendo quindi la logica dell'applicazione.
 */
 public class Comandi {
@@ -27,14 +27,14 @@ public class Comandi {
     private Set<String> noAlias;
     private String s;
    /**
-    * Funzione per impostare la variabile che indica se la partita è in corso oppure no.
+    *Funzione per impostare la variabile che indica se la partita è in corso oppure no.
      * @param partitaInCorso
     */
-    public void setPartitaInCorso(final boolean partitaInCorso) {
-        this.partitaInCorso = partitaInCorso;
+    public void setPartitaInCorso(final boolean isPartitaInCorso) {
+        this.partitaInCorso = isPartitaInCorso;
     }
         /**
-         * Funzione per la richiesta del colore con il quale il giocatore desidera giocare.
+         *Funzione per la richiesta del colore con il quale il giocatore desidera giocare.
          * @return 
          */
     public boolean sceltaColore() {
@@ -90,8 +90,8 @@ public class Comandi {
          }
     }
     /**
-     * Funzioni per comando /esci. 
-     * @return 
+     *Funzioni per comando /esci. 
+     *@return 
      */
     public String getS() {
         Scanner scan = new Scanner(new InputStreamReader(System.in));
@@ -99,8 +99,8 @@ public class Comandi {
         return s;
     } 
     /**
-     * Funzione che imposta tutti i possibili alias per la risposta da utente "si".
-     * @return 
+     *Funzione che imposta tutti i possibili alias per la risposta da utente "si".
+     *@return 
      */
     public Set<String> setYesAlias() {
         Set<String> yeAlias = new LinkedHashSet<>();
@@ -117,8 +117,8 @@ public class Comandi {
         return yeAlias;
     }
      /**
-     * Funzione che imposta tutti i possibili alias per la risposta da utente "no".
-     * @return 
+     *Funzione che imposta tutti i possibili alias per la risposta da utente "no".
+     *@return 
      */
     public Set<String> setNoAlias() {
         Set<String> nAlias = new LinkedHashSet<>();
@@ -130,13 +130,12 @@ public class Comandi {
         return nAlias;
     }
      /**
-     * funzione per chiedere all'utente se è sicuro di voler chiudere il gioco. 
-     * @return 
+     *funzione per chiedere all'utente se è sicuro di voler chiudere il gioco. 
+     *@return 
      */
     public boolean areYouSure() {
         yesAlias = setYesAlias();
         noAlias = setNoAlias();
-
         System.out.println("Sei sicuro di chiudere il gioco? "); 
         this.s = getS();
         scelta = yesAlias.contains(s);
@@ -146,13 +145,13 @@ public class Comandi {
         return scelta;
     }
     /**
-    * Funzione per chiudere definitivamente il gioco. 
+    *Funzione per chiudere definitivamente il gioco. 
     */
     public void totalExit() {
         Runtime.getRuntime().halt(0);
     }
     /**
-     * Funzione per uscire dal gioco.
+     *Funzione per uscire dal gioco.
      */
     public void esci() {
         if (partitaInCorso) {
@@ -169,8 +168,8 @@ public class Comandi {
         partitaInCorso = false;
     }
     /**
-     * Funzione che restituisce la variabile tavolierePartita.
-     * @return 
+     *Funzione che restituisce la variabile tavolierePartita.
+     *@return 
      */
     public Tavoliere getTavolierePartita() {
         return tavolierePartita;
