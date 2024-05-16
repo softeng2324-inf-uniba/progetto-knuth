@@ -1,5 +1,10 @@
 package it.uniba.app;
 
+import java.io.InputStreamReader;
+import java.util.LinkedHashSet;
+import java.util.Scanner;
+import java.util.Set;
+
 /**
 * Classe Control 
 * Classe che contiene i comandi invocabili dall'utente, definendo quindi la logica dell'applicazione.
