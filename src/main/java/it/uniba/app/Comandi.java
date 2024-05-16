@@ -1,10 +1,5 @@
 package it.uniba.app;
 
-import java.io.InputStreamReader;
-import java.util.LinkedHashSet;
-import java.util.Scanner;
-import java.util.Set;
-
 /**
 * Classe Control 
 * Classe che contiene i comandi invocabili dall'utente, definendo quindi la logica dell'applicazione.
@@ -22,6 +17,7 @@ public class Comandi {
     
     private boolean partitaInCorso;
     private Tavoliere tavolierePartita = new Tavoliere();
+    Caselle tavoliere[][] = tavolierePartita.getTavoliere();
 
     private boolean scelta;
     private Set<String> yesAlias;
@@ -83,13 +79,15 @@ public class Comandi {
             tavolierePartita = new Tavoliere();
             
             Pedina pedinaIniziale1 = new Pedina(isRosso);
-            tavolierePartita.tavoliere[6][0].setPedina(pedinaIniziale1);
+            tavoliere[6][0].setPedina(pedinaIniziale1);
             Pedina pedinaIniziale2 = new Pedina(!isRosso);
-            tavolierePartita.tavoliere[0][0].setPedina(pedinaIniziale2);
+            tavoliere[0][0].setPedina(pedinaIniziale2);
             Pedina pedinaIniziale3 = new Pedina(isRosso);
-            tavolierePartita.tavoliere[0][6].setPedina(pedinaIniziale3);
+            tavoliere[0][6].setPedina(pedinaIniziale3);
             Pedina pedinaIniziale4 = new Pedina(!isRosso);
-            tavolierePartita.tavoliere[6][6].setPedina(pedinaIniziale4);
+            tavoliere[6][6].setPedina(pedinaIniziale4);
+            
+            tavolierePartita.setTavoliere(tavoliere);
         }
     }
     
