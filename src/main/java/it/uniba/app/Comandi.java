@@ -28,7 +28,7 @@ public class Comandi {
     private String s;
    /**
     *Funzione per impostare la variabile che indica se la partita è in corso oppure no.
-     *@param partitaInCorso
+    *@param isPartitaInCorso
     */
     public void setPartitaInCorso(final boolean isPartitaInCorso) {
         this.partitaInCorso = isPartitaInCorso;
@@ -100,7 +100,7 @@ public class Comandi {
     } 
     /**
     *Funzione che imposta tutti i possibili alias per la risposta da utente "si".
-    *@return 
+     *@return 
     */
     public Set<String> setYesAlias() {
         Set<String> yeAlias = new LinkedHashSet<>();
@@ -118,7 +118,7 @@ public class Comandi {
     }
     /**
     *Funzione che imposta tutti i possibili alias per la risposta da utente "no".
-    *@return 
+     *@return 
     */
     public Set<String> setNoAlias() {
         Set<String> nAlias = new LinkedHashSet<>();
@@ -131,7 +131,7 @@ public class Comandi {
     }
     /**
     *funzione per chiedere all'utente se è sicuro di voler chiudere il gioco. 
-    *@return 
+     *@return 
     */
     public boolean areYouSure() {
         yesAlias = setYesAlias();
@@ -145,7 +145,7 @@ public class Comandi {
         return scelta;
     }
     /**
-    *Funzione per chiudere definitivamente il gioco. 
+     *Funzione per chiudere definitivamente il gioco. 
     */
     public void totalExit() {
         Runtime.getRuntime().halt(0);
@@ -169,7 +169,7 @@ public class Comandi {
     }
     /**
     *Funzione che restituisce la variabile tavolierePartita.
-    *@return 
+     *@return 
     */
     public Tavoliere getTavolierePartita() {
         return tavolierePartita;
