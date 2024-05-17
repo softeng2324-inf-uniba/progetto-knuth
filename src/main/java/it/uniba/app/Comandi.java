@@ -75,14 +75,18 @@ public class Comandi {
         if (partitaInCorso) {
             System.out.println("Una partita e' gia' in corso, impossibile avviarne una nuova");
         } else {
-                partitaInCorso = true;
-                tavolierePartita = new Tavoliere();
-                tavoliere[INDICESEI][INDICEZERO].setPedina(isRosso);
-                tavoliere[INDICEZERO][INDICEZERO].setPedina(!isRosso);
-                tavoliere[INDICEZERO][INDICESEI].setPedina(isRosso);
-                tavoliere[INDICESEI][INDICESEI].setPedina(!isRosso);
-                tavolierePartita.setTavoliere(tavoliere);
-         }
+            partitaInCorso = true;
+            tavolierePartita = new Tavoliere();
+            tavoliere[INDICESEI][INDICEZERO].setPedina(isRosso);
+            tavoliere[INDICESEI][INDICEZERO].setPedinapresente(true);
+            tavoliere[INDICEZERO][INDICEZERO].setPedina(!isRosso);
+            tavoliere[INDICEZERO][INDICEZERO].setPedinapresente(true);
+            tavoliere[INDICEZERO][INDICESEI].setPedina(isRosso);
+            tavoliere[INDICEZERO][INDICESEI].setPedinapresente(true);
+            tavoliere[INDICESEI][INDICESEI].setPedina(!isRosso);
+            tavoliere[INDICESEI][INDICESEI].setPedinapresente(true);
+            tavolierePartita.setTavoliere(tavoliere);
+        }
     }
     /**
      * Funzioni per il comando /esci.
@@ -165,5 +169,12 @@ public class Comandi {
     public Tavoliere getTavolierePartita() {
         Tavoliere tavolieretemp = new Tavoliere(this.tavolierePartita.getTavoliere());
         return tavolieretemp;
+    }
+    /**
+     * Funzione per restituire la variabile che indica se la partita è in corso.
+     * @return
+     */
+    public boolean isPartitaInCorso() {
+        return partitaInCorso;
     }
 }
