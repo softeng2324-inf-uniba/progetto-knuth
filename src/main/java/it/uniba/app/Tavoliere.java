@@ -60,7 +60,7 @@ public class Tavoliere {
                 System.out.print("| " + "  ");
             }
             System.out.print("| " + (i + 1) + " \n");
-            if (i != (LATO - 1)) {
+            if (i != (LATO)) {
                 for (int j = 0; j < LATO; j++) {
                     System.out.print("|---");
                 }
