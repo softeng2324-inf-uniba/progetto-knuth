@@ -172,7 +172,7 @@ public class Comandi {
     }
     /**
      * Funzione per restituire la variabile che indica se la partita è in corso.
-     * @return 
+     * @return
      */
     public boolean isPartitaInCorso() {
         return partitaInCorso;
