@@ -136,13 +136,13 @@ public class Comandi {
                                 System.out.print("| " + tavoliere[i][j].getPedina().toString() + " ");
                             }
                         }
-                System.out.print("| "  +  (i+1) + " \n");
+                System.out.print("| "  +  (i+1)  +  " \n");
                 if (i != (tavolierePartita.getLATO())) {
                       for (int j = 0; j < tavolierePartita.getLATO(); j++) {
                           System.out.print("|---");
                       }
                       System.out.print("|\n");
-                } 
+                }
             }
         } else {
             System.out.print("Nessuna partita in corso. Per iniziare una nuova partita utilizza il comando /gioca ");
@@ -356,11 +356,12 @@ public class Comandi {
                         if (tavoliere[i][j].isPedinapresente()) {
                             if (!(this.confrontacolori(this.colore, tavoliere[i][j].getPedina().getColore()))) {
                             contatore++;
-                            }  
+                            }
                         }
                     }
                 }
-                System.out.println("L'avversario vince la partita per abbandono con il risultato di: " + contatore + " pedine a 0\n");
+                System.out.println("L'avversario vince la partita per abbandono./n");
+                System.out.println("Il risultato è di: " + contatore + " pedine a 0/n");
                 this.tavolierePartita = new Tavoliere();
             }
         } else {
