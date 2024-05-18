@@ -9,6 +9,29 @@ import java.util.Set;
 */
 public class Comandi {
     /**
+     * Mostra a schermo l'elenco dei comandi e le sue funzionalita'.
+     */
+    public void help() {
+        System.out.println("I comandi a tua disposizione sono i seguenti:");
+        System.out.println("/gioca: il comando mostra il tavoliere con le pedine in posizione iniziale");
+        System.out.println("/vuoto: il comando mostra il tavoliere con 49 caselle vuote e righe e colonne numerate.");
+        System.out.println("/tavoliere: il comando suggerisce /gioca se la partita non e' inziata,");
+        System.out.println("            in caso contrario mostra la posizione delle pedine sul tavoliere.");
+        System.out.println("/qualimosse: il comando suggerisce /gioca se la partita non e' inziata mentre se");
+        System.out.println("\t      Il gioco e' iniziato mostra le mosse che puo' svolgere un giocatore evidenziando:");
+        System.out.println("\t     1. In giallo le caselle raggiungibili con mosse che generano una nuova pedina;");
+        System.out.println("\t     2. In arancione le caselle raggiungibili con mosse che contengono un salto;");
+        System.out.println("\t     3. In rosa le caselle raggiungibili in entrambi i modi precedenti.");
+        System.out.println("/abbandona: il comando permette d'abbandonare il gioco in base");
+        System.out.println("\t     alla risposta da parte dell'utente.");
+        System.out.println("\t     Se la conferma e' positiva l'app annuncia che l'avversario e' il vincitore per");
+        System.out.println("\t     causa abbandono e infine comunica il numero di pedine rimaste dell'avversario;");
+        System.out.println("\t     Se la conferma e' negativa la partita continua normalmente.");
+        System.out.println("/esci: il comando permette di uscire e chiudere l'app in base alla risposta del giocatore");
+        System.out.println("\tSe la conferma e' positiva si chiude l'app;");
+        System.out.println("\tSe la conferma e' negativa l'app si predispone a ricevere nuovi comandi.");
+      }
+    /**
     * Enumerativo per i colori dei due giocaatori.
     */
     public enum Colore {
