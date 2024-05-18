@@ -112,6 +112,43 @@ public class Comandi {
         }
     }
     /**
+     * Funzione che stampa la situazione attuale del tavoliere.
+     */
+    public void tavoliereAttuale() {
+        if (partitaInCorso) {
+            char letter = 'a';
+            for (int j = 0; j < tavolierePartita.getLATO(); j++) {
+                System.out.print("  " + (letter) + " ");
+                letter++;
+            }
+            System.out.print("\n");
+
+            for (int j = 0; j < tavolierePartita.getLATO(); j++) {
+                System.out.print("|---");
+            }
+            System.out.print("|\n");
+
+             for (int i = 0; i < tavolierePartita.getLATO(); i++) {
+                for (int j = 0; j < tavolierePartita.getLATO(); j++) {
+                            if (!tavoliere[i][j].isPedinapresente()) {
+                            System.out.print("| " + "  ");
+                            } else {
+                                System.out.print("| " + tavoliere[i][j].getPedina().toString() + " ");
+                            }
+                        }
+                System.out.print("| " + (i + 1) + " \n");
+                if (i != (tavolierePartita.getLATO())) {
+                      for (int j = 0; j < tavolierePartita.getLATO(); j++) {
+                          System.out.print("|---");
+                      }
+                      System.out.print("|\n");
+                }
+            }
+        } else {
+            System.out.print("Nessuna partita in corso. Per iniziare una nuova partita utilizza il comando /gioca ");
+        }
+    }
+     /**
      * Funzioni per la visualizzione delle mosse possibili per l'utente (/qualimosse).
      */
     public void qualimosse() {
@@ -302,6 +339,34 @@ public class Comandi {
             scelta = !(noAlias.contains(s));
         }
         return scelta;
+    }
+    /**
+     * Funzione che ti permette di abbandonare la partita.
+     */
+    public void abbandona() {
+        int contatore = 0;
+        if (partitaInCorso) {
+            scelta = areYouSure("Sei sicuro di voler abbandonare la partita?");
+            if (!scelta) {
+                System.out.println("Ritorno alla partita in corso...");
+            } else {
+                System.out.println("Hai abbandonato la partita");
+                for (int i = 0; i < (tavolierePartita.getLATO()); i++) {
+                    for (int j = 0; j < (tavolierePartita.getLATO()); j++) {
+                        if (tavoliere[i][j].isPedinapresente()) {
+                            if (!(this.confrontacolori(this.colore, tavoliere[i][j].getPedina().getColore()))) {
+                            contatore++;
+                            }
+                        }
+                    }
+                }
+                System.out.println("L'avversario vince la partita per abbandono./n");
+                System.out.println("Il risultato è di: " + contatore + " pedine a 0/n");
+                this.tavolierePartita = new Tavoliere();
+            }
+        } else {
+            System.out.println("Nessuna partita in corso");
+        }
     }
     /**
      * Funzione per chiudere definitivamente il gioco.
