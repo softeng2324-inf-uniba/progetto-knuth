@@ -136,7 +136,7 @@ public class Comandi {
                                 System.out.print("| " + tavoliere[i][j].getPedina().toString() + " ");
                             }
                         }
-                System.out.print("| "  +  (i+1)  +  " \n");
+                System.out.print("| " + (i + 1) + " \n");
                 if (i != (tavolierePartita.getLATO())) {
                       for (int j = 0; j < tavolierePartita.getLATO(); j++) {
                           System.out.print("|---");
