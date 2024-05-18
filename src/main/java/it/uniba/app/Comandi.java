@@ -9,30 +9,7 @@ import java.util.Set;
 */
 public class Comandi {
     /**
-     * Mostra a schermo l'elenco dei comandi e le sue funzionalita'.
-     */
-    public void help() {
-        System.out.println("I comandi a tua disposizione sono i seguenti:");
-        System.out.println("/gioca: il comando mostra il tavoliere con le pedine in posizione iniziale");
-        System.out.println("/vuoto: il comando mostra il tavoliere con 49 caselle vuote e righe e colonne numerate.");
-        System.out.println("/tavoliere: il comando suggerisce /gioca se la partita non e' inziata,");
-        System.out.println("            in caso contrario mostra la posizione delle pedine sul tavoliere.");
-        System.out.println("/qualimosse: il comando suggerisce /gioca se la partita non e' inziata mentre se");
-        System.out.println("\t      Il gioco e' iniziato mostra le mosse che puo' svolgere un giocatore evidenziando:");
-        System.out.println("\t     1. In giallo le caselle raggiungibili con mosse che generano una nuova pedina;");
-        System.out.println("\t     2. In arancione le caselle raggiungibili con mosse che contengono un salto;");
-        System.out.println("\t     3. In rosa le caselle raggiungibili in entrambi i modi precedenti.");
-        System.out.println("/abbandona: il comando permette d'abbandonare il gioco in base");
-        System.out.println("\t     alla risposta da parte dell'utente.");
-        System.out.println("\t     Se la conferma e' positiva l'app annuncia che l'avversario e' il vincitore per");
-        System.out.println("\t     causa abbandono e infine comunica il numero di pedine rimaste dell'avversario;");
-        System.out.println("\t     Se la conferma e' negativa la partita continua normalmente.");
-        System.out.println("/esci: il comando permette di uscire e chiudere l'app in base alla risposta del giocatore");
-        System.out.println("\tSe la conferma e' positiva si chiude l'app;");
-        System.out.println("\tSe la conferma e' negativa l'app si predispone a ricevere nuovi comandi.");
-      }
-    /**
-    * Enumerativo per i colori dei due giocaatori.
+    * Enumerativo per i colori dei due giocatori.
     */
     public enum Colore {
         rosso,
@@ -87,6 +64,29 @@ public class Comandi {
         return riuscita;
     }
     /**
+     * Mostra a schermo l'elenco dei comandi e le sue funzionalita'.
+     */
+    public void help() {
+        System.out.println("I comandi a tua disposizione sono i seguenti:");
+        System.out.println("/gioca: il comando mostra il tavoliere con le pedine in posizione iniziale");
+        System.out.println("/vuoto: il comando mostra il tavoliere con 49 caselle vuote e righe e colonne numerate.");
+        System.out.println("/tavoliere: il comando suggerisce /gioca se la partita non e' inziata,");
+        System.out.println("            in caso contrario mostra la posizione delle pedine sul tavoliere.");
+        System.out.println("/qualimosse: il comando suggerisce /gioca se la partita non e' inziata mentre se");
+        System.out.println("\t      il gioco e' iniziato mostra le mosse che puo' svolgere un giocatore evidenziando:");
+        System.out.println("\t     1. In giallo le caselle raggiungibili con mosse che generano una nuova pedina;");
+        System.out.println("\t     2. In arancione le caselle raggiungibili con mosse che contengono un salto;");
+        System.out.println("\t     3. In rosa le caselle raggiungibili in entrambi i modi precedenti.");
+        System.out.println("/abbandona: il comando permette d'abbandonare il gioco in base");
+        System.out.println("\t     alla risposta da parte dell'utente.");
+        System.out.println("\t     Se la conferma e' positiva l'app annuncia che l'avversario e' il vincitore per");
+        System.out.println("\t     causa abbandono e infine comunica il numero di pedine rimaste dell'avversario;");
+        System.out.println("\t     Se la conferma e' negativa la partita continua normalmente.");
+        System.out.println("/esci: il comando permette di uscire e chiudere l'app in base alla risposta del giocatore");
+        System.out.println("\tSe la conferma e' positiva si chiude l'app;");
+        System.out.println("\tSe la conferma e' negativa l'app si predispone a ricevere nuovi comandi.");
+      }
+    /**
      * Funzioni per il comando /gioca.
      */
     public void gioca() {
@@ -110,6 +110,142 @@ public class Comandi {
             tavoliere[INDICESEI][INDICESEI].setPedinapresente(true);
             tavolierePartita.setTavoliere(tavoliere);
         }
+    }
+    /**
+     * Funzioni per la visualizzione delle mosse possibili per l'utente (/qualimosse).
+     */
+    public void qualimosse() {
+        if (!this.partitaInCorso) {
+            System.out.println("Non c'è alcuna partita in corso. Iniziane una digitando il comando /gioca.");
+        } else {
+            Set<Caselle> giallo = new LinkedHashSet<>();
+            Set<Caselle> arancione = new LinkedHashSet<>();
+            Set<Caselle> rosa = new LinkedHashSet<>();
+            int lato = this.tavolierePartita.getLATO();
+            Caselle[][] tavolieretemp = this.tavolierePartita.getTavoliere();
+            for (int i = 0; i < lato; i++) {
+                for (int j = 0; j < lato; j++) {
+                    if (tavoliere[i][j].isPedinapresente()) {
+                        if (confrontacolori(this.colore, tavolieretemp[i][j].getPedina().getColore())) {
+                            int iInf;
+                            int iSup;
+                            int jInf;
+                            int jSup;
+                            if (i - 2 >= INDICEZERO) {
+                                iInf = i - 2;
+                            } else {
+                                iInf = 0;
+                            }
+                            if (i + 2 <= INDICESEI) {
+                                iSup = i + 2 + 1;
+                            } else {
+                                iSup = INDICESEI + 1;
+                            }
+                            if (j - 2 >= INDICEZERO) {
+                                jInf = j - 2;
+                            } else {
+                                jInf = INDICEZERO;
+                            }
+                            if (j + 2 <= INDICESEI) {
+                                jSup = j + 2 + 1;
+                            } else {
+                                jSup = INDICESEI + 1;
+                            }
+                            for (int m = iInf; m < iSup; m++) {
+                                for (int n = jInf; n < jSup; n++) {
+                                    int diffriga = Math.abs(m - i);
+                                    int diffcolonna = Math.abs(n - j);
+                                    if ((diffriga == 1 && diffcolonna != 2) || diffcolonna == 1 && diffriga != 2) {
+                                        if (!tavolieretemp[m][n].isPedinapresente()) {
+                                            if (!arancione.contains(tavolieretemp[m][n])) {
+                                                giallo.add(tavolieretemp[m][n]);
+                                            } else {
+                                                arancione.remove(tavolieretemp[m][n]);
+                                                rosa.add(tavolieretemp[m][n]);
+                                            }
+                                        }
+                                    } else {
+                                        if (Math.abs(m - i) == 2 || Math.abs(n - j) == 2) {
+                                            if (!tavolieretemp[m][n].isPedinapresente()) {
+                                                if (!giallo.contains(tavolieretemp[m][n])) {
+                                                    arancione.add(tavolieretemp[m][n]);
+                                                } else {
+                                                    giallo.remove(tavolieretemp[m][n]);
+                                                    rosa.add(tavolieretemp[m][n]);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            char letter = 'a';
+            for (int j = 0; j < lato; j++) {
+                System.out.print("  " + (letter) + " ");
+                letter++;
+            }
+            System.out.print("\n");
+            for (int j = 0; j < lato; j++) {
+                System.out.print("|---");
+            }
+            System.out.print("|\n");
+            for (int i = 0; i < lato; i++) {
+                for (int j = 0; j < lato; j++) {
+                    if (tavolieretemp[i][j].isPedinapresente()) {
+                        System.out.print("|" + tavolieretemp[i][j].getPedina().toString());
+                    } else {
+                        if (giallo.contains(tavolieretemp[i][j])) {
+                            System.out.print("|" + "\033[48;5;226m" + "   " + "\033[49m");
+                        }
+                        if (arancione.contains(tavolieretemp[i][j])) {
+                            System.out.print("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                        }
+                        if (rosa.contains(tavolieretemp[i][j])) {
+                            System.out.print("|" + "\033[48;5;206m" + "   " + "\033[49m");
+                        }
+                        if (!giallo.contains(tavolieretemp[i][j])) {
+                            if (!arancione.contains(tavolieretemp[i][j])) {
+                                if (!rosa.contains(tavolieretemp[i][j])) {
+                                    System.out.print("| " + "  ");
+                                }
+                            }
+                        }
+                    }
+                }
+                System.out.print("| " + (i + 1) + " \n");
+                if (i != (lato)) {
+                    for (int j = 0; j < lato; j++) {
+                        System.out.print("|---");
+                    }
+                    System.out.print("|\n");
+                }
+            }
+        }
+    }
+
+    /**
+     * Funcione per controllare l'uguaglianza fra i colori di due oggetti pedina.
+     * @param col1
+     * @param colore2
+     * @return
+     */
+    public boolean confrontacolori(final Colore col1, final String colore2) {
+        boolean uguali = false;
+        String colore1 = "";
+        if (col1 == Colore.rosso) {
+            colore1 = "rosso";
+        } else {
+            if (col1 == Colore.blu) {
+                colore1 = "blu";
+            }
+        }
+        if (colore1.equals(colore2)) {
+            uguali = true;
+        }
+        return uguali;
     }
     /**
      * Funzioni per il comando /esci.
