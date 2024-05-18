@@ -114,42 +114,35 @@ public class Comandi {
     /**
      * Funzione che stampa la situazione attuale del tavoliere.
      */
-    public void tavoliereAttuale () {
-        if(partitaInCorso){
+    public void tavoliereAttuale() {
+        if (partitaInCorso) {
             char letter = 'a';
-        
-            for(int j=0; j<tavolierePartita.getLATO(); j++)
-            {
+            for (int j = 0; j < tavolierePartita.getLATO(); j++) {
                 System.out.print("  " + (letter) + " ");
                 letter++;
             }
             System.out.print("\n");
 
-            for(int j=0; j<tavolierePartita.getLATO(); j++)
-            {
+            for (int j = 0; j < tavolierePartita.getLATO(); j++) {
                 System.out.print("|---");
             }
             System.out.print("|\n");
 
-             for(int i=0; i<tavolierePartita.getLATO(); i++)
-            {
-                for(int j=0; j<tavolierePartita.getLATO(); j++)
-                        {
-                            if(!tavoliere[i][j].isPedinapresente()){
+             for (int i = 0; i < tavolierePartita.getLATO(); i++) {
+                for (int j = 0; j < tavolierePartita.getLATO(); j++) {
+                            if (!tavoliere[i][j].isPedinapresente()){
                             System.out.print("| " + "  ");
-                            } else{
+                            } else {
                                 System.out.print("| " + tavoliere[i][j].getPedina().toString() + " ");
                             }
                         }
                 System.out.print("| " + (i+1) +" \n");
-                if(i != (tavolierePartita.getLATO()))
-                  {
-                      for(int j=0; j<tavolierePartita.getLATO(); j++)
-                      {
+                if (i != (tavolierePartita.getLATO())) {
+                      for(int j = 0; j < tavolierePartita.getLATO(); j++) {
                           System.out.print("|---");
                       }
                       System.out.print("|\n");
-                   } 
+                 } 
             }
         } else {
             System.out.print("Nessuna partita in corso. Per iniziare una nuova partita utilizza il comando /gioca ");
@@ -353,7 +346,7 @@ public class Comandi {
     public void abbandona() {
         int contatore = 0;
         if (partitaInCorso) {
-            scelta = areYouSure("Sei sicuro di voler abbandonare la partita?" );
+            scelta = areYouSure("Sei sicuro di voler abbandonare la partita?");
             if (!scelta) {
                 System.out.println("Ritorno alla partita in corso...");
             } else {
@@ -367,7 +360,7 @@ public class Comandi {
                         }
                     }
                 }
-                System.out.println("La partita è stata vinta dall'avversario per abbandono con il risultato di: " + contatore + " pedine a 0\n");
+                System.out.println("L'avversario vince la partita per abbandono con il risultato di: " + contatore + " pedine a 0\n");
                 this.tavolierePartita = new Tavoliere();
             }
         } else {
