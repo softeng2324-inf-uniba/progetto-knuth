@@ -43,7 +43,21 @@ public class Pedina {
     public void setColoreBlu() {
         this.colore = Colore.blu;
     }
-
+    /**
+     * Restituisce il colore della pedina sotto forma di stringa.
+     * @return
+     */
+    public String getColore() {
+        String coloreoutput = "";
+        if (colore == Colore.rosso) {
+            coloreoutput = "rosso";
+        } else {
+            if (colore == Colore.blu) {
+            coloreoutput = "blu";
+            }
+        }
+        return coloreoutput;
+    }
     /**
      * Restituisce un valore booleano per indicare il colroe della pedina.
      * @return
@@ -59,10 +73,14 @@ public class Pedina {
     }
 
     /**
-     * Visualizzazione della pedina col colore.
+     * Visualizzazione della pedina in base al colore.
      */
     @Override
     public String toString() {
-        return "Pedina{" + "colore=" + colore + '}';
+        if (this.colore == Colore.rosso) {
+            return "🔴 ";
+        } else {
+            return "🔵 ";
+        }
     }
 }
