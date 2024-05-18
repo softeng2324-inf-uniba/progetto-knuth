@@ -130,19 +130,19 @@ public class Comandi {
 
              for (int i = 0; i < tavolierePartita.getLATO(); i++) {
                 for (int j = 0; j < tavolierePartita.getLATO(); j++) {
-                            if (!tavoliere[i][j].isPedinapresente()){
+                            if (!tavoliere[i][j].isPedinapresente()) {
                             System.out.print("| " + "  ");
                             } else {
                                 System.out.print("| " + tavoliere[i][j].getPedina().toString() + " ");
                             }
                         }
-                System.out.print("| " + (i+1) +" \n");
+                System.out.print("| "  +  (i+1) + " \n");
                 if (i != (tavolierePartita.getLATO())) {
-                      for(int j = 0; j < tavolierePartita.getLATO(); j++) {
+                      for (int j = 0; j < tavolierePartita.getLATO(); j++) {
                           System.out.print("|---");
                       }
                       System.out.print("|\n");
-                 } 
+                } 
             }
         } else {
             System.out.print("Nessuna partita in corso. Per iniziare una nuova partita utilizza il comando /gioca ");
@@ -356,7 +356,7 @@ public class Comandi {
                         if (tavoliere[i][j].isPedinapresente()) {
                             if (!(this.confrontacolori(this.colore, tavoliere[i][j].getPedina().getColore()))) {
                             contatore++;
-                            }   
+                            }  
                         }
                     }
                 }
