@@ -1,5 +1,7 @@
 package it.uniba.app;
 
+import java.util.Scanner;
+
 /**
  * Main class of the application.
  */
@@ -14,12 +16,20 @@ public final class App {
         return "Hello World!!!";
     }
 
+    static final Scanner SCAN = new Scanner(System.in, "UTF-8");
     /**
      * Entrypoint of the application.
-     *
      * @param args command line arguments
      */
     public static void main(final String[] args) {
-        System.out.println(new App().getGreeting());
+        try (SCAN) {
+            InterfacciaUtente u = new InterfacciaUtente();
+            u.messageIntroduction();
+            Comandi primoComando = new Comandi();
+            primoComando.help();
+            do {
+                u.executeCommands();
+            } while (true);
+        }
     }
 }

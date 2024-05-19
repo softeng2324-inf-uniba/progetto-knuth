@@ -1,7 +1,7 @@
 package it.uniba.app;
 
+import static it.uniba.app.App.SCAN;
 import java.util.LinkedHashSet;
-import java.util.Scanner;
 import java.util.Set;
 /**
  * Classe Control
@@ -39,7 +39,7 @@ public class Comandi {
     public boolean sceltaColore() {
         boolean riuscita = true;
         System.out.println("Con quale colore vuoi giocare questa partita?\n 1.Rosso; \n 2.Blu.");
-        String r = getS();
+        String r = SCAN.nextLine();
         if (null == r) {
             System.out.println("Non e' stata scelta un'opzione valida, riprova.");
             riuscita = false;
@@ -284,15 +284,7 @@ public class Comandi {
         }
         return uguali;
     }
-    /**
-     * Funzioni per il comando /esci.
-     * @return
-     */
-    public String getS() {
-        Scanner scan = new Scanner(System.in, "UTF-8");
-        s = scan.nextLine();
-        return s;
-    }
+    // Funzioni per il comando /esci.
     /**
      * Funzione che imposta tutti i possibili alias per la risposta da utente "si".
      * @return
@@ -333,7 +325,7 @@ public class Comandi {
         yesAlias = setYesAlias();
         noAlias = setNoAlias();
         System.out.println(stringaDaLeggere);
-        this.s = getS();
+        this.s = SCAN.nextLine();
         scelta = yesAlias.contains(s);
         if (!scelta) {
             scelta = !(noAlias.contains(s));
