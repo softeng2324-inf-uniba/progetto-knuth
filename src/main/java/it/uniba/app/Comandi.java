@@ -133,7 +133,7 @@ public class Comandi {
                             if (!tavoliere[i][j].isPedinapresente()) {
                             System.out.print("| " + "  ");
                             } else {
-                                System.out.print("| " + tavoliere[i][j].getPedina().toString() + " ");
+                                System.out.print("|" + tavoliere[i][j].getPedina().toString());
                             }
                         }
                 System.out.print("| " + (i + 1) + " \n");
