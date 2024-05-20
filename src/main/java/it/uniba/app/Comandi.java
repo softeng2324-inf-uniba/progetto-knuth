@@ -324,7 +324,7 @@ public class Comandi {
     public boolean areYouSure(final String stringaDaLeggere) {
         yesAlias = setYesAlias();
         noAlias = setNoAlias();
-        System.out.println(stringaDaLeggere);
+        System.out.print(stringaDaLeggere);
         this.s = SCAN.nextLine();
         scelta = yesAlias.contains(s);
         if (!scelta) {
@@ -342,6 +342,7 @@ public class Comandi {
             if (!scelta) {
                 System.out.println("Ritorno alla partita in corso...");
             } else {
+                partitaInCorso = false;
                 System.out.println("Hai abbandonato la partita");
                 for (int i = 0; i < (tavolierePartita.getLATO()); i++) {
                     for (int j = 0; j < (tavolierePartita.getLATO()); j++) {
@@ -352,8 +353,8 @@ public class Comandi {
                         }
                     }
                 }
-                System.out.println("L'avversario vince la partita per abbandono./n");
-                System.out.println("Il risultato è di: " + contatore + " pedine a 0/n");
+                System.out.println("L'avversario vince la partita per abbandono.\n");
+                System.out.println("Il risultato è di: " + contatore + " pedine a 0.\n");
                 this.tavolierePartita = new Tavoliere();
             }
         } else {

@@ -8,6 +8,8 @@ public class InterfacciaUtente {
     private String s; //comando scritto da linea di comando
     private final String regComando;
     private final String regFlag;
+    private Comandi comando = new Comandi();
+    private Tavoliere tavoliere = new Tavoliere();
 
     /**
      * Definizione delle strutture di comando e di flag.
@@ -30,19 +32,6 @@ public class InterfacciaUtente {
         System.out.print("Al termine della mossa, le pedine avversarie adiacenti alla nostra");
         System.out.println(" vengono girate \ndal lato del nostro colore.\n");
     }
-
-    /*
-     * Funzione per la lettura di una stringa.
-     * @return s
-     */
-    /*public String getS() {
-        try (scan; scan) {
-            s = scan.nextLine();
-        } catch (Exception e) {
-            System.out.println("Errore uff");
-        }
-        return s;
-    }*/
 
     /**
      * Funzione per veficare che la stringa abbia la struttura di un comando.
@@ -68,8 +57,6 @@ public class InterfacciaUtente {
      * Funzione che rimanda ad ogni comando in base alla stringa scritta dall'utente.
      */
     public void executeCommands() {
-        Comandi comando = new Comandi();
-        Tavoliere tavoliere = new Tavoliere();
         System.out.print("Scrivere comando o flag : ");
         this.s = SCAN.nextLine();
         if (isACommand(s)) {
@@ -79,18 +66,19 @@ public class InterfacciaUtente {
                     break;
                 case "/gioca":
                     comando.gioca();
+                    comando.tavoliereAttuale();
                     break;
                 case "/vuoto":
                     tavoliere.tavoliereVuoto();
                     break;
                 case "/tavoliere":
-                    //comando.tavoliereAttuale();
+                    comando.tavoliereAttuale();
                     break;
                 case "/qualimosse":
-                    //comando.qualimosse();
+                    comando.qualimosse();
                     break;
                 case "/abbandona":
-                    //comando.abbandona();
+                    comando.abbandona();
                     break;
                 case "/esci":
                     comando.esci();
