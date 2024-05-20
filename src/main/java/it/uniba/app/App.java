@@ -9,7 +9,6 @@ public final class App {
 
     /**
      * Get a greeting sentence.
-     *
      * @return the "Hello World!" string.
      */
     public String getGreeting() {
