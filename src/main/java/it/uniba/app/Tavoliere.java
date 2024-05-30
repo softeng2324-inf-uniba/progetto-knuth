@@ -8,13 +8,13 @@ public class Tavoliere {
 
     private static final int LATO = 7;
 
-    private Caselle[][] tavoliere = new Caselle[LATO][LATO];
+    private Casella[][] tavoliere = new Casella[LATO][LATO];
 
     /**
      * Imposta il valore dell'attributo tavoliere.
      * @param tavoliereinput
      */
-    public void setTavoliere(final Caselle[][] tavoliereinput) {
+    public void setTavoliere(final Casella[][] tavoliereinput) {
         this.tavoliere = new Tavoliere(tavoliereinput).tavoliere;
     }
 
@@ -30,8 +30,8 @@ public class Tavoliere {
      * Restituisce il valore dell'attributo tavoliere.
      * @return
      */
-    public Caselle[][] getTavoliere() {
-        Caselle[][] tavolieretemp = new Caselle[LATO][LATO];
+    public Casella[][] getTavoliere() {
+        Casella[][] tavolieretemp = new Casella[LATO][LATO];
         for (int i = 0; i < LATO; i++) {
             tavolieretemp[i] = tavoliere[i];
         }
@@ -76,7 +76,7 @@ public class Tavoliere {
         for (int i = 0; i < LATO; i++) {
             char letter = 'a';
             for (int j = 0; j < LATO; j++) {
-                tavoliere[i][j] = new Caselle((i + 1), letter);
+                tavoliere[i][j] = new Casella((i + 1), letter);
                 letter++;
             }
         }
@@ -86,7 +86,7 @@ public class Tavoliere {
      * Costrutto dell'oggetto Tavoliere con una data matrice.
      * @param tavoliereinput
      */
-    public Tavoliere(final Caselle[][] tavoliereinput) {
+    public Tavoliere(final Casella[][] tavoliereinput) {
         for (int i = 0; i < LATO; i++) {
             for (int j = 0; j < LATO; j++) {
                 tavoliere[i][j] = tavoliereinput[i][j];

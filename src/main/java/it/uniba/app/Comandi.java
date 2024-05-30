@@ -20,7 +20,7 @@ public class Comandi {
     private Colore colore;
     private boolean partitaInCorso;
     private Tavoliere tavolierePartita = new Tavoliere();
-    private final Caselle[][] tavoliere = tavolierePartita.getTavoliere();
+    private final Casella[][] tavoliere = tavolierePartita.getTavoliere();
     private boolean scelta;
     private Set<String> yesAlias;
     private Set<String> noAlias;
@@ -155,11 +155,11 @@ public class Comandi {
         if (!this.partitaInCorso) {
             System.out.println("Non c'è alcuna partita in corso. Iniziane una digitando il comando /gioca.");
         } else {
-            Set<Caselle> giallo = new LinkedHashSet<>();
-            Set<Caselle> arancione = new LinkedHashSet<>();
-            Set<Caselle> rosa = new LinkedHashSet<>();
+            Set<Casella> giallo = new LinkedHashSet<>();
+            Set<Casella> arancione = new LinkedHashSet<>();
+            Set<Casella> rosa = new LinkedHashSet<>();
             int lato = this.tavolierePartita.getLATO();
-            Caselle[][] tavolieretemp = this.tavolierePartita.getTavoliere();
+            Casella[][] tavolieretemp = this.tavolierePartita.getTavoliere();
             for (int i = 0; i < lato; i++) {
                 for (int j = 0; j < lato; j++) {
                     if (tavoliere[i][j].isPedinapresente()) {
