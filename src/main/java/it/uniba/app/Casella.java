@@ -1,20 +1,20 @@
 package it.uniba.app;
 /**
  * Classe entity
- * Oggetto Caselle, caratterizzato da indice di riga e di colonna e da una pedina, che può essere presente o meno.
+ * Oggetto Casella, caratterizzato da indice di riga e di colonna e da una pedina, che può essere presente o meno.
  */
-public class Caselle {
+public class Casella {
     private boolean pedinapresente = false;
     private int riga;
     private char colonna;
     private Pedina pedina;
 
     /**
-     * Costruttore oggetto Caselle.
+     * Costruttore oggetto Casella.
      * @param colonnainput
      * @param rigainput
      */
-    public Caselle(final int rigainput, final char colonnainput) {
+    public Casella(final int rigainput, final char colonnainput) {
         this.riga = rigainput;
         this.colonna = colonnainput;
     }
