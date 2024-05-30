@@ -1,7 +1,7 @@
 package it.uniba.app;
 /**
  * Classe entity
- Oggetto Casella, caratterizzato da indice di riga e di colonna e da una pedina, che può essere presente o meno.
+ * Oggetto Casella, caratterizzato da indice di riga e di colonna e da una pedina, che può essere presente o meno.
  */
 public class Casella {
     private boolean pedinapresente = false;
