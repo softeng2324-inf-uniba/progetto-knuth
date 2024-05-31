@@ -17,10 +17,7 @@ public class Comandi {
     }
     static final int INDICEZERO = 0;
     static final int INDICESEI = 6;
-    private Colore colore;
     private boolean partitaInCorso;
-    private Tavoliere tavolierePartita = new Tavoliere();
-    private final Casella[][] tavoliere = tavolierePartita.getTavoliere();
     private boolean scelta;
     private Set<String> yesAlias;
     private Set<String> noAlias;
@@ -33,35 +30,18 @@ public class Comandi {
         this.partitaInCorso = isPartitaInCorso;
     }
     /**
-     * Funzione pre la richiesta del colore con il quale il giocatore desidera giocare.
+     * Funzione per stabilire di che colore è il turno.
+     * @param turnoRosso
      * @return
      */
-    public boolean sceltaColore() {
-        boolean riuscita = true;
-        System.out.println("Con quale colore vuoi giocare questa partita?\n 1.Rosso; \n 2.Blu.");
-        String r = SCAN.nextLine();
-        if (null == r) {
-            System.out.println("Non e' stata scelta un'opzione valida, riprova.");
-            riuscita = false;
+    public Colore isMyTurn(final boolean turnoRosso) {
+        Colore color;
+        if (turnoRosso) {
+            color = Colore.rosso;
         } else {
-            switch (r) {
-            case "1":
-            case "Rosso":
-            case "rosso":
-                this.colore = Colore.rosso;
-                break;
-            case "2":
-            case "Blu":
-            case "blu":
-                this.colore = Colore.blu;
-                break;
-            default:
-                System.out.println("Non e' stata scelta un'opzione valida, riprova.");
-                riuscita = false;
-                break;
-            }
+            color = Colore.blu;
         }
-        return riuscita;
+        return color;
     }
     /**
      * Mostra a schermo l'elenco dei comandi e le sue funzionalita'.
@@ -88,18 +68,15 @@ public class Comandi {
       }
     /**
      * Funzioni per il comando /gioca.
+     * @param tavolierePartita non può essere final in quanto deve essere modificato.
      */
-    public void gioca() {
-        boolean riuscita = sceltaColore();
-        while (!riuscita) {
-            riuscita = sceltaColore();
-        }
+    public void gioca(Tavoliere tavolierePartita) {
         boolean isRosso = true;
         if (partitaInCorso) {
             System.out.println("Una partita e' gia' in corso, impossibile avviarne una nuova");
         } else {
             partitaInCorso = true;
-            tavolierePartita = new Tavoliere();
+            Casella[][] tavoliere = tavolierePartita.getTavoliere();
             tavoliere[INDICESEI][INDICEZERO].setPedina(isRosso);
             tavoliere[INDICESEI][INDICEZERO].setPedinapresente(true);
             tavoliere[INDICEZERO][INDICEZERO].setPedina(!isRosso);
@@ -113,8 +90,9 @@ public class Comandi {
     }
     /**
      * Funzione che stampa la situazione attuale del tavoliere.
+     * @param tavolierePartita
      */
-    public void tavoliereAttuale() {
+    public void tavoliereAttuale(final Tavoliere tavolierePartita) {
         if (partitaInCorso) {
             char letter = 'a';
             for (int j = 0; j < tavolierePartita.getLATO(); j++) {
@@ -130,10 +108,10 @@ public class Comandi {
 
              for (int i = 0; i < tavolierePartita.getLATO(); i++) {
                 for (int j = 0; j < tavolierePartita.getLATO(); j++) {
-                            if (!tavoliere[i][j].isPedinapresente()) {
+                            if (!tavolierePartita.getTavoliere()[i][j].isPedinapresente()) {
                             System.out.print("| " + "  ");
                             } else {
-                                System.out.print("|" + tavoliere[i][j].getPedina().toString());
+                                System.out.print("|" + tavolierePartita.getTavoliere()[i][j].getPedina().toString());
                             }
                         }
                 System.out.print("| " + (i + 1) + " \n");
@@ -150,20 +128,23 @@ public class Comandi {
     }
      /**
      * Funzioni per la visualizzione delle mosse possibili per l'utente (/qualimosse).
+     * @param tavolierePartita
+     * @param turnoRosso
      */
-    public void qualimosse() {
+    public void qualimosse(final Tavoliere tavolierePartita, final boolean turnoRosso) {
+        Colore colore = isMyTurn(turnoRosso);
         if (!this.partitaInCorso) {
             System.out.println("Non c'è alcuna partita in corso. Iniziane una digitando il comando /gioca.");
         } else {
             Set<Casella> giallo = new LinkedHashSet<>();
             Set<Casella> arancione = new LinkedHashSet<>();
             Set<Casella> rosa = new LinkedHashSet<>();
-            int lato = this.tavolierePartita.getLATO();
-            Casella[][] tavolieretemp = this.tavolierePartita.getTavoliere();
+            int lato = tavolierePartita.getLATO();
+            Casella[][] tavolieretemp = tavolierePartita.getTavoliere();
             for (int i = 0; i < lato; i++) {
                 for (int j = 0; j < lato; j++) {
-                    if (tavoliere[i][j].isPedinapresente()) {
-                        if (confrontacolori(this.colore, tavolieretemp[i][j].getPedina().getColore())) {
+                    if (tavolierePartita.getTavoliere()[i][j].isPedinapresente()) {
+                        if (confrontacolori(colore, tavolieretemp[i][j].getPedina().getColore())) {
                             int iInf;
                             int iSup;
                             int jInf;
@@ -334,8 +315,11 @@ public class Comandi {
     }
     /**
      * Funzione che ti permette di abbandonare la partita.
+     * @param tavolierePartita non può essere final in quanto deve essere modificato.
+     * @param turnoRosso
      */
-    public void abbandona() {
+    public void abbandona(Tavoliere tavolierePartita, final boolean turnoRosso) {
+        Colore colore = isMyTurn(turnoRosso);
         int contatore = 0;
         if (partitaInCorso) {
             scelta = areYouSure("Sei sicuro di voler abbandonare la partita?");
@@ -346,8 +330,9 @@ public class Comandi {
                 System.out.println("Hai abbandonato la partita");
                 for (int i = 0; i < (tavolierePartita.getLATO()); i++) {
                     for (int j = 0; j < (tavolierePartita.getLATO()); j++) {
-                        if (tavoliere[i][j].isPedinapresente()) {
-                            if (!(this.confrontacolori(this.colore, tavoliere[i][j].getPedina().getColore()))) {
+                        if (tavolierePartita.getTavoliere()[i][j].isPedinapresente()) {
+                            String colorePedina = tavolierePartita.getTavoliere()[i][j].getPedina().getColore();
+                            if (!(this.confrontacolori(colore, colorePedina))) {
                             contatore++;
                             }
                         }
@@ -355,7 +340,7 @@ public class Comandi {
                 }
                 System.out.println("L'avversario vince la partita per abbandono.\n");
                 System.out.println("Il risultato è di: " + contatore + " pedine a 0.\n");
-                this.tavolierePartita = new Tavoliere();
+                tavolierePartita = null;
             }
         } else {
             System.out.println("Nessuna partita in corso");
@@ -378,14 +363,6 @@ public class Comandi {
             System.out.println("Chiusura della partita in corso...");
             totalExit();
         }
-    }
-    /**
-     * Funzione che restituisce la variabile tavolierePartita.
-     * @return
-     */
-    public Tavoliere getTavolierePartita() {
-        Tavoliere tavolieretemp = new Tavoliere(this.tavolierePartita.getTavoliere());
-        return tavolieretemp;
     }
     /**
      * Funzione per restituire la variabile che indica se la partita è in corso.
