@@ -58,7 +58,7 @@ public class InterfacciaUtente {
      * Funzione che rimanda ad ogni comando in base alla stringa scritta dall'utente.
      */
     public void executeCommands() {
-        System.out.print("Scrivere comando, una flag o fare una mossa : ");
+        System.out.print("Scrivere comando o una flag : ");
         this.s = SCAN.nextLine();
         if (isACommand(s)) {
             switch (s) {
