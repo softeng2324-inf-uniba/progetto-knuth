@@ -8,8 +8,9 @@ public class InterfacciaUtente {
     private String s; //comando scritto da linea di comando
     private final String regComando;
     private final String regFlag;
-    private Comandi comando = new Comandi();
-    private Tavoliere tavoliere = new Tavoliere();
+    private final Comandi comando = new Comandi();
+    private Tavoliere tavolierePartita = new Tavoliere();
+    private boolean turnoRosso = true;
 
     /**
      * Definizione delle strutture di comando e di flag.
@@ -57,7 +58,7 @@ public class InterfacciaUtente {
      * Funzione che rimanda ad ogni comando in base alla stringa scritta dall'utente.
      */
     public void executeCommands() {
-        System.out.print("Scrivere comando o flag : ");
+        System.out.print("Scrivere comando, una flag o fare una mossa : ");
         this.s = SCAN.nextLine();
         if (isACommand(s)) {
             switch (s) {
@@ -65,20 +66,21 @@ public class InterfacciaUtente {
                     comando.help();
                     break;
                 case "/gioca":
-                    comando.gioca();
-                    comando.tavoliereAttuale();
+                    comando.gioca(tavolierePartita);
+                    System.out.println("Inizia il rosso.");
+                    comando.tavoliereAttuale(tavolierePartita);
                     break;
                 case "/vuoto":
-                    tavoliere.tavoliereVuoto();
+                    tavolierePartita.tavoliereVuoto();
                     break;
                 case "/tavoliere":
-                    comando.tavoliereAttuale();
+                    comando.tavoliereAttuale(tavolierePartita);
                     break;
                 case "/qualimosse":
-                    comando.qualimosse();
+                    comando.qualimosse(tavolierePartita, turnoRosso);
                     break;
                 case "/abbandona":
-                    comando.abbandona();
+                    comando.abbandona(tavolierePartita, turnoRosso);
                     break;
                 case "/esci":
                     comando.esci();
@@ -98,5 +100,18 @@ public class InterfacciaUtente {
                 System.out.println("Formato comando/flag non valido (/, - o -- seguito da parola chiave)");
             }
         }
+    }
+    /**
+     * Restituisce il colore che deve effettuare il turno corrente.
+     * @return
+     */
+    public String isTurnoRosso() {
+        String color;
+        if (turnoRosso) {
+            color = "Rosso";
+        } else {
+            color = "Blu";
+        }
+        return color;
     }
 }
