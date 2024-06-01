@@ -37,6 +37,13 @@ public class Casella {
     }
 
     /**
+     * Rimuove la pedina dalla casella, rendendo null l'attriibuto corrispondente.
+     */
+    public void removePedina() {
+        this.pedina = null;
+    }
+
+    /**
      * Restituisce vero se la casella è occupata da una pedina.
      * @return
      */
