@@ -10,9 +10,9 @@ import static it.uniba.app.Costanti.INDICETRE;
  */
 public class Mossa {
     /**
-     * Funzione che effettua la mossa di tipo spostamento.
+     * Funzione che effettua la mossa di tipo spostamento di una pedina.
      * @param indiciCaselle
-     * @param tavolierePartita non può essere final poichè viene modificato.
+     * @param tavolierePartita non può essere final poiché viene modificato.
      * @param turnoRosso
      */
     public void spostamento(final int[] indiciCaselle, Tavoliere tavolierePartita, final boolean turnoRosso) {
@@ -23,13 +23,13 @@ public class Mossa {
         tavolierePartita.getTavoliere()[indiciCaselle[INDICETRE]][indiciCaselle[INDICEDUE]].setPedina(turnoRosso);
     }
     /**
-     * Funzione che effettua la mossa di tipo creazione di una nuova pedina.
+     * Funzione che effettua la mossa di tipo creazione di una nuova pedina
      * @param indiciCaselle
      * @param tavolierePartita non può essere final poiché viene modificato.
      * @param turnoRosso
      */
     public void creazione(final int[] indiciCaselle, Tavoliere tavolierePartita, final boolean turnoRosso) {
         tavolierePartita.getTavoliere()[indiciCaselle[INDICETRE]][indiciCaselle[INDICEDUE]].setPedinapresente(true);
-        tavolierePartita.getTavoliere()[indiciCaselle[INDICETRE]][indiciCaselle[INDICEDUE]].setPedina(turnoRosso); 
-    } 
+        tavolierePartita.getTavoliere()[indiciCaselle[INDICETRE]][indiciCaselle[INDICEDUE]].setPedina(turnoRosso);
+    }
 }
