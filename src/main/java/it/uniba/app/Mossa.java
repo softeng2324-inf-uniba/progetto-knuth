@@ -22,12 +22,12 @@ public class Mossa {
         tavolierePartita.getTavoliere()[indiciCaselle[INDICETRE]][indiciCaselle[INDICEDUE]].setPedinapresente(true);
         tavolierePartita.getTavoliere()[indiciCaselle[INDICETRE]][indiciCaselle[INDICEDUE]].setPedina(turnoRosso);
     }
-         /**
-      * Funzione che effettua la mossa di tipo creazione di nuova pedina.
-      * @param indiciCaselle
-      * @param tavolierePartita
-      * @param turnoRosso 
-      */   
+    /**
+     * Funzione che effettua la mossa di tipo creazione di una nuova pedina.
+     * @param indiciCaselle
+     * @param tavolierePartita non può essere final poiché viene modificato.
+     * @param turnoRosso
+     */
     public void creazione(final int[] indiciCaselle, Tavoliere tavolierePartita, final boolean turnoRosso) {
         tavolierePartita.getTavoliere()[indiciCaselle[INDICETRE]][indiciCaselle[INDICEDUE]].setPedinapresente(true);
         tavolierePartita.getTavoliere()[indiciCaselle[INDICETRE]][indiciCaselle[INDICEDUE]].setPedina(turnoRosso); 
