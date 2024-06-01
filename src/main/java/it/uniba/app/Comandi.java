@@ -1,6 +1,8 @@
 package it.uniba.app;
 
 import static it.uniba.app.App.SCAN;
+import static it.uniba.app.Costanti.INDICEZERO;
+import static it.uniba.app.Costanti.INDICESEI;
 import java.util.LinkedHashSet;
 import java.util.Set;
 /**
@@ -15,8 +17,6 @@ public class Comandi {
         rosso,
         blu
     }
-    static final int INDICEZERO = 0;
-    static final int INDICESEI = 6;
     private boolean partitaInCorso;
     private boolean scelta;
     private Set<String> yesAlias;

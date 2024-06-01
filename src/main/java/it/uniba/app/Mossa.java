@@ -1,13 +1,14 @@
 package it.uniba.app;
+
+import static it.uniba.app.Costanti.INDICEZERO;
+import static it.uniba.app.Costanti.INDICEUNO;
+import static it.uniba.app.Costanti.INDICEDUE;
+import static it.uniba.app.Costanti.INDICETRE;
 /**
  * Classe entity
  * Oggetto Mossa, contenente le due tipologie di mossa effettuabile dal giocatore.
  */
 public class Mossa {
-    static final int INDICEZERO = 0;
-    static final int INDICEUNO = 1;
-    static final int INDICEDUE = 2;
-    static final int INDICETRE = 3;
     /**
      * Funzione che effettua la mossa di tipo spostamento.
      * @param indiciCaselle
