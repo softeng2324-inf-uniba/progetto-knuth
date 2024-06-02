@@ -100,7 +100,7 @@ Il container docker dell’app deve essere eseguito da terminali che supportano 
 
 Windows
 
-- Powershell1
+- Powershell
 - Git Bash (in questo caso il comando Docker ha come prefisso winpty; es: winpty docker -it ....)
 
 **Comando per l’esecuzione del container** Dopo aver eseguito il comando docker pull copiandolo da GitHub Packages, Il comando Docker da usare per eseguire il container contenente l’applicazione è:
