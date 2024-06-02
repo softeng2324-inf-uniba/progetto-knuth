@@ -6,12 +6,12 @@ Il progetto Knuth si basa sulla realizzazione di un gioco chiamato Ataxx. Si tra
 
 Il contenuto di questa relazione tecnica si suddividerà in:
 
-- Modello di dominio, nel quale verranno opportunamente inserite le entità di questo progetto, con relative associazioni
+- [Modello di dominio](#modello-di-dominio), nel quale verranno opportunamente inserite le entità di questo progetto, con relative associazioni
 - Requisiti specifici del progetto, suddivisi in
-  - Funzionali;
-  - Non funzionali;
-- Manuale utente, che conterrà le indicazioni per l’utente finale affinché conosca il corretto funzionamento del gioco Ataxx
-- Analisi retrospettiva del precedente sprint, riassuntiva dell’esito dello sprint 0, tramite suddivisione in “Arrabbiato, Triste, Felice”
+  - [Funzionali](#requisiti-funzionali);
+  - [Non funzionali](#requisiti-non-funzionali);
+- [Manuale utente](#manuale-utente), che conterrà le indicazioni per l’utente finale affinché conosca il corretto funzionamento del gioco Ataxx
+- [Analisi retrospettiva](#analisi-retrospettiva-sprint-0) del precedente sprint, riassuntiva dell’esito dello sprint 0, tramite suddivisione in “Arrabbiato, Triste, Felice”
 
 # MODELLO DI DOMINIO
 
