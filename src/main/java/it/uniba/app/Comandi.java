@@ -84,7 +84,7 @@ public class Comandi {
         if (partitaInCorso) {
             System.out.println("Una partita e' gia' in corso, impossibile avviarne una nuova");
         } else {
-            orarioInzio = LocalTime.now();
+            orarioInizio = LocalTime.now();
             partitaInCorso = true;
             Casella[][] tavoliere = tavolierePartita.getTavoliere();
             tavoliere[INDICESEI][INDICEZERO].setPedina(isRosso);
