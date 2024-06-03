@@ -383,12 +383,6 @@ public class Comandi {
             System.out.println("Non e' possibile visionare il tempo perhe' non e' in corso nessuna partita");
         } else {
             orarioRichiesta = LocalTime.now();
-            orarioInizio.getHour();
-            orarioInizio.getMinute();
-            orarioInizio.getSecond();
-            orarioRichiesta.getHour();
-            orarioRichiesta.getMinute();
-            orarioRichiesta.getSecond();
             int contaTempo = orarioRichiesta.toSecondOfDay() - orarioInizio.toSecondOfDay();
             System.out.println("Tempo trascorso dall'inizio della partita e'" + LocalTime.ofSecondOfDay(contaTempo));
         }
