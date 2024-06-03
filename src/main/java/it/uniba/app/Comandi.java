@@ -65,6 +65,12 @@ public class Comandi {
         System.out.println("/esci: il comando permette di uscire e chiudere l'app in base alla risposta del giocatore");
         System.out.println("\tSe la conferma e' positiva si chiude l'app;");
         System.out.println("\tSe la conferma e' negativa l'app si predispone a ricevere nuovi comandi.");
+        System.out.println("/mosse: il comando mostra la storia delle mosse effettuate.");
+        System.out.println("/tempo: il comando mostra il tempo trascorso dall'inzio partita.");
+        System.out.println("/blocca xn: il comando mostra le caselle non accessibili.Non e' possibile:");
+        System.out.println("\t     1. bloccare le caselle di partenza;");
+        System.out.println("\t     2. bloccare le caselle adiacenti a quelle di partenza;");
+        System.out.println("\t     3. bloccare le caselle a distanza 2 da quelle di partenza.");
       }
     /**
      * Funzioni per il comando /gioca.
