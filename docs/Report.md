@@ -6,12 +6,12 @@ Il progetto Knuth si basa sulla realizzazione di un gioco chiamato Ataxx. Si tra
 
 Il contenuto di questa relazione tecnica si suddividerà in:
 
-- Modello di dominio, nel quale verranno opportunamente inserite le entità di questo progetto, con relative associazioni
+- [Modello di dominio](#modello-di-dominio), nel quale verranno opportunamente inserite le entità di questo progetto, con relative associazioni
 - Requisiti specifici del progetto, suddivisi in
-  - Funzionali;
-  - Non funzionali;
-- Manuale utente, che conterrà le indicazioni per l’utente finale affinché conosca il corretto funzionamento del gioco Ataxx
-- Analisi retrospettiva del precedente sprint, riassuntiva dell’esito dello sprint 0, tramite suddivisione in “Arrabbiato, Triste, Felice”
+  - [Funzionali](#requisiti-funzionali);
+  - [Non funzionali](#requisiti-non-funzionali);
+- [Manuale utente](#manuale-utente), che conterrà le indicazioni per l’utente finale affinché conosca il corretto funzionamento del gioco Ataxx
+- [Analisi retrospettiva](#analisi-retrospettiva-sprint-0) del precedente sprint, riassuntiva dell’esito dello sprint 0, tramite suddivisione in “Arrabbiato, Triste, Felice”
 
 # MODELLO DI DOMINIO
 
@@ -23,6 +23,7 @@ Il contenuto di questa relazione tecnica si suddividerà in:
 
 **Obiettivo**: piccoli comandi 
 
+## #19
 ### Come giocatore voglio mostrare l'help con elenco comandi  
 
 Al comando **/help** o invocando l'app con flag --help o -h 
@@ -36,6 +37,7 @@ il risultato è una descrizione concisa seguita dalla lista di comandi disponibi
 - abbandona;
 - esci. 
 
+## #20 
 ### Come giocatore voglio iniziare una nuova partita 
 
 Al comando **/gioca**  
@@ -44,12 +46,14 @@ se nessuna partita è in corso l'app mostra il tavoliere con le pedine in posizi
 
 ![](./img/TavoliereIniziale.png)
 
+## #21
 ### Come giocatore voglio mostrare il tavoliere vuoto con la numerazione 
 
 Al comando **/vuoto**  
 
 l'app mostra il tavoliere vuoto di 49 caselle quadrate (7 per lato) con le righe numerate da 1 a 7 e le colonne numerate da ‘a’ a ‘g’ 
 
+## #22
 ### Come giocatore voglio mostrare il tavoliere con le pedine e la numerazione 
 
 Al comando **/tavoliere**  
@@ -57,6 +61,7 @@ Al comando **/tavoliere**
 - se il gioco non è iniziato l'app suggerisce il comando gioca 
 - se il gioco è iniziato l'app mostra la posizione di tutte le pedine sul tavoliere; le pedine sono mostrate in formato Unicode[ https://en.wikipedia.org/wiki/English_draughts#Unicode ](https://en.wikipedia.org/wiki/English_draughts#Unicode)
 
+## #23
 ### Come giocatore voglio visualizzare le mosse possibili di una pedina 
 
 Al comando **/qualimosse**  
@@ -69,6 +74,7 @@ Al comando **/qualimosse**
 
 ![](./img/MosseDisponibili1.png) ![](./img/MosseDisponibili2.png) ![](./img/MosseDisponibili3.png)
 
+## #24
 ### Come giocatore voglio abbandonare la partita 
 
 Al comando **/abbandona** l'applicazione chiede conferma  
@@ -76,6 +82,7 @@ Al comando **/abbandona** l'applicazione chiede conferma
 - se la conferma è positiva, l'app comunica che il Bianco (o Nero) ha vinto per abbandono e dichiara come vincitore l’avversario per x a 0 dove x è il numero di pedine rimaste dell’avversario. 
 - se la conferma è negativa, l'app si predispone a ricevere nuovi tentativi o comandi 
 
+## #25
 ### Come giocatore voglio chiudere il gioco 
 
 Al comando **/esci** l'applicazione chiede conferma  
@@ -86,6 +93,7 @@ Al comando **/esci** l'applicazione chiede conferma
 
 # REQUISITI NON FUNZIONALI
 
+## #1
 Il container docker dell’app deve essere eseguito da terminali che supportano Unicode con encoding UTF-8 o UTF-16. **Elenco di terminali supportati** Linux:
 
 - terminal
