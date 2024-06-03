@@ -5,6 +5,7 @@ import static it.uniba.app.Costanti.INDICEZERO;
 import static it.uniba.app.Costanti.INDICESEI;
 import java.util.LinkedHashSet;
 import java.util.Set;
+import java.time.LocalTime;
 /**
  * Classe Control
  * Classe che contiene i comandi invocabili dall'utente, definendo quindi la logica dell'applicazione.
@@ -22,6 +23,8 @@ public class Comandi {
     private Set<String> yesAlias;
     private Set<String> noAlias;
     private String s;
+    private LocalTime orarioInizio;
+    private LocalTime orarioRichiesta;
     /**
      * Funzione per impostare la variabile che indica se la partita è in corso oppure no.
      * @param isPartitaInCorso
@@ -81,6 +84,7 @@ public class Comandi {
         if (partitaInCorso) {
             System.out.println("Una partita e' gia' in corso, impossibile avviarne una nuova");
         } else {
+            orarioInizio = LocalTime.now();
             partitaInCorso = true;
             Casella[][] tavoliere = tavolierePartita.getTavoliere();
             tavoliere[INDICESEI][INDICEZERO].setPedina(isRosso);
@@ -332,6 +336,7 @@ public class Comandi {
             if (!scelta) {
                 System.out.println("Ritorno alla partita in corso...");
             } else {
+                orarioRichiesta = LocalTime.now();
                 partitaInCorso = false;
                 System.out.println("Hai abbandonato la partita");
                 for (int i = 0; i < (tavolierePartita.getLATO()); i++) {
@@ -368,6 +373,18 @@ public class Comandi {
         } else {
             System.out.println("Chiusura della partita in corso...");
             totalExit();
+        }
+    }
+    /**
+     * Funzione che conteggia il tempo trascorso dall'inizio della partita.
+     */
+    public void tempoTrascorso() {
+        if (!isPartitaInCorso()) {
+            System.out.println("Non e' possibile visionare il tempo perhe' non e' in corso nessuna partita");
+        } else {
+            orarioRichiesta = LocalTime.now();
+            int contaTempo = orarioRichiesta.toSecondOfDay() - orarioInizio.toSecondOfDay();
+            System.out.println("Tempo trascorso dall'inizio della partita e'" + LocalTime.ofSecondOfDay(contaTempo));
         }
     }
     /**
