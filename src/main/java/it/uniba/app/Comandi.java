@@ -376,10 +376,10 @@ public class Comandi {
         }
     }
     /**
-     * Funzione che conteggia il tempo trascorso dall'inizio della partita
+     * Funzione che conteggia il tempo trascorso dall'inizio della partita.
      */
     public void tempoTrascorso() {
-        if(!isPartitaInCorso()) {
+        if (!isPartitaInCorso()) {
             System.out.println("Non e' possibile visionare il tempo perhe' non e' in corso nessuna partita");
         } else {
             orarioRichiesta = LocalTime.now();
@@ -390,7 +390,7 @@ public class Comandi {
             orarioRichiesta.getMinute();
             orarioRichiesta.getSecond();
             int contaTempo = orarioRichiesta.toSecondOfDay() - orarioInizio.toSecondOfDay();
-            System.out.println("Il tempo trascorso dall'inizio della partita e': " +LocalTime.ofSecondOfDay(contaTempo));
+            System.out.println("Tempo trascorso dall'inizio della partita e'" + LocalTime.ofSecondOfDay(contaTempo));
         }
     }
     /**
