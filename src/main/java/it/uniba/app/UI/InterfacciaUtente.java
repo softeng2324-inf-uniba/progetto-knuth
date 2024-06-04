@@ -14,6 +14,7 @@ public class InterfacciaUtente {
     private final Comandi comando = new Comandi();
     private Tavoliere tavolierePartita = new Tavoliere();
     private boolean turnoRosso = true;
+    private static final InterfacciaUtente INSTANCE = new InterfacciaUtente();
 
     /**
      * Definizione delle strutture di comando e di flag.
@@ -22,7 +23,13 @@ public class InterfacciaUtente {
         this.regFlag = "[-]{1,2}[a-zA-Z]+";
         this.regComando = "[/]{1}[a-zA-Z]+";
     }
-
+    /**
+     * Design Pattern "Singleton" per l'univocità dell'istanza.
+     * @return
+     */
+    public static InterfacciaUtente getInstance() {
+        return INSTANCE;
+    }
     /**
      * Funzione con il messaggio di avvio app.
      */

@@ -25,7 +25,7 @@ public final class App {
      */
     public static void main(final String[] args) {
         try (SCAN) {
-            InterfacciaUtente u = new InterfacciaUtente();
+            InterfacciaUtente u = InterfacciaUtente.getInstance();
             u.messageIntroduction();
             Comandi primoComando = new Comandi();
             primoComando.help();
