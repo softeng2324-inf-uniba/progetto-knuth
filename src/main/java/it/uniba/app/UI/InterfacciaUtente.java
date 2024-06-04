@@ -7,22 +7,29 @@ import it.uniba.app.Dynamics.Comandi;
  * Class boundary
  * Classe per l'implementazione della interfaccia utente.
  */
-public class InterfacciaUtente {
+public final class InterfacciaUtente {
     private String s; //comando scritto da linea di comando
     private final String regComando;
     private final String regFlag;
     private final Comandi comando = new Comandi();
     private Tavoliere tavolierePartita = new Tavoliere();
     private boolean turnoRosso = true;
+    private static final InterfacciaUtente INSTANCE = new InterfacciaUtente();
 
     /**
      * Definizione delle strutture di comando e di flag.
      */
-    public InterfacciaUtente() {
+    private InterfacciaUtente() {
         this.regFlag = "[-]{1,2}[a-zA-Z]+";
         this.regComando = "[/]{1}[a-zA-Z]+";
     }
-
+    /**
+     * Design Pattern "Singleton" per l'univocità dell'istanza.
+     * @return
+     */
+    public static InterfacciaUtente getInstance() {
+        return INSTANCE;
+    }
     /**
      * Funzione con il messaggio di avvio app.
      */
