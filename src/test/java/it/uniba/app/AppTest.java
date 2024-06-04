@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.junit.jupiter.api.Test;
 
+import it.uniba.app.Main.App;
+
 /**
  * Main test class of the application.
  */

@@ -1,9 +1,11 @@
-package it.uniba.app;
+package it.uniba.app.Dynamics;
 
-import static it.uniba.app.Costanti.INDICEZERO;
-import static it.uniba.app.Costanti.INDICEUNO;
-import static it.uniba.app.Costanti.INDICEDUE;
-import static it.uniba.app.Costanti.INDICETRE;
+import static it.uniba.app.Main.Costanti.INDICEDUE;
+import static it.uniba.app.Main.Costanti.INDICETRE;
+import static it.uniba.app.Main.Costanti.INDICEUNO;
+import static it.uniba.app.Main.Costanti.INDICEZERO;
+
+import it.uniba.app.Components.Tavoliere;
 /**
  * Classe entity
  * Oggetto Mossa, contenente le due tipologie di mossa effettuabile dal giocatore.

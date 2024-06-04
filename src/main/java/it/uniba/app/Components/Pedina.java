@@ -1,5 +1,5 @@
 
-package it.uniba.app;
+package it.uniba.app.Components;
 /**
  * Class entity
  * Classe per rappresentare la pedina.
