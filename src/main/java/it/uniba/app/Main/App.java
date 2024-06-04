@@ -1,6 +1,9 @@
-package it.uniba.app;
+package it.uniba.app.Main;
 
 import java.util.Scanner;
+
+import it.uniba.app.Dynamics.Comandi;
+import it.uniba.app.UI.InterfacciaUtente;
 
 /**
  * Main class of the application.
@@ -15,7 +18,7 @@ public final class App {
         return "Hello World!!!";
     }
 
-    static final Scanner SCAN = new Scanner(System.in, "UTF-8");
+    public static final Scanner SCAN = new Scanner(System.in, "UTF-8");
     /**
      * Entrypoint of the application.
      * @param args command line arguments

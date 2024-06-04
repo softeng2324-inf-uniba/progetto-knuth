@@ -1,5 +1,8 @@
-package it.uniba.app;
-import static it.uniba.app.App.SCAN;
+package it.uniba.app.UI;
+import static it.uniba.app.Main.App.SCAN;
+
+import it.uniba.app.Components.Tavoliere;
+import it.uniba.app.Dynamics.Comandi;
 /**
  * Class boundary
  * Classe per l'implementazione della interfaccia utente.

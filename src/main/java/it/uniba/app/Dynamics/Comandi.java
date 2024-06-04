@@ -1,10 +1,13 @@
-package it.uniba.app;
+package it.uniba.app.Dynamics;
 
-import static it.uniba.app.App.SCAN;
-import static it.uniba.app.Costanti.INDICEZERO;
-import static it.uniba.app.Costanti.INDICESEI;
+import static it.uniba.app.Main.App.SCAN;
+import static it.uniba.app.Main.Costanti.INDICESEI;
+import static it.uniba.app.Main.Costanti.INDICEZERO;
+
 import java.util.LinkedHashSet;
 import java.util.Set;
+import it.uniba.app.Components.Casella;
+import it.uniba.app.Components.Tavoliere;
 import java.time.LocalTime;
 /**
  * Classe Control

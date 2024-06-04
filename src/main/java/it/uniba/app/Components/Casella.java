@@ -1,4 +1,5 @@
-package it.uniba.app;
+package it.uniba.app.Components;
+
 /**
  * Classe entity
  * Oggetto Casella, caratterizzato da indice di riga e di colonna e da una pedina, che può essere presente o meno.
