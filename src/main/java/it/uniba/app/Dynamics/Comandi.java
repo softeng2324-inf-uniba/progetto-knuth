@@ -1,7 +1,13 @@
 package it.uniba.app.Dynamics;
 
 import static it.uniba.app.Main.App.SCAN;
+import static it.uniba.app.Main.Costanti.INDICECINQUE;
+import static it.uniba.app.Main.Costanti.INDICEDUE;
+import static it.uniba.app.Main.Costanti.INDICENOVE;
+import static it.uniba.app.Main.Costanti.INDICETRE;
+import static it.uniba.app.Main.Costanti.INDICEQUATTRO;
 import static it.uniba.app.Main.Costanti.INDICESEI;
+import static it.uniba.app.Main.Costanti.INDICEUNO;
 import static it.uniba.app.Main.Costanti.INDICEZERO;
 
 import java.util.LinkedHashSet;
@@ -9,6 +15,7 @@ import java.util.Set;
 import it.uniba.app.Components.Casella;
 import it.uniba.app.Components.Tavoliere;
 import java.time.LocalTime;
+import java.util.List;
 /**
  * Classe Control
  * Classe che contiene i comandi invocabili dall'utente, definendo quindi la logica dell'applicazione.
@@ -122,7 +129,11 @@ public class Comandi {
              for (int i = 0; i < tavolierePartita.getLATO(); i++) {
                 for (int j = 0; j < tavolierePartita.getLATO(); j++) {
                             if (!tavolierePartita.getTavoliere()[i][j].isPedinapresente()) {
-                            System.out.print("| " + "  ");
+                                if (tavolierePartita.getTavoliere()[i][j].isBlocked()) {
+                                    System.out.print("|" + "\033[48;5;243m" + "   " + "\033[49m");
+                                } else {
+                                    System.out.print("| " + "  ");
+                                }
                             } else {
                                 System.out.print("|" + tavolierePartita.getTavoliere()[i][j].getPedina().toString());
                             }
@@ -228,21 +239,25 @@ public class Comandi {
                     if (tavolieretemp[i][j].isPedinapresente()) {
                         System.out.print("|" + tavolieretemp[i][j].getPedina().toString());
                     } else {
-                        if (giallo.contains(tavolieretemp[i][j])) {
-                            System.out.print("|" + "\033[48;5;226m" + "   " + "\033[49m");
-                        }
-                        if (arancione.contains(tavolieretemp[i][j])) {
-                            System.out.print("|" + "\033[48;5;208m" + "   " + "\033[49m");
-                        }
-                        if (rosa.contains(tavolieretemp[i][j])) {
-                            System.out.print("|" + "\033[48;5;206m" + "   " + "\033[49m");
-                        }
-                        if (!giallo.contains(tavolieretemp[i][j])) {
-                            if (!arancione.contains(tavolieretemp[i][j])) {
-                                if (!rosa.contains(tavolieretemp[i][j])) {
-                                    System.out.print("| " + "  ");
+                        if (!tavolieretemp[i][j].isBlocked()) {
+                            if (giallo.contains(tavolieretemp[i][j])) {
+                                System.out.print("|" + "\033[48;5;226m" + "   " + "\033[49m");
+                            }
+                            if (arancione.contains(tavolieretemp[i][j])) {
+                                System.out.print("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                            }
+                            if (rosa.contains(tavolieretemp[i][j])) {
+                                System.out.print("|" + "\033[48;5;206m" + "   " + "\033[49m");
+                            }
+                            if (!giallo.contains(tavolieretemp[i][j])) {
+                                if (!arancione.contains(tavolieretemp[i][j])) {
+                                    if (!rosa.contains(tavolieretemp[i][j])) {
+                                        System.out.print("| " + "  ");
+                                    }
                                 }
                             }
+                        } else {
+                            System.out.print("|" + "\033[48;5;243m" + "   " + "\033[49m");
                         }
                     }
                 }
@@ -256,9 +271,8 @@ public class Comandi {
             }
         }
     }
-
     /**
-     * Funcione per controllare l'uguaglianza fra i colori di due oggetti pedina.
+     * Funzione per controllare l'uguaglianza fra i colori di due oggetti pedina.
      * @param col1
      * @param colore2
      * @return
@@ -278,6 +292,244 @@ public class Comandi {
         }
         return uguali;
     }
+
+    //Funzioni per il comando /blocca
+    /**
+     * Funzione che esegue il comando /blocca, rendendo inusabile una casella del tabellone.
+     * @param casella
+     * @param tavolierePartita non può essere final in quanto deve essere modificato.
+     * @param cronMosse
+     */
+    public void blocca(final String casella, Tavoliere tavolierePartita, final List<String> cronMosse) {
+        if (isPartitaInCorso()) {
+            if (cronMosse.isEmpty()) {
+                int i = rigaDaBloccare(casella);
+                int j = colonnaDaBloccare(casella);
+                Casella casellaDaBloccare = tavolierePartita.getTavoliere()[i][j];
+                if (casellaDaBloccare.isBlocked()) {
+                    System.out.println("Casella già bloccata.");
+                } else {
+                    if (tavolierePartita.getCaselleBloccate() >= INDICENOVE) {
+                        System.out.println("E' possibile bloccare un massimo di 9 caselle per partita.");
+                    } else {
+                        Set<Casella> blacklist1 = tavolierePartita.getBlacklist1();
+                        Set<Casella> blacklist2 = tavolierePartita.getBlacklist2();
+                        if (!blacklist1.contains(casellaDaBloccare) && !blacklist2.contains(casellaDaBloccare)) {
+                            casellaDaBloccare.setBlocked(true);
+                            tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+                        } else {
+                            if (blacklist1.contains(casellaDaBloccare)) {
+                                casellaInBlacklist1(casellaDaBloccare, tavolierePartita);
+                            } else {
+                                if (blacklist2.contains(casellaDaBloccare)) {
+                                    casellainBlacklist2(casellaDaBloccare, tavolierePartita);
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                System.out.println("Non puoi bloccare una casella a partita già iniziata!");
+            }
+        } else {
+            System.out.println("Digita il comando /gioca prima di personalizzare il tuo tavoliere!");
+        }
+    }
+
+    /**
+     * Fuznione per bloccare una casella adiaccente a una pedina iniziale a distanza 1.
+     * @param casellaDaBloccare
+     * @param tavolierePartita non può essere final in quanto deve essere modificato.
+     */
+    public void casellaInBlacklist1(final Casella casellaDaBloccare, Tavoliere tavolierePartita) {
+        Set<Casella> blacklist1a1 = tavolierePartita.getBlacklist1a1();
+        Set<Casella> blacklist1a7 = tavolierePartita.getBlacklist1a7();
+        Set<Casella> blacklist1g1 = tavolierePartita.getBlacklist1g1();
+        Set<Casella> blacklist1g7 = tavolierePartita.getBlacklist1g7();
+        if (blacklist1a1.contains(casellaDaBloccare)) {
+            int contatore = 0;
+            for (Casella c : blacklist1a1) {
+                if (c.isBlocked()) {
+                    contatore++;
+                }
+            }
+            if (contatore >= 2) {
+                System.out.println("Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 1.");
+            } else {
+                casellaDaBloccare.setBlocked(true);
+                tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+            }
+        } else {
+            if (blacklist1a7.contains(casellaDaBloccare)) {
+                int contatore = 0;
+                for (Casella c : blacklist1a7) {
+                    if (c.isBlocked()) {
+                        contatore++;
+                    }
+                }
+                if (contatore >= 2) {
+                    System.out
+                            .println("Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 1.");
+                } else {
+                    casellaDaBloccare.setBlocked(true);
+                    tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+                }
+            } else {
+                if (blacklist1g1.contains(casellaDaBloccare)) {
+                    int contatore = 0;
+                    for (Casella c : blacklist1g1) {
+                        if (c.isBlocked()) {
+                            contatore++;
+                        }
+                    }
+                    if (contatore >= 2) {
+                        System.out.println(
+                                "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 1.");
+                    } else {
+                        casellaDaBloccare.setBlocked(true);
+                        tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+                    }
+                } else {
+                    if (blacklist1g7.contains(casellaDaBloccare)) {
+                        int contatore = 0;
+                        for (Casella c : blacklist1g7) {
+                            if (c.isBlocked()) {
+                                contatore++;
+                            }
+                        }
+                        if (contatore >= 2) {
+                            System.out.println(
+                                    "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 1.");
+                        } else {
+                            casellaDaBloccare.setBlocked(true);
+                            tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Funzione per bloccare una casella adiacente a una pedina a distanza 2.
+     * @param casellaDaBloccare
+     * @param tavolierePartita non può essere final in quanto deve essere modificato.
+     */
+    public void casellainBlacklist2(final Casella casellaDaBloccare, Tavoliere tavolierePartita) {
+        Set<Casella> blacklist2a1 = tavolierePartita.getBlacklist2a1();
+        Set<Casella> blacklist2a7 = tavolierePartita.getBlacklist2a7();
+        Set<Casella> blacklist2g1 = tavolierePartita.getBlacklist2g1();
+        Set<Casella> blacklist2g7 = tavolierePartita.getBlacklist2g7();
+        if (blacklist2a1.contains(casellaDaBloccare)) {
+            int contatore = 0;
+            for (Casella c : blacklist2a1) {
+                if (c.isBlocked()) {
+                    contatore++;
+                }
+            }
+            if (contatore >= INDICEQUATTRO) {
+                System.out.println("Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 2.");
+            } else {
+                casellaDaBloccare.setBlocked(true);
+                tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+            }
+        } else {
+            if (blacklist2a7.contains(casellaDaBloccare)) {
+                int contatore = 0;
+                for (Casella c : blacklist2a7) {
+                    if (c.isBlocked()) {
+                        contatore++;
+                    }
+                }
+                if (contatore >= INDICEQUATTRO) {
+                    System.out
+                            .println("Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 2.");
+                } else {
+                    casellaDaBloccare.setBlocked(true);
+                    tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+                }
+            } else {
+                if (blacklist2g1.contains(casellaDaBloccare)) {
+                    int contatore = 0;
+                    for (Casella c : blacklist2g1) {
+                        if (c.isBlocked()) {
+                            contatore++;
+                        }
+                    }
+                    if (contatore >= INDICEQUATTRO) {
+                        System.out.println(
+                                "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 2.");
+                    } else {
+                        casellaDaBloccare.setBlocked(true);
+                        tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+                    }
+                } else {
+                    if (blacklist2g7.contains(casellaDaBloccare)) {
+                        int contatore = 0;
+                        for (Casella c : blacklist2g7) {
+                            if (c.isBlocked()) {
+                                contatore++;
+                            }
+                        }
+                        if (contatore >= INDICEQUATTRO) {
+                            System.out.println(
+                                    "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 2.");
+                        } else {
+                            casellaDaBloccare.setBlocked(true);
+                            tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Funzione che restituisce il valore numerico dell'indice colonna di una casella.
+     * @param casella
+     * @return
+     */
+    public int colonnaDaBloccare(final String casella) {
+        int c = -1;
+        switch (casella.charAt(INDICEZERO)) {
+            case 'a':
+                c = INDICEZERO;
+            break;
+            case 'b':
+                c = INDICEUNO;
+            break;
+            case 'c':
+                c = INDICEDUE;
+            break;
+            case 'd':
+                c = INDICETRE;
+            break;
+            case 'e':
+                c = INDICEQUATTRO;
+            break;
+            case 'f':
+                c = INDICECINQUE;
+            break;
+            case 'g':
+                c = INDICESEI;
+            break;
+            default:
+                c = -1;
+            break;
+        }
+        return c;
+    }
+
+    /**
+     * Funzione che restituisce il valore numerico dell'indice riga di una colonna.
+     * @param casella
+     * @return
+     */
+    public int rigaDaBloccare(final String casella) {
+        int r = Character.getNumericValue(casella.charAt(INDICEUNO)) - 1;
+        return r;
+    }
+
     // Funzioni per il comando /esci.
     /**
      * Funzione che imposta tutti i possibili alias per la risposta da utente "si".
