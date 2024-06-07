@@ -14,4 +14,5 @@ public final class Costanti {
     public static final int INDICEQUATTRO = 4;
     public static final int INDICECINQUE = 5;
     public static final int INDICESEI = 6;
+    public static final int INDICENOVE = 9;
 }

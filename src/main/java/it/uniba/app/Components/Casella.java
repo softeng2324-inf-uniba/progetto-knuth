@@ -9,6 +9,7 @@ public class Casella {
     private int riga;
     private char colonna;
     private Pedina pedina;
+    private boolean blocked = false;
 
     /**
      * Costruttore oggetto Casella.
@@ -90,5 +91,19 @@ public class Casella {
      */
     public void setColonna(final char colonnainput) {
         this.colonna = colonnainput;
+    }
+
+    /**
+     * Restituisce il valore dell'attributo blocked.
+     * @return
+     */
+    public boolean isBlocked() {
+        return this.blocked;
+    }
+    /**
+     * Imposta il valore dell'attributo blocked.
+     */
+    public void setBlocked(final boolean blockedinput) {
+        this.blocked = blockedinput;
     }
 }
