@@ -40,10 +40,10 @@ public class Mossa {
     }
 /**
  * Funzione che ti permette di passare il turno se non puoi svolgere nessuna mossa.
- * @param tavolierePartita non può essere final poiché viene modificato.
+ * @param tavolierePartitas
  * @param turnoRosso
  */
-public boolean impossibilitadiMovimento(final boolean turnoRosso, Tavoliere tavolierePartita) {
+public boolean impossibilitadiMovimento(final boolean turnoRosso, final Tavoliere tavolierePartita) {
     Set<Casella> giallo = new LinkedHashSet<>();
     Set<Casella> arancione = new LinkedHashSet<>();
     Set<Casella> rosa = new LinkedHashSet<>();
