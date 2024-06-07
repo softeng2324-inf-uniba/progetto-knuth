@@ -39,11 +39,11 @@ public class Mossa {
         tavolierePartita.getTavoliere()[indiciCaselle[INDICETRE]][indiciCaselle[INDICEDUE]].setPedina(turnoRosso);
     }
 /**
- * Funzione che ti permette di passare il turno se non puoi svolgere nessuna mossa
+ * Funzione che ti permette di passare il turno se non puoi svolgere nessuna mossa.
  * @param tavolierePartita non può essere final poiché viene modificato.
  * @param turnoRosso
  */
-public boolean impossibilitàdiMovimento (final boolean turnoRosso , Tavoliere tavolierePartita) {
+public boolean impossibilitadiMovimento(final boolean turnoRosso, Tavoliere tavolierePartita) {
     Set<Casella> giallo = new LinkedHashSet<>();
     Set<Casella> arancione = new LinkedHashSet<>();
     Set<Casella> rosa = new LinkedHashSet<>();
@@ -110,7 +110,7 @@ public boolean impossibilitàdiMovimento (final boolean turnoRosso , Tavoliere t
         }
         boolean passTurno = false;
             if (arancione.isEmpty() && giallo.isEmpty() && rosa.isEmpty()) {
-                passTurno= true;
+                passTurno = true;
                 } else {
             passTurno = false;
         }
