@@ -40,7 +40,7 @@ public class Mossa {
     }
 /**
  * Funzione che ti permette di passare il turno se non puoi svolgere nessuna mossa.
- * @param tavolierePartitas
+ * @param tavolierePartita
  * @param turnoRosso
  */
 public boolean impossibilitadiMovimento(final boolean turnoRosso, final Tavoliere tavolierePartita) {
