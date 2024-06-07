@@ -587,7 +587,7 @@ public class Comandi {
         Colore colore = isMyTurn(turnoRosso);
         int contatore = 0;
         if (partitaInCorso) {
-            scelta = areYouSure("Sei sicuro di voler abbandonare la partita?");
+            scelta = areYouSure("Giocatore " + turnoColor(turnoRosso) + ", vuoi abbandonare la partita? ");
             if (!scelta) {
                 System.out.println("Ritorno alla partita in corso...");
             } else {
@@ -635,13 +635,46 @@ public class Comandi {
      */
     public void tempoTrascorso() {
         if (!isPartitaInCorso()) {
-            System.out.println("Non e' possibile visionare il tempo perhe' non e' in corso nessuna partita");
+            System.out.println("Non e' possibile visionare il tempo perche' non e' in corso nessuna partita");
         } else {
             orarioRichiesta = LocalTime.now();
             int contaTempo = orarioRichiesta.toSecondOfDay() - orarioInizio.toSecondOfDay();
             System.out.println("Tempo trascorso dall'inizio della partita e'" + LocalTime.ofSecondOfDay(contaTempo));
         }
     }
+
+    /**
+     * Funzione che visualizza la cronologia delle mosse.
+     * @param mosse
+     */
+    public void cronologiaMosse(final List<String> mosse) {
+        if (partitaInCorso) {
+            if (mosse.isEmpty()) {
+                System.out.println("Non è stata fatta alcuna mossa.");
+            } else {
+                for (String m : mosse) {
+                    System.out.println(m);
+                }
+            }
+        } else {
+            System.out.println("Non puoi visualizzare la cronologia delle mosse senza una partita in corso.");
+        }
+    }
+    /**
+     * Funzione che visualizza la stringa rosso o blu in base al giocatore.
+     * @param turnoRosso
+     * @return
+     */
+    public String turnoColor(final boolean turnoRosso) {
+        String colore;
+        if (turnoRosso) {
+            colore = "rosso";
+        } else {
+            colore = "blu";
+        }
+        return colore;
+    }
+
     /**
      * Funzione per restituire la variabile che indica se la partita è in corso.
      * @return
