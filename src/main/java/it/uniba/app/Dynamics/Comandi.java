@@ -606,7 +606,7 @@ public class Comandi {
                 }
                 System.out.println("L'avversario vince la partita per abbandono.\n");
                 System.out.println("Il risultato è di: " + contatore + " pedine a 0.\n");
-                tavolierePartita = null;
+                tavolierePartita.pulisciTavoliere();
             }
         } else {
             System.out.println("Nessuna partita in corso");
@@ -641,6 +641,13 @@ public class Comandi {
             int contaTempo = orarioRichiesta.toSecondOfDay() - orarioInizio.toSecondOfDay();
             System.out.println("Tempo trascorso dall'inizio della partita e'" + LocalTime.ofSecondOfDay(contaTempo));
         }
+    }
+    /**
+     * Funzione per impostare il valore di OrarioRichiesta.
+     * @param orarioRichiesto
+     */
+    public void setOrarioRichiesta(final LocalTime orarioRichiesto) {
+        this.orarioRichiesta = orarioRichiesto;
     }
 
     /**

@@ -8,6 +8,8 @@ import static it.uniba.app.Main.Costanti.INDICESEI;
 
 import it.uniba.app.Components.Tavoliere;
 import it.uniba.app.Components.Casella;
+
+import java.time.LocalTime;
 import java.util.LinkedHashSet;
 import java.util.Set;
 /**
@@ -15,6 +17,7 @@ import java.util.Set;
  * Oggetto Mossa, contenente le due tipologie di mossa effettuabile dal giocatore.
  */
 public class Mossa {
+    private Comandi comando = new Comandi();
     /**
      * Funzione che effettua la mossa di tipo spostamento di una pedina.
      * @param indiciCaselle
@@ -115,5 +118,46 @@ public boolean impossibilitadiMovimento(final boolean turnoRosso, final Tavolier
             passTurno = false;
         }
         return passTurno;
+    }
+    /**
+     * Restituisce vero se la partita è finita.
+     * @return
+     */
+    public boolean isFinePartita(final Tavoliere tavolierePartita) {
+        return (impossibilitadiMovimento(true, tavolierePartita) && impossibilitadiMovimento(false, tavolierePartita));
+    }
+
+    /**
+     * Funzione per gestire la fine della partita.
+     * @param tavolierePartita
+     */
+    public void partitaFinita(Tavoliere tavolierePartita) {
+        int contPedineRosso = 0;
+        int contPedineBlu = 0;
+        System.out.println("Tavoliere pieno. La partita è finita.");
+        for (int i = 0; i < (tavolierePartita.getLATO()); i++) {
+            for (int j = 0; j < (tavolierePartita.getLATO()); j++) {
+            if (tavolierePartita.getTavoliere()[i][j].isPedinapresente()) {
+                    String colorePedina = tavolierePartita.getTavoliere()[i][j].getPedina().getColore();
+                    if (colorePedina.equals("rosso")) {
+                        contPedineRosso++;
+                    } else {
+                        contPedineBlu++;
+                    }
+                }
+            }
+        }
+        System.out.println("Il risultato è di: " + contPedineRosso + " pedine a " + contPedineBlu);
+        if (contPedineRosso > contPedineBlu) {
+            System.out.println("Vince il giocatore con le pedine rosse!");
+        } else {
+            if (contPedineRosso < contPedineBlu) {
+                System.out.println("Vince il giocatore con le pedine blu!");
+            } else {
+                System.out.println("Parità!");
+            }
+        }
+        tavolierePartita.pulisciTavoliere();
+        comando.setOrarioRichiesta(LocalTime.now());
     }
 }
