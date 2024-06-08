@@ -117,6 +117,19 @@ public class Tavoliere {
         setBlacklist1();
         setBlacklist2();
     }
+     /**
+     * Funzione per togliere le pedine dal tavoliere a fine gioco.
+     */
+    public void pulisciTavoliere() {
+        for (int i = 0; i < LATO; i++) {
+            char letter = 'a';
+            for (int j = 0; j < LATO; j++) {
+                tavoliere[i][j] = new Casella((i + 1), letter);
+                tavoliere[i][j].setPedinapresente(false);
+                letter++;
+            }
+        }
+    }
 
     /**
      * Restituisce l'attributo caselleBloccate.
