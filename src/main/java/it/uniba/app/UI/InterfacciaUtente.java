@@ -89,7 +89,7 @@ public final class InterfacciaUtente {
     }
 
     /**
-     * Funzione per veficare che la stringa abbia la struttura di una flag.
+     * Funzione per veficare che la stringa abbia la struttura di una mossa.
      * @param str
      * @return
      */
