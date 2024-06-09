@@ -1,28 +1,51 @@
 package it.uniba.app.UI;
+
 import static it.uniba.app.Main.App.SCAN;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.ArrayList;
+import java.util.List;
+
+import it.uniba.app.Components.Casella;
 import it.uniba.app.Components.Tavoliere;
 import it.uniba.app.Dynamics.Comandi;
+import it.uniba.app.Dynamics.Mossa;
+
+import static it.uniba.app.Main.Costanti.INDICEZERO;
+import static it.uniba.app.Main.Costanti.INDICEUNO;
+import static it.uniba.app.Main.Costanti.INDICEDUE;
+import static it.uniba.app.Main.Costanti.INDICETRE;
+import static it.uniba.app.Main.Costanti.INDICEQUATTRO;
+import static it.uniba.app.Main.Costanti.INDICECINQUE;
+import static it.uniba.app.Main.Costanti.INDICESEI;
+import static it.uniba.app.Main.Costanti.INDICEMENOUNO;
+
 /**
  * Class boundary
  * Classe per l'implementazione della interfaccia utente.
  */
 public final class InterfacciaUtente {
-    private String s; //comando scritto da linea di comando
+    private String s; // comando scritto da linea di comando
     private final String regComando;
     private final String regFlag;
+    private final String regMossa;
     private final Comandi comando = new Comandi();
     private Tavoliere tavolierePartita = new Tavoliere();
+    private Mossa mossa = new Mossa();
     private boolean turnoRosso = true;
     private static final InterfacciaUtente INSTANCE = new InterfacciaUtente();
+    private List<String> cronMosse = new ArrayList<>();
 
     /**
      * Definizione delle strutture di comando e di flag.
      */
     private InterfacciaUtente() {
         this.regFlag = "[-]{1,2}[a-zA-Z]+";
-        this.regComando = "[/]{1}[a-zA-Z]+";
+        this.regComando = "[/]{1}[a-zA-Z]+ ?([a-g][1-7]){0,1}";
+        this.regMossa = "[a-g][1-7][-][a-g][1-7]";
     }
+
     /**
      * Design Pattern "Singleton" per l'univocità dell'istanza.
      * @return
@@ -30,6 +53,7 @@ public final class InterfacciaUtente {
     public static InterfacciaUtente getInstance() {
         return INSTANCE;
     }
+
     /**
      * Funzione con il messaggio di avvio app.
      */
@@ -65,52 +89,153 @@ public final class InterfacciaUtente {
     }
 
     /**
-     * Funzione che rimanda ad ogni comando in base alla stringa scritta dall'utente.
+     * Funzione per veficare che la stringa abbia la struttura di una mossa.
+     * @param str
+     * @return
+     */
+    public boolean isAMove(final String str) {
+        boolean match = str.matches(regMossa);
+        return match;
+    }
+
+    /**
+     * Funzione che rimanda ad ogni comando in base alla stringa scritta
+     * dall'utente.
      */
     public void executeCommands() {
-        System.out.print("Scrivere comando o una flag : ");
-        this.s = SCAN.nextLine();
-        if (isACommand(s)) {
-            switch (s) {
-                case "/help":
-                    comando.help();
-                    break;
-                case "/gioca":
-                    comando.gioca(tavolierePartita);
-                    System.out.println("Inizia il rosso.");
-                    comando.tavoliereAttuale(tavolierePartita);
-                    break;
-                case "/vuoto":
-                    tavolierePartita.tavoliereVuoto();
-                    break;
-                case "/tavoliere":
-                    comando.tavoliereAttuale(tavolierePartita);
-                    break;
-                case "/qualimosse":
-                    comando.qualimosse(tavolierePartita, turnoRosso);
-                    break;
-                case "/abbandona":
-                    comando.abbandona(tavolierePartita, turnoRosso);
-                    break;
-                case "/esci":
-                    comando.esci();
-                    break;
-                default:
-                    System.out.println("Comando non riconosciuto, verifica che sia scritto correttamente.");
-                    break;
+        if (!mossa.isFinePartita(tavolierePartita) || !comando.isPartitaInCorso()) {
+            if (!mossa.impossibilitadiMovimento(turnoRosso, tavolierePartita) || !comando.isPartitaInCorso()) {
+                System.out.print("Scrivere comando, flag o fare una mossa[del tipo a1-a2] : ");
+                this.s = SCAN.nextLine();
+                String casBlocca = null;
+                String[] stringTokens = s.split("\\s");
+                s = stringTokens[0];
+                if (stringTokens.length == 2) {
+                    casBlocca = stringTokens[1];
+                    Pattern pattern = Pattern.compile("([a-g][1-7])?");
+                    Matcher matcher = pattern.matcher(casBlocca);
+                    boolean matchFound = matcher.matches();
+                    if (matchFound) {
+                        casBlocca = stringTokens[1];
+                    } else {
+                        casBlocca = null;
+                    }
+                }
+
+                if (isACommand(s)) {
+                    switch (s) {
+                        case "/help":
+                            comando.help();
+                            break;
+                        case "/gioca":
+                            boolean wasPartitaInCorso;
+                            wasPartitaInCorso = comando.isPartitaInCorso();
+                            comando.gioca(tavolierePartita);
+                            if (!wasPartitaInCorso) {
+                                cronMosse.clear();
+                                System.out.println("Inizia il rosso.");
+                                comando.tavoliereAttuale(tavolierePartita);
+                            }
+                            break;
+                        case "/vuoto":
+                            tavolierePartita.tavoliereVuoto();
+                            break;
+                        case "/tavoliere":
+                            comando.tavoliereAttuale(tavolierePartita);
+                            break;
+                        case "/qualimosse":
+                            comando.qualimosse(tavolierePartita, turnoRosso);
+                            break;
+                        case "/mosse":
+                            comando.cronologiaMosse(cronMosse);
+                            break;
+                        case "/tempo":
+                            comando.tempoTrascorso();
+                            break;
+                        case "/blocca":
+                            comando.blocca(casBlocca, tavolierePartita, cronMosse);
+                            comando.tavoliereAttuale(tavolierePartita);
+                            break;
+                        case "/abbandona":
+                            comando.abbandona(tavolierePartita, turnoRosso);
+                            turnoRosso = true;
+                            break;
+                        case "/esci":
+                            comando.esci();
+                            break;
+                        default:
+                            System.out.println("Comando non riconosciuto, verifica che sia scritto correttamente.");
+                            break;
+                    }
+                } else {
+                    if (isAFlag(s)) {
+                        if ("--help".equals(s) || "-h".equals(s)) {
+                            comando.help();
+                        } else {
+                            System.out.println("Flag non riconosciuta, verifica che sia scritta correttamente.");
+                        }
+                    } else if (isAMove(s)) {
+                        if (comando.isPartitaInCorso()) {
+                            int s0 = convertLettertoNumber(s.charAt(INDICEZERO));
+                            int s1 = Character.getNumericValue(s.charAt(INDICEUNO)) - INDICEUNO;
+                            int s3 = convertLettertoNumber(s.charAt(INDICETRE));
+                            int s4 = Character.getNumericValue(s.charAt(INDICEQUATTRO)) - INDICEUNO;
+                            Casella casPart = tavolierePartita.getTavoliere()[s1][s0];
+                            Casella casArrivo = tavolierePartita.getTavoliere()[s4][s3];
+                            if (casPart.isPedinapresente() && casPart.getPedina().getColoreBoolean() == turnoRosso) {
+                                if (!casArrivo.isPedinapresente()) {
+                                    if (!casArrivo.isBlocked()) {
+                                        int[] indiciCaselle = {s0, s1, s3, s4};
+                                        int difcol = Math.abs(s0 - s3);
+                                        int difriga = Math.abs(s1 - s4);
+                                        if ((difriga == 1 && difcol != 2) || (difcol == 1 && difriga != 2)) {
+                                            mossa.creazione(indiciCaselle, tavolierePartita, turnoRosso);
+                                            comando.tavoliereAttuale(tavolierePartita);
+                                            String mossTurno = "";
+                                            mossTurno = phraseColorful(turnoRosso) + "(" + isTurnoRosso() + ") " + s;
+                                            mossTurno = mossTurno + "\033[39m";
+                                            cronMosse.add(mossTurno);
+                                            turnoRosso = !turnoRosso;
+                                        } else {
+                                            if (difcol == 2 || difriga == 2) {
+                                                mossa.spostamento(indiciCaselle, tavolierePartita, turnoRosso);
+                                                comando.tavoliereAttuale(tavolierePartita);
+                                                String mossTurn = "";
+                                                mossTurn = phraseColorful(turnoRosso) + "(" + isTurnoRosso() + ") " + s;
+                                                mossTurn = mossTurn + "\033[39m";
+                                                cronMosse.add(mossTurn);
+                                                turnoRosso = !turnoRosso;
+                                            } else {
+                                                System.out.println("Mossa non valida : caselle non compatibili.");
+                                            }
+                                        }
+                                    } else {
+                                        System.out.println("Caselle non accessibili in questo tavoliere.");
+                                        }
+                                } else {
+                                    System.out.println("La casella d'arrivo non è valida. Scegli una casella vuota.");
+                                }
+                            } else {
+                                System.out.println("Casella di partenza non valida. Scegli una pedina del tuo colore.");
+                            }
+                    } else {
+                        System.out.println("La partita non è ancora iniziata. Usa il comando /gioca per iniziarla.");
+                    }
+                } else {
+                    System.out.println("Formato comando/flag non valido (/, - o -- seguito da parola chiave)");
+                }
             }
         } else {
-            if (isAFlag(s)) {
-                if ("--help".equals(s) || "-h".equals(s)) {
-                    comando.help();
-                } else {
-                    System.out.println("Flag non riconosciuta, verifica che sia scritta correttamente.");
-                }
-            } else {
-                System.out.println("Formato comando/flag non valido (/, - o -- seguito da parola chiave)");
-            }
+            turnoRosso = !turnoRosso;
+            System.out.println("Non hai a disposizione alcuna mossa. Il turno passa a " + isTurnoRosso());
         }
-    }
+    } else {
+            mossa.partitaFinita(tavolierePartita);
+            comando.setPartitaInCorso(false);
+            turnoRosso = true;
+        }
+}
+
     /**
      * Restituisce il colore che deve effettuare il turno corrente.
      * @return
@@ -123,5 +248,57 @@ public final class InterfacciaUtente {
             color = "Blu";
         }
         return color;
+    }
+
+    /**
+     * Funzione per colorare la frase nella cronologia mosse.
+     * @param turnRosso
+     * @return
+     */
+    public String phraseColorful(final boolean turnRosso) {
+        String codice;
+        if (turnRosso) {
+            codice = "\033[38;5;196m";
+        } else {
+            codice = "\033[38;5;27m";
+        }
+        return codice;
+    }
+
+    /**
+     * Funzione che converte una lettera in un numero in base alla sua posizione
+     * nell'alfabeto.
+     * @param indice
+     * @return
+     */
+    public int convertLettertoNumber(final char indice) {
+        int i;
+        switch (indice) {
+            case 'a':
+                i = INDICEZERO;
+                break;
+            case 'b':
+                i = INDICEUNO;
+                break;
+            case 'c':
+                i = INDICEDUE;
+                break;
+            case 'd':
+                i = INDICETRE;
+                break;
+            case 'e':
+                i = INDICEQUATTRO;
+                break;
+            case 'f':
+                i = INDICECINQUE;
+                break;
+            case 'g':
+                i = INDICESEI;
+                break;
+            default:
+                i = INDICEMENOUNO;
+                break;
+        }
+        return i;
     }
 }

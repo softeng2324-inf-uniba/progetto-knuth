@@ -147,7 +147,7 @@ public class Comandi {
                 }
             }
         } else {
-            System.out.print("Nessuna partita in corso. Per iniziare una nuova partita utilizza il comando /gioca ");
+            System.out.println("Nessuna partita in corso. Per iniziare una nuova partita utilizza il comando /gioca ");
         }
     }
      /**
