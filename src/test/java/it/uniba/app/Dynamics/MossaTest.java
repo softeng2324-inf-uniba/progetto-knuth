@@ -66,6 +66,7 @@ class MossaTest {
         "la pedina dev'essere presente");
     }
     @Test
+    @DisplayName("Controlla che l'app invii un'eccezione in caso di indici non validi.")
     void testIndiciNonValidi() {
         int[] indiciCaselle = {INDICEZERO, INDICEUNO, INDICENONVALIDO, INDICENONVALIDO};
 

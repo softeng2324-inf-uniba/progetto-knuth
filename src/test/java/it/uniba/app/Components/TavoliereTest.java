@@ -1,5 +1,6 @@
 package it.uniba.app.Components;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -15,6 +16,7 @@ class TavoliereTest {
     private Tavoliere tavoliere = new Tavoliere();
 
     @Test
+    @DisplayName("Controlla che il tavoliere vuoto sia restituito correttamente.")
     void testTavoliereVuoto() {
         ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
         System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
