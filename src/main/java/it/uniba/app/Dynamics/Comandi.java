@@ -687,4 +687,11 @@ public class Comandi {
     public boolean isPartitaInCorso() {
         return partitaInCorso;
     }
+    /**
+     * Funzione per restituire l'orario di inizio partita.
+     * @return
+     */
+    public LocalTime getOrarioInizio() {
+        return orarioInizio;
+    }
 }
