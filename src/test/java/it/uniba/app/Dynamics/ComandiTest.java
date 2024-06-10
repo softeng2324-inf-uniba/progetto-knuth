@@ -23,7 +23,8 @@ class ComandiTest {
 
         private Tavoliere tavoliere;
         private Comandi comando;
-        private final String partitaGiaInCorso = "Una partita e' gia' in corso, impossibile avviarne una nuova\n";
+        private static final String PARTITAINCORSO = "Una partita e' gia' in corso, impossibile avviarne una nuova";
+
         /**
          * Inizializzazioni preliminari ai test.
          */
@@ -44,7 +45,7 @@ class ComandiTest {
             comando.gioca(tavoliere);
 
             System.setOut(outputOriginale);
-            String messaggioAtteso = partitaGiaInCorso.replace("\r\n", "\n").trim();
+            String messaggioAtteso = PARTITAINCORSO.replace("\r\n", "\n").trim();
             String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
 
             assertEquals(messaggioAtteso, messaggioEffettivo,
