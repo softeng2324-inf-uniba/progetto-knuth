@@ -6,15 +6,19 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 
-public class TavoliereTest {
-    Tavoliere tavoliere = new Tavoliere();
-    
+/**
+ * Classe di test per le funzioni relative alla classe Tavoliere.
+ */
+class TavoliereTest {
+    private Tavoliere tavoliere = new Tavoliere();
+
     @Test
     void testTavoliereVuoto() {
         ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(contenutoDiStampa));
-        
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+
         StringBuilder valoreAtteso = new StringBuilder();
         char letter = 'a';
 
@@ -44,7 +48,8 @@ public class TavoliereTest {
 
                 tavoliere.tavoliereVuoto();
 
-                assertEquals(valoreAtteso.toString(), contenutoDiStampa.toString());
+                assertEquals(valoreAtteso.toString(), contenutoDiStampa.toString(StandardCharsets.UTF_8),
+                "le stringhe devono coincidere.");
             }
     }
 
