@@ -150,7 +150,7 @@ public class Comandi {
             System.out.println("Nessuna partita in corso. Per iniziare una nuova partita utilizza il comando /gioca ");
         }
     }
-     /**
+    /**
      * Funzioni per la visualizzione delle mosse possibili per l'utente (/qualimosse).
      * @param tavolierePartita
      * @param turnoRosso
@@ -199,7 +199,7 @@ public class Comandi {
                                     int diffcolonna = Math.abs(n - j);
                                     if ((diffriga == 1 && diffcolonna != 2) || diffcolonna == 1 && diffriga != 2) {
                                         if (!tavolieretemp[m][n].isPedinapresente()) {
-                                            if (!arancione.contains(tavolieretemp[m][n])) {
+                                            if (!arancione.contains(tavolieretemp[m][n]) && !rosa.contains(tavolieretemp[m][n])) {
                                                 giallo.add(tavolieretemp[m][n]);
                                             } else {
                                                 arancione.remove(tavolieretemp[m][n]);
@@ -209,7 +209,7 @@ public class Comandi {
                                     } else {
                                         if (Math.abs(m - i) == 2 || Math.abs(n - j) == 2) {
                                             if (!tavolieretemp[m][n].isPedinapresente()) {
-                                                if (!giallo.contains(tavolieretemp[m][n])) {
+                                                if (!giallo.contains(tavolieretemp[m][n]) && !rosa.contains(tavolieretemp[m][n])) {
                                                     arancione.add(tavolieretemp[m][n]);
                                                 } else {
                                                     giallo.remove(tavolieretemp[m][n]);
@@ -239,25 +239,22 @@ public class Comandi {
                     if (tavolieretemp[i][j].isPedinapresente()) {
                         System.out.print("|" + tavolieretemp[i][j].getPedina().toString());
                     } else {
-                        if (!tavolieretemp[i][j].isBlocked()) {
+                        if (tavolieretemp[i][j].isBlocked()) {
+                            System.out.print("|" + "\033[48;5;243m" + "   " + "\033[49m");
+                        } else {
                             if (giallo.contains(tavolieretemp[i][j])) {
                                 System.out.print("|" + "\033[48;5;226m" + "   " + "\033[49m");
-                            }
-                            if (arancione.contains(tavolieretemp[i][j])) {
-                                System.out.print("|" + "\033[48;5;208m" + "   " + "\033[49m");
-                            }
-                            if (rosa.contains(tavolieretemp[i][j])) {
-                                System.out.print("|" + "\033[48;5;206m" + "   " + "\033[49m");
-                            }
-                            if (!giallo.contains(tavolieretemp[i][j])) {
-                                if (!arancione.contains(tavolieretemp[i][j])) {
-                                    if (!rosa.contains(tavolieretemp[i][j])) {
+                            } else {
+                                if (arancione.contains(tavolieretemp[i][j])) {
+                                    System.out.print("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                                } else {
+                                    if (rosa.contains(tavolieretemp[i][j])) {
+                                        System.out.print("|" + "\033[48;5;206m" + "   " + "\033[49m");
+                                    } else {
                                         System.out.print("| " + "  ");
                                     }
                                 }
                             }
-                        } else {
-                            System.out.print("|" + "\033[48;5;243m" + "   " + "\033[49m");
                         }
                     }
                 }
@@ -303,30 +300,38 @@ public class Comandi {
     public void blocca(final String casella, Tavoliere tavolierePartita, final List<String> cronMosse) {
         if (isPartitaInCorso()) {
             if (cronMosse.isEmpty()) {
-                int i = rigaDaBloccare(casella);
-                int j = colonnaDaBloccare(casella);
-                Casella casellaDaBloccare = tavolierePartita.getTavoliere()[i][j];
-                if (casellaDaBloccare.isBlocked()) {
-                    System.out.println("Casella già bloccata.");
-                } else {
-                    if (tavolierePartita.getCaselleBloccate() >= INDICENOVE) {
-                        System.out.println("E' possibile bloccare un massimo di 9 caselle per partita.");
-                    } else {
-                        Set<Casella> blacklist1 = tavolierePartita.getBlacklist1();
-                        Set<Casella> blacklist2 = tavolierePartita.getBlacklist2();
-                        if (!blacklist1.contains(casellaDaBloccare) && !blacklist2.contains(casellaDaBloccare)) {
-                            casellaDaBloccare.setBlocked(true);
-                            tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+                if (casella != null || casella == " " || casella == "") {
+                    int i = rigaDaBloccare(casella);
+                    int j = colonnaDaBloccare(casella);
+                    Casella casellaDaBloccare = tavolierePartita.getTavoliere()[i][j];
+                    if (!casellaDaBloccare.isPedinapresente()) {
+                        if (casellaDaBloccare.isBlocked()) {
+                            System.out.println("Casella già bloccata.");
                         } else {
-                            if (blacklist1.contains(casellaDaBloccare)) {
-                                casellaInBlacklist1(casellaDaBloccare, tavolierePartita);
+                            if (tavolierePartita.getCaselleBloccate() >= INDICENOVE) {
+                                System.out.println("E' possibile bloccare un massimo di 9 caselle per partita.");
                             } else {
-                                if (blacklist2.contains(casellaDaBloccare)) {
-                                    casellainBlacklist2(casellaDaBloccare, tavolierePartita);
+                                Set<Casella> blacklist1 = tavolierePartita.getBlacklist1();
+                                Set<Casella> blacklist2 = tavolierePartita.getBlacklist2();
+                                if (!blacklist1.contains(casellaDaBloccare) && !blacklist2.contains(casellaDaBloccare)) {
+                                    casellaDaBloccare.setBlocked(true);
+                                    tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+                                } else {
+                                    if (blacklist1.contains(casellaDaBloccare)) {
+                                        casellaInBlacklist1(casellaDaBloccare, tavolierePartita);
+                                    } else {
+                                        if (blacklist2.contains(casellaDaBloccare)) {
+                                            casellainBlacklist2(casellaDaBloccare, tavolierePartita);
+                                        }
+                                    }
                                 }
                             }
                         }
+                    } else {
+                        System.out.println("Non è possibile bloccare una casella piena.");
                     }
+                } else {
+                    System.out.println("Non è stata indicata alcuna casella da bloccare.");
                 }
             } else {
                 System.out.println("Non puoi bloccare una casella a partita già iniziata!");
