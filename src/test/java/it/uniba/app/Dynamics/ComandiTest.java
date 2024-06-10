@@ -38,14 +38,14 @@ class ComandiTest {
         void testMessaggioPartitaGiaInCorso() {
             ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
             PrintStream outputOriginale = System.out;
-            System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8)));
+            System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
 
             comando.setPartitaInCorso(true);
             comando.gioca(tavoliere);
 
             System.setOut(outputOriginale);
             String messaggioAtteso = partitaGiaInCorso.replace("\r\n", "\n").trim();
-            String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8)).replace("\r\n", "\n").trim();
+            String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
 
             assertEquals(messaggioAtteso, messaggioEffettivo,
             "le due stringhe devono corrispondere");
