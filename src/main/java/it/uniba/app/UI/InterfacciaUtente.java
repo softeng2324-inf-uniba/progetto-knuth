@@ -1,11 +1,10 @@
 package it.uniba.app.UI;
 
-import static it.uniba.app.Main.App.SCAN;
-
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 import it.uniba.app.Components.Casella;
 import it.uniba.app.Components.Tavoliere;
@@ -102,11 +101,11 @@ public final class InterfacciaUtente {
      * Funzione che rimanda ad ogni comando in base alla stringa scritta
      * dall'utente.
      */
-    public void executeCommands() {
+    public void executeCommands(final Scanner scan) {
         if (!mossa.isFinePartita(tavolierePartita) || !comando.isPartitaInCorso()) {
             if (!mossa.impossibilitadiMovimento(turnoRosso, tavolierePartita) || !comando.isPartitaInCorso()) {
                 System.out.print("Scrivere comando, flag o fare una mossa[del tipo a1-a2] : ");
-                this.s = SCAN.nextLine();
+                this.s = scan.nextLine();
                 String casBlocca = null;
                 String[] stringTokens = s.split("\\s");
                 s = stringTokens[0];
@@ -157,11 +156,14 @@ public final class InterfacciaUtente {
                             comando.tavoliereAttuale(tavolierePartita);
                             break;
                         case "/abbandona":
-                            comando.abbandona(tavolierePartita, turnoRosso);
+                            comando.abbandona(tavolierePartita, turnoRosso, scan);
                             turnoRosso = true;
                             break;
                         case "/esci":
-                            comando.esci();
+                            String siNo = comando.esci(scan);
+                            if (siNo.equals("si")) {
+                                Runtime.getRuntime().halt(0);
+                            }
                             break;
                         default:
                             System.out.println("Comando non riconosciuto, verifica che sia scritto correttamente.");

@@ -1,6 +1,5 @@
 package it.uniba.app.Dynamics;
 
-import static it.uniba.app.Main.App.SCAN;
 import static it.uniba.app.Main.Costanti.INDICECINQUE;
 import static it.uniba.app.Main.Costanti.INDICEDUE;
 import static it.uniba.app.Main.Costanti.INDICENOVE;
@@ -16,6 +15,7 @@ import it.uniba.app.Components.Casella;
 import it.uniba.app.Components.Tavoliere;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Scanner;
 /**
  * Classe Control
  * Classe che contiene i comandi invocabili dall'utente, definendo quindi la logica dell'applicazione.
@@ -565,13 +565,14 @@ public class Comandi {
     /**
      * Funzione per chiedere all'utente se è sicuro di voler chiudere il gioco.
      * @param stringaDaLeggere
+     * @param scan
      * @return
      */
-    public boolean areYouSure(final String stringaDaLeggere) {
+    public boolean areYouSure(final String stringaDaLeggere, final Scanner scan) {
         yesAlias = setYesAlias();
         noAlias = setNoAlias();
         System.out.print(stringaDaLeggere);
-        this.s = SCAN.nextLine();
+        this.s = scan.nextLine();
         scelta = yesAlias.contains(s);
         if (!scelta) {
             scelta = !(noAlias.contains(s));
@@ -582,12 +583,13 @@ public class Comandi {
      * Funzione che ti permette di abbandonare la partita.
      * @param tavolierePartita non può essere final in quanto deve essere modificato.
      * @param turnoRosso
+     * @param scan
      */
-    public void abbandona(Tavoliere tavolierePartita, final boolean turnoRosso) {
+    public void abbandona(Tavoliere tavolierePartita, final boolean turnoRosso, final Scanner scan) {
         Colore colore = isMyTurn(turnoRosso);
         int contatore = 0;
         if (partitaInCorso) {
-            scelta = areYouSure("Giocatore " + turnoColor(turnoRosso) + ", vuoi abbandonare la partita? ");
+            scelta = areYouSure("Giocatore " + turnoColor(turnoRosso) + ", vuoi abbandonare la partita? ", scan);
             if (!scelta) {
                 System.out.println("Ritorno alla partita in corso...");
             } else {
@@ -613,21 +615,17 @@ public class Comandi {
         }
     }
     /**
-     * Funzione per chiudere definitivamente il gioco.
-     */
-    public void totalExit() {
-        Runtime.getRuntime().halt(0);
-    }
-    /**
      * Funzione per uscire dal gioco.
+     * * @param scan
      */
-    public void esci() {
-        scelta = areYouSure("Sei sicuro di chiudere il gioco? ");
+    public String esci(final Scanner scan) {
+        scelta = areYouSure("Sei sicuro di chiudere il gioco? ", scan);
         if (!scelta)  {
             System.out.println("Ritorno alla partita in corso...");
+            return "no";
         } else {
             System.out.println("Chiusura della partita in corso...");
-            totalExit();
+            return "si";
         }
     }
     /**
