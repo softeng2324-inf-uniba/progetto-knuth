@@ -199,21 +199,25 @@ public class Comandi {
                                     int diffcolonna = Math.abs(n - j);
                                     if ((diffriga == 1 && diffcolonna != 2) || diffcolonna == 1 && diffriga != 2) {
                                         if (!tavolieretemp[m][n].isPedinapresente()) {
-                                            if (!arancione.contains(tavolieretemp[m][n]) && !rosa.contains(tavolieretemp[m][n])) {
-                                                giallo.add(tavolieretemp[m][n]);
+                                            if (!arancione.contains(tavolieretemp[m][n])) {
+                                                if (!rosa.contains(tavolieretemp[m][n])) {
+                                                    giallo.add(tavolieretemp[m][n]);
+                                                }
                                             } else {
-                                                arancione.remove(tavolieretemp[m][n]);
-                                                rosa.add(tavolieretemp[m][n]);
+                                                    arancione.remove(tavolieretemp[m][n]);
+                                                    rosa.add(tavolieretemp[m][n]);
                                             }
                                         }
                                     } else {
                                         if (Math.abs(m - i) == 2 || Math.abs(n - j) == 2) {
                                             if (!tavolieretemp[m][n].isPedinapresente()) {
-                                                if (!giallo.contains(tavolieretemp[m][n]) && !rosa.contains(tavolieretemp[m][n])) {
-                                                    arancione.add(tavolieretemp[m][n]);
+                                                if (!giallo.contains(tavolieretemp[m][n])) {
+                                                    if (!rosa.contains(tavolieretemp[m][n])) {
+                                                        arancione.add(tavolieretemp[m][n]);
+                                                    }
                                                 } else {
-                                                    giallo.remove(tavolieretemp[m][n]);
-                                                    rosa.add(tavolieretemp[m][n]);
+                                                        giallo.remove(tavolieretemp[m][n]);
+                                                        rosa.add(tavolieretemp[m][n]);
                                                 }
                                             }
                                         }
@@ -300,7 +304,8 @@ public class Comandi {
     public void blocca(final String casella, Tavoliere tavolierePartita, final List<String> cronMosse) {
         if (isPartitaInCorso()) {
             if (cronMosse.isEmpty()) {
-                if (casella != null || casella == " " || casella == "") {
+                String vuota = null;
+                if (casella != vuota) {
                     int i = rigaDaBloccare(casella);
                     int j = colonnaDaBloccare(casella);
                     Casella casellaDaBloccare = tavolierePartita.getTavoliere()[i][j];
@@ -313,16 +318,17 @@ public class Comandi {
                             } else {
                                 Set<Casella> blacklist1 = tavolierePartita.getBlacklist1();
                                 Set<Casella> blacklist2 = tavolierePartita.getBlacklist2();
-                                if (!blacklist1.contains(casellaDaBloccare) && !blacklist2.contains(casellaDaBloccare)) {
-                                    casellaDaBloccare.setBlocked(true);
-                                    tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+                                if (!blacklist1.contains(casellaDaBloccare)) {
+                                    if (!blacklist2.contains(casellaDaBloccare)) {
+                                        casellaDaBloccare.setBlocked(true);
+                                        tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
+                                    }
                                 } else {
                                     if (blacklist1.contains(casellaDaBloccare)) {
                                         casellaInBlacklist1(casellaDaBloccare, tavolierePartita);
-                                    } else {
-                                        if (blacklist2.contains(casellaDaBloccare)) {
-                                            casellainBlacklist2(casellaDaBloccare, tavolierePartita);
-                                        }
+                                    }
+                                    if (blacklist2.contains(casellaDaBloccare)) {
+                                        casellainBlacklist2(casellaDaBloccare, tavolierePartita);
                                     }
                                 }
                             }

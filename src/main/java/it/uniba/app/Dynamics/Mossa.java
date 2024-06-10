@@ -85,22 +85,30 @@ public boolean impossibilitadiMovimento(final boolean turnoRosso, final Tavolier
                                     int diffriga = Math.abs(m - i);
                                     int diffcolonna = Math.abs(n - j);
                                     if ((diffriga == 1 && diffcolonna != 2) || diffcolonna == 1 && diffriga != 2) {
-                                        if (!tavolieretemp[m][n].isPedinapresente() && !tavolieretemp[m][n].isBlocked()) {
-                                            if (!arancione.contains(tavolieretemp[m][n]) && !rosa.contains(tavolieretemp[m][n])) {
-                                                giallo.add(tavolieretemp[m][n]);
-                                            } else {
-                                                arancione.remove(tavolieretemp[m][n]);
-                                                rosa.add(tavolieretemp[m][n]);
+                                        if (!tavolieretemp[m][n].isPedinapresente()) {
+                                            if (!tavolieretemp[m][n].isBlocked()) {
+                                                if (!arancione.contains(tavolieretemp[m][n])) {
+                                                    if (!rosa.contains(tavolieretemp[m][n])) {
+                                                        giallo.add(tavolieretemp[m][n]);
+                                                    }
+                                                } else {
+                                                        arancione.remove(tavolieretemp[m][n]);
+                                                        rosa.add(tavolieretemp[m][n]);
+                                                }
                                             }
                                         }
                                     } else {
                                         if (Math.abs(m - i) == 2 || Math.abs(n - j) == 2) {
-                                            if (!tavolieretemp[m][n].isPedinapresente() && !tavolieretemp[m][n].isBlocked()) {
-                                                if (!giallo.contains(tavolieretemp[m][n]) && !rosa.contains(tavolieretemp[m][n])) {
-                                                    arancione.add(tavolieretemp[m][n]);
-                                                } else {
-                                                    giallo.remove(tavolieretemp[m][n]);
-                                                    rosa.add(tavolieretemp[m][n]);
+                                            if (!tavolieretemp[m][n].isPedinapresente()) {
+                                                if (!tavolieretemp[m][n].isBlocked()) {
+                                                    if (!giallo.contains(tavolieretemp[m][n])) {
+                                                        if (!rosa.contains(tavolieretemp[m][n])) {
+                                                            arancione.add(tavolieretemp[m][n]);
+                                                        }
+                                                    } else {
+                                                        giallo.remove(tavolieretemp[m][n]);
+                                                        rosa.add(tavolieretemp[m][n]);
+                                                    }
                                                 }
                                             }
                                         }
