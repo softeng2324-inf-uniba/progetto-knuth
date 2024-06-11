@@ -705,4 +705,50 @@ public class Comandi {
     public LocalTime getOrarioInizio() {
         return orarioInizio;
     }
+    /**
+     * Funzione che gestisce la cattura delle pedina alla fine di ogni turno.
+     * @param tavolierePartita non può essere final in quanto deve essere modificato.
+     * @param turnoRosso
+     */
+    public void cattura(Tavoliere tavolierePartita, final boolean turnoRosso, final int[] indiciCaselle) {
+        Colore colore = isMyTurn(turnoRosso);
+        int iInf;
+        int iSup;
+        int jInf;
+        int jSup;
+        int i = indiciCaselle[INDICETRE];
+        int j = indiciCaselle[INDICEDUE];
+        if (i - 1 >= INDICEZERO) {
+            iInf = i - 1;
+        } else {
+            iInf = 0;
+        }
+        if (i + 1 <= INDICESEI) {
+            iSup = i + 2;
+        } else {
+            iSup = INDICESEI + 1;
+        }
+        if (j - 1 >= INDICEZERO) {
+            jInf = j - 1;
+        } else {
+            jInf = INDICEZERO;
+        }
+        if (j + 1 <= INDICESEI) {
+            jSup = j + 2;
+        } else {
+            jSup = INDICESEI + 1;
+        }
+        for (int m = iInf; m < iSup; m++) {
+                for (int n = jInf; n < jSup; n++) {
+                    if (tavolierePartita.getTavoliere()[m][n].isPedinapresente()) {
+                            String colorePedina = tavolierePartita.getTavoliere()[m][n].getPedina().getColore();
+                            if (!(this.confrontacolori(colore, colorePedina))) {
+                                tavolierePartita.getTavoliere()[m][n].removePedina();
+                                tavolierePartita.getTavoliere()[m][n].setPedina(turnoRosso);
+                            }
+                        }
+                }
+        }
+    }
+
 }
