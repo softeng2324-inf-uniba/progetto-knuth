@@ -662,9 +662,10 @@ public class Comandi {
     /**
      * Funzione che visualizza la cronologia delle mosse.
      * @param mosse
+     * @param partitaCorso
      */
-    public void cronologiaMosse(final List<String> mosse) {
-        if (partitaInCorso) {
+    public void cronologiaMosse(final List<String> mosse, final boolean partitaCorso) {
+        if (partitaCorso) {
             if (mosse.isEmpty()) {
                 System.out.println("Non è stata fatta alcuna mossa.");
             } else {
@@ -676,6 +677,7 @@ public class Comandi {
             System.out.println("Non puoi visualizzare la cronologia delle mosse senza una partita in corso.");
         }
     }
+
     /**
      * Funzione che visualizza la stringa rosso o blu in base al giocatore.
      * @param turnoRosso

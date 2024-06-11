@@ -5,16 +5,23 @@ import org.junit.jupiter.api.BeforeEach;
 
 import static it.uniba.app.Main.Costanti.INDICESEI;
 import static it.uniba.app.Main.Costanti.INDICEZERO;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+import java.util.Set;
 
 import org.junit.jupiter.api.DisplayName;
 import it.uniba.app.Components.Tavoliere;
+import it.uniba.app.Dynamics.Comandi.Colore;;
 
 /**
  * Classe di test per le funzioni relative alla classe Comandi.
@@ -109,5 +116,152 @@ class ComandiTest {
 
         assertNotNull(comando.getOrarioInizio(),
         "deve restituire un orario valido, ovvero non nullo");
+    }
+
+    //Test per la funzione esci
+    @Test
+    @DisplayName("Controllo della funzione esci() nel caso in cui l'utente voglia uscire dall'app")
+    void testEsciAccepted() {
+        Scanner sc = new Scanner("Si\n");
+        String result = comando.esci(sc);
+        assertEquals("si", result, "l'app si chiude se l'utente dice si");
+    }
+
+    @Test
+    @DisplayName("Controllo della funzione esci() nel caso in cui l'utente non voglia uscire dall'app")
+    void testEsciDeclined() {
+        Scanner sc = new Scanner("No\n");
+        String result = comando.esci(sc);
+        assertEquals("no", result, "l'app non si chiude se l'utente dice no");
+    }
+
+    @Test
+    @DisplayName("Controllo della funzione esci() nel caso in cui l'utente dà un input non comprensibile")
+    void testEsciIndecided() {
+        Scanner sc = new Scanner("Maybe\n");
+        String result = comando.esci(sc);
+        assertEquals("si", result, "l'app si chiude se l'utente dà un input non comprensibile");
+    }
+
+    //Test per le funzioni setAlias di Yes e di No
+    @Test
+    @DisplayName("Controllo della funzione setYesAlias() se l'elemento è presente nell'insieme")
+    void testSetYesAliasElementoPresente() {
+        Set<String> alias = comando.setYesAlias();
+        String elPresente = "si";
+        assertTrue(alias.contains(elPresente), "si fa parte dell'insieme setYesAlias");
+    }
+
+    @Test
+    @DisplayName("Controllo della funzione setYesAlias() se l'elemento non è presente nell'insieme")
+    void testSetYesAliasElementoNonPresente() {
+        Set<String> alias = comando.setYesAlias();
+        String elPresente = "no";
+        assertFalse(alias.contains(elPresente), "no non fa parte dell'insieme setYesAlias");
+    }
+
+    @Test
+    @DisplayName("Controllo della funzione setNoAlias() se l'elemento è presente nell'insieme")
+    void testSetNoAliasElementoPresente() {
+        Set<String> alias = comando.setNoAlias();
+        String elPresente = "no";
+        assertTrue(alias.contains(elPresente), "no fa parte dell'insieme setNoAlias");
+    }
+
+    @Test
+    @DisplayName("Controllo della funzione setNoAlias() se l'elemento non è presente nell'insieme")
+    void testSetNosAliasElementoNonPresente() {
+        Set<String> alias = comando.setNoAlias();
+        String elPresente = "si";
+        assertFalse(alias.contains(elPresente), "si non fa parte dell'insieme setNoAlias");
+    }
+
+    //Test per la funzione cronologiaMosse()
+    @Test
+    @DisplayName("Controlla che cronologiaMosse() dià l'output aspettato nel caso in cui la lista sia vuota")
+    void testCronMosseEmpty() {
+        final String mexAtteso = "Non è stata fatta alcuna mossa.";
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+
+        List<String> list = new ArrayList<>();
+        comando.setPartitaInCorso(true);
+        comando.cronologiaMosse(list, comando.isPartitaInCorso());
+
+        System.setOut(outputOriginale);
+        String messaggioAtteso = mexAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+
+    @Test
+    @DisplayName("Controlla che cronologiaMosse() dià l'output aspettato nel caso in cui la partita non è in corso")
+    void testCronMossePartitaNonInCorso() {
+        final String mexAtteso = "Non puoi visualizzare la cronologia delle mosse senza una partita in corso.";
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+
+        List<String> list = new ArrayList<>();
+        comando.setPartitaInCorso(false);
+        comando.cronologiaMosse(list, comando.isPartitaInCorso());
+
+        System.setOut(outputOriginale);
+        String messaggioAtteso = mexAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+
+    @Test
+    @DisplayName("Controlla che cronologiaMosse() non dia eccezione nel caso in cui la lista sia non vuota")
+    void testCronMosseNotEmpty() {
+        List<String> list = new ArrayList<>();
+        comando.setPartitaInCorso(true);
+        list.add("a1-a2");
+        list.add("a3-d2");
+        assertDoesNotThrow(() -> comando.cronologiaMosse(list, comando.isPartitaInCorso()));
+    }
+
+    //Test sulla funzione areYouSure()
+    @Test
+    @DisplayName("Controllo della funzione areYouSure() nel caso in cui l'utente scriva un elemento di setYesAlias")
+    void testAreYouSureYesAlias() {
+        Scanner sc = new Scanner("Si\n");
+        boolean result = comando.areYouSure("Elemendo di setYesAlias", sc);
+        assertEquals(true, result, "l'utente vuole fare l'operazione");
+    }
+
+    @Test
+    @DisplayName("Controllo della funzione areYouSure() nel caso in cui l'utente scriva un elemento di setNoAlias")
+    void testAreYouSureNoAlias() {
+        Scanner sc = new Scanner("No\n");
+        boolean result = comando.areYouSure("Elemendo di setNoAlias", sc);
+        assertEquals(false, result, "l'utente non vuole fare l'operazione");
+    }
+
+    @Test
+    @DisplayName("Controllo della funzione areYouSure() nel caso nel caso in cui l'utente scriva un elemento ambiguo")
+    void testAreYouSureIndecided() {
+        Scanner sc = new Scanner("Maybe\n");
+        boolean result = comando.areYouSure("Nessun insieme", sc);
+        assertEquals(true, result, "l'utente non dà un input comprensibile");
+    }
+
+    //Test sulla funzione isMyTurn()
+    @Test
+    @DisplayName("Controllo della funzione isMyTurn() nel caso nel caso in cui sia il turno del rosso")
+    void testIsMyTurnRosso() {
+        Colore colore = comando.isMyTurn(true);
+        assertEquals(Colore.rosso, colore, "se turnoRosso è true, allora il turno è del rosso");
+    }
+
+    @Test
+    @DisplayName("Controllo della funzione isMyTurn() nel caso nel caso in cui sia il turno del blu")
+    void testIsMyTurnoBlu() {
+        Colore colore = comando.isMyTurn(false);
+        assertEquals(Colore.blu, colore, "se turnoRosso è false, allora il turno è del blu");
     }
 }

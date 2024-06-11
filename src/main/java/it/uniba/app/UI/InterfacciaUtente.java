@@ -146,7 +146,8 @@ public final class InterfacciaUtente {
                             comando.qualimosse(tavolierePartita, turnoRosso);
                             break;
                         case "/mosse":
-                            comando.cronologiaMosse(cronMosse);
+                            boolean partitaInCorso = comando.isPartitaInCorso();
+                            comando.cronologiaMosse(cronMosse, partitaInCorso);
                             break;
                         case "/tempo":
                             comando.tempoTrascorso();
