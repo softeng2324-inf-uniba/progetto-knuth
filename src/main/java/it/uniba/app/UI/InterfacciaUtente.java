@@ -190,8 +190,9 @@ public final class InterfacciaUtente {
                                         int[] indiciCaselle = {s0, s1, s3, s4};
                                         int difcol = Math.abs(s0 - s3);
                                         int difriga = Math.abs(s1 - s4);
-                                        if ((difriga == 1 && difcol != 2) || (difcol == 1 && difriga != 2)) {
+                                        if ((difriga == 1 && difcol < 2) || (difcol == 1 && difriga < 2)) {
                                             mossa.creazione(indiciCaselle, tavolierePartita, turnoRosso);
+                                            comando.cattura(tavolierePartita, turnoRosso, indiciCaselle);
                                             comando.tavoliereAttuale(tavolierePartita);
                                             String mossTurno = "";
                                             mossTurno = phraseColorful(turnoRosso) + "(" + isTurnoRosso() + ") " + s;
@@ -199,8 +200,9 @@ public final class InterfacciaUtente {
                                             cronMosse.add(mossTurno);
                                             turnoRosso = !turnoRosso;
                                         } else {
-                                            if (difcol == 2 || difriga == 2) {
+                                            if ((difriga == 2 && difcol <= 2) || (difcol == 2 && difriga <= 2)) {
                                                 mossa.spostamento(indiciCaselle, tavolierePartita, turnoRosso);
+                                                comando.cattura(tavolierePartita, turnoRosso, indiciCaselle);
                                                 comando.tavoliereAttuale(tavolierePartita);
                                                 String mossTurn = "";
                                                 mossTurn = phraseColorful(turnoRosso) + "(" + isTurnoRosso() + ") " + s;
