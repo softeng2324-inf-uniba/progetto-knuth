@@ -1116,7 +1116,7 @@ class ComandiTest {
     @Test
     @DisplayName("Controlla che il messaggio di nessuna partita in corso venga stampato correttamente")
     void testNessunaPartitaInCorso() {
-        Scanner scan = new Scanner(System.in);
+        Scanner scan = new Scanner("Yes\n");
         comando.setPartitaInCorso(false);
 
         ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
