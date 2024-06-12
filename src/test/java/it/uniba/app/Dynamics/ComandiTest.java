@@ -1110,4 +1110,214 @@ class ComandiTest {
         assertEquals("blu", colore, "se turnoRosso è false, allora il turno è del blu");
     }
 
+    //Test sulla funzione abbandona
+    @Test
+    @DisplayName("Controlla che il messaggio di nessuna partita in corso venga stampato correttamente")
+    void testNessunaPartitaInCorso (){
+        Scanner scan = new Scanner(System.in);
+        comando.setPartitaInCorso(false);
+
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+
+        comando.abbandona(tavoliere, false, scan);
+
+        String messaggioAtteso = "Nessuna partita in corso";
+        messaggioAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+
+        assertEquals(messaggioAtteso, messaggioEffettivo,
+        "le due stringhe devono corrispondere.");
+    }
+
+    @Test
+    @DisplayName("Controlla che il messaggio di nessuna partita in corso venga stampato correttamente")
+    void testAbbandonaRifiutato (){
+            Scanner scan = new Scanner("No\n");
+            comando.setPartitaInCorso(true);
+
+            ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+            System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+
+            comando.abbandona(tavoliere, true, scan);
+
+            String messaggioAtteso = "Giocatore rosso, vuoi abbandonare la partita? Ritorno alla partita in corso...";
+            messaggioAtteso.replace("\r\n", "\n").trim();
+
+            String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8);
+            String[] fraseIntera = messaggioEffettivo.split("\n");
+            String dividiFrase = fraseIntera[fraseIntera.length - 1].trim();
+
+        assertEquals(messaggioAtteso, dividiFrase,
+        "le due stringhe devono corrispondere.");
+    }
+    @Test
+    @DisplayName("Controllo che il messaggio di nessuna partita in corso venga stampato correttamente")
+    void testAbbandonaAccettato () {
+        Scanner scan = new Scanner("Si\n");
+        comando.setPartitaInCorso(true);
+
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+
+        comando.abbandona(tavoliere, true, scan);
+
+        String messaggioAtteso = "Giocatore rosso, vuoi abbandonare la partita? Hai abbandonato la partita";
+        messaggioAtteso.replace("\r\n", "\n").trim();
+
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8);
+        String[] fraseIntera = messaggioEffettivo.split("\n");
+        String dividiFrase = fraseIntera[fraseIntera.length - INDICEQUATTRO].trim();
+
+        assertEquals(messaggioAtteso, dividiFrase,
+        "le due stringhe devono corrispondere.");
+    }
+
+    @Test
+    @DisplayName("Controlla che le pedine siano contate correttamente")
+    void testConteggioPedine () {
+        String coloreGiocatore = "rosso";
+        comando.gioca(tavoliere);
+        int contatore = 0;
+        Scanner scan = new Scanner("yes");
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+
+        String messaggioAtteso = " ";
+
+                for (int i = 0; i < (tavoliere.getLATO()); i++) {
+                    for (int j = 0; j < (tavoliere.getLATO()); j++) {
+                        if (tavoliere.getTavoliere()[i][j].isPedinapresente()) {
+                            String colorePedina = tavoliere.getTavoliere()[i][j].getPedina().getColore();
+                            if (!(coloreGiocatore == colorePedina)) {
+                            contatore++;
+                            }
+                        }
+                    }
+                }
+
+        messaggioAtteso = "Il risultato è di: " + contatore + " pedine a 0.";
+
+        comando.abbandona(tavoliere, true, scan);
+
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8);
+        String[] fraseIntera = messaggioEffettivo.split("\n");
+        String dividiFrase = fraseIntera[fraseIntera.length - 1].trim();
+
+        assertEquals(messaggioAtteso, dividiFrase,
+        "le stringhe devono coincidere");
+    }
+    
+    //Test sulla funzione tavoliereAttuale
+    @Test
+    @DisplayName("Controlla che il tavoliere con le pedine iniziali venga stampato correttamente.")
+    void testTavolierePedineIniziali () {
+        comando.gioca(tavoliere);
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        StringBuilder stampaLocale = new StringBuilder();
+        char letter = 'a';
+
+        for (int j = 0; j < tavoliere.getLATO(); j++) {
+            stampaLocale.append("  " + (letter) + " ");
+            letter++;
+        }
+        stampaLocale.append("\n");
+
+        for (int j = 0; j < tavoliere.getLATO(); j++) {
+            stampaLocale.append("|---");
+        }
+        stampaLocale.append("|\n");
+
+         for (int i = 0; i < tavoliere.getLATO(); i++) {
+            for (int j = 0; j < tavoliere.getLATO(); j++) {
+                        if (!tavoliere.getTavoliere()[i][j].isPedinapresente()) {
+                            if (tavoliere.getTavoliere()[i][j].isBlocked()) {
+                                stampaLocale.append("|" + "\033[48;5;243m" + "   " + "\033[49m");
+                            } else {
+                                stampaLocale.append("| " + "  ");
+                            }
+                        } else {
+                            stampaLocale.append("|" + tavoliere.getTavoliere()[i][j].getPedina().toString());
+                        }
+                    }
+                    stampaLocale.append("| " + (i + 1) + " \n");
+            if (i != (tavoliere.getLATO())) {
+                  for (int j = 0; j < tavoliere.getLATO(); j++) {
+                    stampaLocale.append("|---");
+                  }
+                  stampaLocale.append("|\n");
+            }
+        }
+        String messaggioAtteso = stampaLocale.toString();
+        messaggioAtteso.replace("\r\n", "\n").trim();
+        comando.tavoliereAttuale(tavoliere);
+        assertEquals(messaggioAtteso, contenutoDiStampa.toString(StandardCharsets.UTF_8));
+    }
+
+    @Test
+    @DisplayName("Controlla che il tavoliere con alcune pedine casuali venga stampato correttamente.")
+    void testTavolierePedineCasuali () {
+        comando.gioca(tavoliere);
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        StringBuilder stampaLocale = new StringBuilder();
+        char letter = 'a';
+        Boolean isRosso = true;
+        tavoliere.getTavoliere()[INDICEQUATTRO][INDICECINQUE].setPedinapresente(true);
+        tavoliere.getTavoliere()[INDICEQUATTRO][INDICECINQUE].setPedina(isRosso);
+        tavoliere.getTavoliere()[INDICEDUE][INDICETRE].setPedinapresente(true);
+        tavoliere.getTavoliere()[INDICEDUE][INDICETRE].setPedina(!isRosso);
+        tavoliere.getTavoliere()[INDICEZERO][INDICEQUATTRO].setPedinapresente(true);
+        tavoliere.getTavoliere()[INDICEZERO][INDICEQUATTRO].setPedina(!isRosso);
+        for (int j = 0; j < tavoliere.getLATO(); j++) {
+            stampaLocale.append("  " + (letter) + " ");
+            letter++;
+        }
+        stampaLocale.append("\n");
+
+        for (int j = 0; j < tavoliere.getLATO(); j++) {
+            stampaLocale.append("|---");
+        }
+        stampaLocale.append("|\n");
+
+         for (int i = 0; i < tavoliere.getLATO(); i++) {
+            for (int j = 0; j < tavoliere.getLATO(); j++) {
+                        if (!tavoliere.getTavoliere()[i][j].isPedinapresente()) {
+                            if (tavoliere.getTavoliere()[i][j].isBlocked()) {
+                                stampaLocale.append("|" + "\033[48;5;243m" + "   " + "\033[49m");
+                            } else {
+                                stampaLocale.append("| " + "  ");
+                            }
+                        } else {
+                            stampaLocale.append("|" + tavoliere.getTavoliere()[i][j].getPedina().toString());
+                        }
+                    }
+                    stampaLocale.append("| " + (i + 1) + " \n");
+            if (i != (tavoliere.getLATO())) {
+                  for (int j = 0; j < tavoliere.getLATO(); j++) {
+                    stampaLocale.append("|---");
+                  }
+                  stampaLocale.append("|\n");
+            }
+        }
+        String messaggioAtteso = stampaLocale.toString();
+        messaggioAtteso.replace("\r\n", "\n").trim();
+        comando.tavoliereAttuale(tavoliere);
+        assertEquals(messaggioAtteso, contenutoDiStampa.toString(StandardCharsets.UTF_8),
+        "le stringhe devono coincidere");
+    }
+
+    //Test per la funzione cattura
+    @Test
+    @DisplayName("Controlla che la cattura avvenga effettivamente dopo una mossa (test: Spostamento)")
+    void testCattura() {
+        comando.gioca(tavoliere);
+        int[] indiciCaselle = {INDICESEI, INDICEZERO, INDICEQUATTRO, INDICEZERO};
+        tavoliere.getTavoliere()[INDICEZERO][INDICETRE].setPedina(false);
+        tavoliere.getTavoliere()[INDICEZERO][INDICETRE].setPedinapresente(true);
+        mossa.spostamento(indiciCaselle, tavoliere, true);
+        comando.cattura(tavoliere, true, indiciCaselle);
+        assertEquals("rosso", tavoliere.getTavoliere()[INDICEZERO][INDICETRE].getPedina().getColore());
+    }
 }
