@@ -12,6 +12,7 @@ import static it.uniba.app.Main.Costanti.INDICECINQUE;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -96,7 +97,7 @@ class MossaTest {
         caselle[INDICETRE][INDICETRE].setBlocked(true);
         caselle[INDICETRE][INDICEQUATTRO].setPedina(true);
         caselle[INDICETRE][INDICEQUATTRO].setBlocked(true);
-        caselle[INDICEQUATTRO][INDICECSEI].setPedina(false);
+        caselle[INDICEQUATTRO][INDICESEI].setPedina(false);
         caselle[INDICEQUATTRO][INDICESEI].setBlocked(true);
         assertTrue(mossa.impossibilitadiMovimento(true, tavoliere));
     }
@@ -114,7 +115,7 @@ class MossaTest {
         caselle[INDICETRE][INDICEQUATTRO].setPedina(true);
         caselle[INDICETRE][INDICEQUATTRO].setBlocked(false);
         caselle[INDICETRE][INDICECINQUE].setPedina(true);
-        caselle[INDICETRE][INDICEQCINQUE].setBlocked(false);
+        caselle[INDICETRE][INDICECINQUE].setBlocked(false);
         caselle[INDICETRE][INDICESEI].setPedina(true);
         caselle[INDICETRE][INDICESEI].setBlocked(false);
         assertFalse(mossa.impossibilitadiMovimento(true, tavoliere));
@@ -133,7 +134,7 @@ class MossaTest {
         caselle[INDICEUNO][INDICEQUATTRO].setPedina(true);
         caselle[INDICEUNO][INDICEQUATTRO].setBlocked(false);
         caselle[INDICEUNO][INDICECINQUE].setPedina(true);
-        caselle[INDICEUNO][INDICEQCINQUE].setBlocked(false);
+        caselle[INDICEUNO][INDICECINQUE].setBlocked(false);
         caselle[INDICEUNO][INDICESEI].setPedina(true);
         caselle[INDICEUNO][INDICESEI].setBlocked(false);
         assertFalse(mossa.impossibilitadiMovimento(true, tavoliere));
@@ -154,7 +155,7 @@ class MossaTest {
         caselle[INDICESEI][INDICEQUATTRO].setPedina(true);
         caselle[INDICESEI][INDICEQUATTRO].setBlocked(false);
         caselle[INDICESEI][INDICECINQUE].setPedina(true);
-        caselle[INDICESEI][INDICEQCINQUE].setBlocked(false);
+        caselle[INDICESEI][INDICECINQUE].setBlocked(false);
         caselle[INDICESEI][INDICESEI].setPedina(true);
         caselle[INDICESEI][INDICESEI].setBlocked(false);
         assertFalse(mossa.impossibilitadiMovimento(true, tavoliere));
