@@ -6,6 +6,9 @@ import static it.uniba.app.Main.Costanti.INDICEDUE;
 import static it.uniba.app.Main.Costanti.INDICETRE;
 import static it.uniba.app.Main.Costanti.INDICEUNO;
 import static it.uniba.app.Main.Costanti.INDICEZERO;
+import static it.uniba.app.Main.Costanti.INDICEQUATTRO;
+import static it.uniba.app.Main.Costanti.INDICESEI;
+import static it.uniba.app.Main.Costanti.INDICECINQUE;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -13,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import it.uniba.app.Components.Tavoliere;
+import it.uniba.app.Components.Casella;
 
 /**
  * Classe di test per le funzioni relative alla classe Mossa.
