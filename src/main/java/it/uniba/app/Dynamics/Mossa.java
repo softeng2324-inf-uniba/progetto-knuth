@@ -170,9 +170,17 @@ public boolean impossibilitadiMovimento(final boolean turnoRosso, final Tavolier
         tavolierePartita.pulisciTavoliere();
         comando.setOrarioRichiesta(LocalTime.now());
     }
+    /**
+     * Funzione che restituisce il valore dell'attributo contPedineRosso.
+     * @return
+     */
     public int getContPedineRosso() {
         return contPedineRosso;
     }
+    /**
+     * Funzione che restituisce il valore dell'attributo contPedineBlu.
+     * @return
+     */
     public int getContPedineBlu() {
         return contPedineBlu;
     }
