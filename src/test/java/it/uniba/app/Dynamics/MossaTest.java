@@ -9,10 +9,14 @@ import static it.uniba.app.Main.Costanti.INDICEZERO;
 import static it.uniba.app.Main.Costanti.INDICEQUATTRO;
 import static it.uniba.app.Main.Costanti.INDICESEI;
 import static it.uniba.app.Main.Costanti.INDICECINQUE;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -26,6 +30,7 @@ class MossaTest {
     private Tavoliere tavoliere;
     private Mossa mossa;
     private boolean turnoRosso;
+    private Comandi comando;
     private static final int INDICENONVALIDO = 9;
     /**
      * Inizializzazioni preliminari ai test.
@@ -34,6 +39,56 @@ class MossaTest {
     void setUp() {
         tavoliere = new Tavoliere();
         mossa = new Mossa();
+        comando = new Comandi();
+    }
+    //Test riguardanti la funzione spostamento().
+    @Test
+    @DisplayName("Controlla che nel caso di turno del rosso venga effettivamente impostato a true.")
+    void testSpostamentoTurnoRosso() {
+        int[]indiciCaselle = {INDICEZERO, INDICEUNO, INDICEDUE, INDICETRE}; //indici casuali validi.
+        turnoRosso = true;
+
+        mossa.spostamento(indiciCaselle, tavoliere, turnoRosso);
+
+        assertTrue(tavoliere.getTavoliere()[INDICETRE][INDICEDUE].getPedina().getColoreBoolean(),
+        "il colore dev'essere rosso");
+    }
+    @Test
+    @DisplayName("Controlla che nel caso di turno del blu venga effettivamente impostato a false.")
+    void testSpostamentoTurnoNonRosso() {
+        int[]indiciCaselle = {INDICEZERO, INDICEUNO, INDICEDUE, INDICETRE}; //indici casuali validi.
+        turnoRosso = false;
+
+        mossa.spostamento(indiciCaselle, tavoliere, turnoRosso);
+
+        assertFalse(tavoliere.getTavoliere()[INDICETRE][INDICEDUE].getPedina().getColoreBoolean(),
+        "il colore dev'essere blu");
+    }
+    @Test
+    @DisplayName("Controlla che la pedina che l'utente desidera spostare"
+    + "venga effettivamente creata nella nuova casella.")
+    void testSpostamentoPedinaCreazione() {
+
+        int[] indiciCaselle = {INDICEZERO, INDICEUNO, INDICEDUE, INDICETRE}; //indici casuali validi.
+        turnoRosso = true;
+
+        mossa.spostamento(indiciCaselle, tavoliere, turnoRosso);
+
+        assertTrue(tavoliere.getTavoliere()[INDICETRE][INDICEDUE].isPedinapresente(),
+        "la pedina dev'essere presente");
+    }
+    @Test
+    @DisplayName("Controlla che la pedina che l'utente desidera spostare"
+    + "venga effettivamente elimiinata dalla vecchia casella.")
+    void testSpostamentoPedinaRimozione() {
+
+        int[] indiciCaselle = {INDICEZERO, INDICEUNO, INDICEDUE, INDICETRE}; //indici casuali validi.
+        turnoRosso = true;
+
+        mossa.spostamento(indiciCaselle, tavoliere, turnoRosso);
+
+        assertFalse(tavoliere.getTavoliere()[INDICEUNO][INDICEZERO].isPedinapresente(),
+        "la pedina non dev'essere presente");
     }
     //Test riguardanti la funzione creazione().
     @Test
@@ -105,7 +160,6 @@ class MossaTest {
     @DisplayName("Controlla il caso in cui alcune pedine della riga 3 possono muoversi.")
     void testMovimentoPedina3() {
         Casella[][] caselle = tavoliere.getTavoliere();
-        Comandi comando = new Comandi();
         comando.gioca(tavoliere);
 
         caselle[INDICETRE][INDICEDUE].setPedina(true);
@@ -125,7 +179,6 @@ class MossaTest {
     @DisplayName("Controlla il caso in cui alcune pedine della riga 1 possono muoversi.")
     void testMovimentoPedina1() {
         Casella[][] caselle = tavoliere.getTavoliere();
-        Comandi comando = new Comandi();
         comando.gioca(tavoliere);
 
         caselle[INDICEUNO][INDICEDUE].setPedina(true);
@@ -145,7 +198,6 @@ class MossaTest {
     @DisplayName("Controlla il caso in cui alcune pedine della riga 6 possono muoversi.")
     void testMovimentoPedina() {
         Casella[][] caselle = tavoliere.getTavoliere();
-        Comandi comando = new Comandi();
         comando.gioca(tavoliere);
         caselle[INDICESEI][INDICEUNO].setPedina(true);
         caselle[INDICESEI][INDICEUNO].setBlocked(false);
@@ -161,5 +213,63 @@ class MossaTest {
         caselle[INDICESEI][INDICESEI].setBlocked(false);
         assertFalse(mossa.impossibilitadiMovimento(true, tavoliere),
         "Le pedine possono svolgere il loro compito e muoversi.");
+    }
+    //Test per la funzione partitaFinita(Tavoliere tavolierePartita)
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il messaggio atteso")
+    void testPartitaFinitaRosso() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        for (int i = 0; i < tavoliere.getLATO(); i++) {
+            for (int j = 0; j < tavoliere.getLATO(); j++) {
+                tavoliere.getTavoliere()[i][j].setPedina(true);
+                tavoliere.getTavoliere()[i][j].setPedinapresente(true);
+            }
+        }
+        mossa.partitaFinita(tavoliere);
+        String msgAtteso = "Tavoliere pieno. La partita è finita.\nIl risultato è di: "
+        + mossa.getContPedineRosso() + " pedine a "
+        + mossa.getContPedineBlu() + "\nVince il giocatore con le pedine rosse!";
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il messaggio atteso")
+    void testPartitaFinitaBlu() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        for (int i = 0; i < tavoliere.getLATO(); i++) {
+            for (int j = 0; j < tavoliere.getLATO(); j++) {
+                tavoliere.getTavoliere()[i][j].setPedina(false);
+                tavoliere.getTavoliere()[i][j].setPedinapresente(true);
+            }
+        }
+        mossa.partitaFinita(tavoliere);
+        String msgAtteso = "Tavoliere pieno. La partita è finita.\nIl risultato è di: "
+        + mossa.getContPedineRosso() + " pedine a "
+        + mossa.getContPedineBlu() + "\nVince il giocatore con le pedine blu!";
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il messaggio atteso")
+    void testPartitaFinitaPari() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        comando.gioca(tavoliere);
+        mossa.partitaFinita(tavoliere);
+        String msgAtteso = "Tavoliere pieno. La partita è finita.\nIl risultato è di: "
+        + mossa.getContPedineRosso() + " pedine a " + mossa.getContPedineBlu() + "\nParità!";
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
     }
 }
