@@ -300,9 +300,10 @@ class ComandiTest {
         + "/blocca xn: il comando mostra le caselle non accessibili.Non e' possibile:\n"
         + "\t     1. bloccare le caselle di partenza;\n"
         + "\t     2. bloccare le caselle adiacenti a quelle di partenza;\n"
-        + "\t     3. bloccare le caselle a distanza 2 da quelle di partenza.\n";
-        assertEquals(expectedOutput, outputDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim());
-     }
+        + "\t     3. bloccare le caselle a distanza 2 da quelle di partenza.";
+        assertEquals(expectedOutput, outputDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim(),
+        "L'output di help deve essere uguale a quello presente in /help.");
+    }
 
     //Test della funzione tempoTrascorso()
     @Test
@@ -314,8 +315,9 @@ class ComandiTest {
         Comandi comandotempoTras = new Comandi();
         comandotempoTras.tempoTrascorso();
 
-        String expectedOutput = "Non e' possibile visionare il tempo perche' non e' in corso nessuna partita\n";
-        assertEquals(expectedOutput, outputStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim());
+        String expectedOutput = "Non e' possibile visionare il tempo perche' non e' in corso nessuna partita";
+        assertEquals(expectedOutput, outputStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim(),
+        "Non si calcola il tempo se la partita non e' in corso.");
         System.setOut(outOriginal);
     }
 }
