@@ -3,15 +3,15 @@ package it.uniba.app.Dynamics;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
-import static it.uniba.app.Main.Costanti.INDICECINQUE;
-import static it.uniba.app.Main.Costanti.INDICEDUE;
-import static it.uniba.app.Main.Costanti.INDICENOVE;
-import static it.uniba.app.Main.Costanti.INDICEQUATTRO;
-import static it.uniba.app.Main.Costanti.INDICESEI;
-import static it.uniba.app.Main.Costanti.INDICETRE;
-import static it.uniba.app.Main.Costanti.INDICEUNO;
-import static it.uniba.app.Main.Costanti.INDICEZERO;
-import it.uniba.app.Dynamics.Comandi.Colore;
+import static it.uniba.app.Main.InsiemeCostanti.INDICECINQUE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEDUE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICENOVE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEQUATTRO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICESEI;
+import static it.uniba.app.Main.InsiemeCostanti.INDICETRE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEUNO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEZERO;
+import it.uniba.app.Dynamics.ListaComandi.Colore;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -34,10 +34,10 @@ import it.uniba.app.Components.Tavoliere;
 /**
  * Classe di test per le funzioni relative alla classe Comandi.
  */
-class ComandiTest {
+class ListaComandiTest {
 
         private Tavoliere tavoliere;
-        private Comandi comando;
+        private ListaComandi comando;
         private Mossa mossa;
         private static final String PARTITAINCORSO = "Una partita e' gia' in corso, impossibile avviarne una nuova";
 
@@ -47,7 +47,7 @@ class ComandiTest {
         @BeforeEach
         void setUp() {
             tavoliere = new Tavoliere();
-            comando = new Comandi();
+            comando = new ListaComandi();
             mossa = new Mossa();
         }
 
@@ -1049,7 +1049,7 @@ class ComandiTest {
         ByteArrayOutputStream outputDiStampa = new ByteArrayOutputStream();
         PrintStream outputOrig = System.out;
         System.setOut(new PrintStream(outputDiStampa, true, StandardCharsets.UTF_8));
-        Comandi comandoHelp = new Comandi();
+        ListaComandi comandoHelp = new ListaComandi();
         comandoHelp.help();
         System.setOut(outputOrig);
 
@@ -1088,7 +1088,7 @@ class ComandiTest {
         ByteArrayOutputStream outputStampa = new ByteArrayOutputStream();
         PrintStream outOriginal = System.out;
         System.setOut(new PrintStream(outputStampa, true, StandardCharsets.UTF_8));
-        Comandi comandotempoTras = new Comandi();
+        ListaComandi comandotempoTras = new ListaComandi();
         comandotempoTras.tempoTrascorso();
 
         String expectedOutput = "Non e' possibile visionare il tempo perche' non e' in corso nessuna partita";

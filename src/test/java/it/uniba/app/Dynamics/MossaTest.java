@@ -2,13 +2,13 @@ package it.uniba.app.Dynamics;
 
 import org.junit.jupiter.api.Test;
 
-import static it.uniba.app.Main.Costanti.INDICEDUE;
-import static it.uniba.app.Main.Costanti.INDICETRE;
-import static it.uniba.app.Main.Costanti.INDICEUNO;
-import static it.uniba.app.Main.Costanti.INDICEZERO;
-import static it.uniba.app.Main.Costanti.INDICEQUATTRO;
-import static it.uniba.app.Main.Costanti.INDICESEI;
-import static it.uniba.app.Main.Costanti.INDICECINQUE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEDUE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICETRE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEUNO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEZERO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEQUATTRO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICESEI;
+import static it.uniba.app.Main.InsiemeCostanti.INDICECINQUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -30,7 +30,7 @@ class MossaTest {
     private Tavoliere tavoliere;
     private Mossa mossa;
     private boolean turnoRosso;
-    private Comandi comando;
+    private ListaComandi comando;
     private static final int INDICENONVALIDO = 9;
     /**
      * Inizializzazioni preliminari ai test.
@@ -39,7 +39,7 @@ class MossaTest {
     void setUp() {
         tavoliere = new Tavoliere();
         mossa = new Mossa();
-        comando = new Comandi();
+        comando = new ListaComandi();
     }
     //Test riguardanti la funzione spostamento().
     @Test

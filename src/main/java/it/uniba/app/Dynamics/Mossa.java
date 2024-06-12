@@ -1,10 +1,10 @@
 package it.uniba.app.Dynamics;
 
-import static it.uniba.app.Main.Costanti.INDICEDUE;
-import static it.uniba.app.Main.Costanti.INDICETRE;
-import static it.uniba.app.Main.Costanti.INDICEUNO;
-import static it.uniba.app.Main.Costanti.INDICEZERO;
-import static it.uniba.app.Main.Costanti.INDICESEI;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEDUE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICETRE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEUNO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEZERO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICESEI;
 
 import it.uniba.app.Components.Tavoliere;
 import it.uniba.app.Components.Casella;
@@ -17,7 +17,7 @@ import java.util.Set;
  * Oggetto Mossa, contenente le due tipologie di mossa effettuabile dal giocatore.
  */
 public class Mossa {
-    private Comandi comando = new Comandi();
+    private ListaComandi comando = new ListaComandi();
     private int contPedineRosso = 0;
     private int contPedineBlu = 0;
     /**
