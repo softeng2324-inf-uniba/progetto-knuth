@@ -90,9 +90,9 @@ public class Comandi {
       }
     /**
      * Funzioni per il comando /gioca.
-     * @param tavolierePartita non può essere final in quanto deve essere modificato.
+     * @param tavolierePartita
      */
-    public void gioca(Tavoliere tavolierePartita) {
+    public void gioca(final Tavoliere tavolierePartita) {
         boolean isRosso = true;
         if (partitaInCorso) {
             System.out.println("Una partita e' gia' in corso, impossibile avviarne una nuova");
@@ -301,10 +301,10 @@ public class Comandi {
     /**
      * Funzione che esegue il comando /blocca, rendendo inusabile una casella del tabellone.
      * @param casella
-     * @param tavolierePartita non può essere final in quanto deve essere modificato.
+     * @param tavolierePartita
      * @param cronMosse
      */
-    public void blocca(final String casella, Tavoliere tavolierePartita, final List<String> cronMosse) {
+    public void blocca(final String casella, final Tavoliere tavolierePartita, final List<String> cronMosse) {
         inb1 = false;
         inb2 = false;
         if (isPartitaInCorso()) {
@@ -354,9 +354,9 @@ public class Comandi {
     /**
      * Fuznione per bloccare una casella adiaccente a una pedina iniziale a distanza 1.
      * @param casellaDaBloccare
-     * @param tavolierePartita non può essere final in quanto deve essere modificato.
+     * @param tavolierePartita
      */
-    public void casellaInBlacklist1(final Casella casellaDaBloccare, Tavoliere tavolierePartita) {
+    public void casellaInBlacklist1(final Casella casellaDaBloccare, final Tavoliere tavolierePartita) {
         inb1 = true;
         Set<Casella> blacklist1a1 = tavolierePartita.getBlacklist1a1();
         Set<Casella> blacklist1a7 = tavolierePartita.getBlacklist1a7();
@@ -442,9 +442,9 @@ public class Comandi {
     /**
      * Funzione per bloccare una casella adiacente a una pedina a distanza 2.
      * @param casellaDaBloccare
-     * @param tavolierePartita non può essere final in quanto deve essere modificato.
+     * @param tavolierePartita
      */
-    public void casellainBlacklist2(final Casella casellaDaBloccare, Tavoliere tavolierePartita) {
+    public void casellainBlacklist2(final Casella casellaDaBloccare, final Tavoliere tavolierePartita) {
         inb2 = true;
         Set<Casella> blacklist2a1 = tavolierePartita.getBlacklist2a1();
         Set<Casella> blacklist2a7 = tavolierePartita.getBlacklist2a7();
@@ -611,11 +611,11 @@ public class Comandi {
     }
     /**
      * Funzione che ti permette di abbandonare la partita.
-     * @param tavolierePartita non può essere final in quanto deve essere modificato.
+     * @param tavolierePartita
      * @param turnoRosso
      * @param scan
      */
-    public void abbandona(Tavoliere tavolierePartita, final boolean turnoRosso, final Scanner scan) {
+    public void abbandona(final Tavoliere tavolierePartita, final boolean turnoRosso, final Scanner scan) {
         Colore colore = isMyTurn(turnoRosso);
         int contatore = 0;
         if (partitaInCorso) {
@@ -728,10 +728,10 @@ public class Comandi {
     }
     /**
      * Funzione che gestisce la cattura delle pedina alla fine di ogni turno.
-     * @param tavolierePartita non può essere final in quanto deve essere modificato.
+     * @param tavolierePartita
      * @param turnoRosso
      */
-    public void cattura(Tavoliere tavolierePartita, final boolean turnoRosso, final int[] indiciCaselle) {
+    public void cattura(final Tavoliere tavolierePartita, final boolean turnoRosso, final int[] indiciCaselle) {
         Colore colore = isMyTurn(turnoRosso);
         int iInf;
         int iSup;

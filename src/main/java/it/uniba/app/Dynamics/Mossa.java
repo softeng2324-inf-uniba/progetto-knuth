@@ -23,10 +23,10 @@ public class Mossa {
     /**
      * Funzione che effettua la mossa di tipo spostamento di una pedina.
      * @param indiciCaselle
-     * @param tavolierePartita non può essere final poiché viene modificato.
+     * @param tavolierePartita
      * @param turnoRosso
      */
-    public void spostamento(final int[] indiciCaselle, Tavoliere tavolierePartita, final boolean turnoRosso) {
+    public void spostamento(final int[] indiciCaselle, final Tavoliere tavolierePartita, final boolean turnoRosso) {
         tavolierePartita.getTavoliere()[indiciCaselle[INDICEUNO]][indiciCaselle[INDICEZERO]].setPedinapresente(false);
         tavolierePartita.getTavoliere()[indiciCaselle[INDICEUNO]][indiciCaselle[INDICEZERO]].removePedina();
 
@@ -36,10 +36,10 @@ public class Mossa {
     /**
      * Funzione che effettua la mossa di tipo creazione di una nuova pedina.
      * @param indiciCaselle
-     * @param tavolierePartita non può essere final poiché viene modificato.
+     * @param tavolierePartita
      * @param turnoRosso
      */
-    public void creazione(final int[] indiciCaselle, Tavoliere tavolierePartita, final boolean turnoRosso) {
+    public void creazione(final int[] indiciCaselle, final Tavoliere tavolierePartita, final boolean turnoRosso) {
         tavolierePartita.getTavoliere()[indiciCaselle[INDICETRE]][indiciCaselle[INDICEDUE]].setPedinapresente(true);
         tavolierePartita.getTavoliere()[indiciCaselle[INDICETRE]][indiciCaselle[INDICEDUE]].setPedina(turnoRosso);
     }
@@ -141,7 +141,7 @@ public boolean impossibilitadiMovimento(final boolean turnoRosso, final Tavolier
      * Funzione per gestire la fine della partita.
      * @param tavolierePartita
      */
-    public void partitaFinita(Tavoliere tavolierePartita) {
+    public void partitaFinita(final Tavoliere tavolierePartita) {
         contPedineRosso = 0;
         contPedineBlu = 0;
         System.out.println("Tavoliere pieno. La partita è finita.");
