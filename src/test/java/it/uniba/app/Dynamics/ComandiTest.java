@@ -30,6 +30,7 @@ import org.junit.jupiter.api.DisplayName;
 
 import it.uniba.app.Components.Casella;
 import it.uniba.app.Components.Tavoliere;
+import it.uniba.app.Dynamics.Mossa;
 
 /**
  * Classe di test per le funzioni relative alla classe Comandi.
@@ -1207,7 +1208,7 @@ class ComandiTest {
         assertEquals(messaggioAtteso, dividiFrase,
         "le stringhe devono coincidere");
     }
-    
+
     //Test sulla funzione tavoliereAttuale
     @Test
     @DisplayName("Controlla che il tavoliere con le pedine iniziali venga stampato correttamente.")
