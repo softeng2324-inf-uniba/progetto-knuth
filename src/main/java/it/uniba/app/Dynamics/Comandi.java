@@ -35,6 +35,9 @@ public class Comandi {
     private String s;
     private LocalTime orarioInizio;
     private LocalTime orarioRichiesta;
+    private boolean inb1 = false;
+    private boolean inb2 = false;
+    private int conta = 0;
     /**
      * Funzione per impostare la variabile che indica se la partita è in corso oppure no.
      * @param isPartitaInCorso
@@ -302,6 +305,8 @@ public class Comandi {
      * @param cronMosse
      */
     public void blocca(final String casella, Tavoliere tavolierePartita, final List<String> cronMosse) {
+        inb1 = false;
+        inb2 = false;
         if (isPartitaInCorso()) {
             if (cronMosse.isEmpty()) {
                 String vuota = null;
@@ -323,7 +328,7 @@ public class Comandi {
                                         casellaDaBloccare.setBlocked(true);
                                         tavolierePartita.setCaselleBloccate(tavolierePartita.getCaselleBloccate() + 1);
                                     }
-                                } else {
+                                }
                                     if (blacklist1.contains(casellaDaBloccare)) {
                                         casellaInBlacklist1(casellaDaBloccare, tavolierePartita);
                                     }
@@ -332,7 +337,6 @@ public class Comandi {
                                     }
                                 }
                             }
-                        }
                     } else {
                         System.out.println("Non è possibile bloccare una casella piena.");
                     }
@@ -353,18 +357,19 @@ public class Comandi {
      * @param tavolierePartita non può essere final in quanto deve essere modificato.
      */
     public void casellaInBlacklist1(final Casella casellaDaBloccare, Tavoliere tavolierePartita) {
+        inb1 = true;
         Set<Casella> blacklist1a1 = tavolierePartita.getBlacklist1a1();
         Set<Casella> blacklist1a7 = tavolierePartita.getBlacklist1a7();
         Set<Casella> blacklist1g1 = tavolierePartita.getBlacklist1g1();
         Set<Casella> blacklist1g7 = tavolierePartita.getBlacklist1g7();
         if (blacklist1a1.contains(casellaDaBloccare)) {
-            int contatore = 0;
+            conta = 0;
             for (Casella c : blacklist1a1) {
                 if (c.isBlocked()) {
-                    contatore++;
+                    conta++;
                 }
             }
-            if (contatore >= 2) {
+            if (conta >= 2) {
                 System.out.println("Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 1.");
             } else {
                 casellaDaBloccare.setBlocked(true);
@@ -372,13 +377,13 @@ public class Comandi {
             }
         } else {
             if (blacklist1a7.contains(casellaDaBloccare)) {
-                int contatore = 0;
+                conta = 0;
                 for (Casella c : blacklist1a7) {
                     if (c.isBlocked()) {
-                        contatore++;
+                        conta++;
                     }
                 }
-                if (contatore >= 2) {
+                if (conta >= 2) {
                     System.out
                             .println("Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 1.");
                 } else {
@@ -387,13 +392,13 @@ public class Comandi {
                 }
             } else {
                 if (blacklist1g1.contains(casellaDaBloccare)) {
-                    int contatore = 0;
+                    conta = 0;
                     for (Casella c : blacklist1g1) {
                         if (c.isBlocked()) {
-                            contatore++;
+                            conta++;
                         }
                     }
-                    if (contatore >= 2) {
+                    if (conta >= 2) {
                         System.out.println(
                                 "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 1.");
                     } else {
@@ -402,13 +407,13 @@ public class Comandi {
                     }
                 } else {
                     if (blacklist1g7.contains(casellaDaBloccare)) {
-                        int contatore = 0;
+                        conta = 0;
                         for (Casella c : blacklist1g7) {
                             if (c.isBlocked()) {
-                                contatore++;
+                                conta++;
                             }
                         }
-                        if (contatore >= 2) {
+                        if (conta >= 2) {
                             System.out.println(
                                     "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 1.");
                         } else {
@@ -420,25 +425,39 @@ public class Comandi {
             }
         }
     }
-
+    /**
+     * Funzione che restituisce il valore di Inb1.
+     * @return
+     */
+    public boolean isInb1() {
+        return inb1;
+    }
+    /**
+     * Funzione che restituisce il valore di Inb2.
+     * @return
+     */
+    public boolean isInb2() {
+        return inb2;
+    }
     /**
      * Funzione per bloccare una casella adiacente a una pedina a distanza 2.
      * @param casellaDaBloccare
      * @param tavolierePartita non può essere final in quanto deve essere modificato.
      */
     public void casellainBlacklist2(final Casella casellaDaBloccare, Tavoliere tavolierePartita) {
+        inb2 = true;
         Set<Casella> blacklist2a1 = tavolierePartita.getBlacklist2a1();
         Set<Casella> blacklist2a7 = tavolierePartita.getBlacklist2a7();
         Set<Casella> blacklist2g1 = tavolierePartita.getBlacklist2g1();
         Set<Casella> blacklist2g7 = tavolierePartita.getBlacklist2g7();
         if (blacklist2a1.contains(casellaDaBloccare)) {
-            int contatore = 0;
+            conta = 0;
             for (Casella c : blacklist2a1) {
                 if (c.isBlocked()) {
-                    contatore++;
+                    conta++;
                 }
             }
-            if (contatore >= INDICEQUATTRO) {
+            if (conta >= INDICEQUATTRO) {
                 System.out.println("Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 2.");
             } else {
                 casellaDaBloccare.setBlocked(true);
@@ -446,13 +465,13 @@ public class Comandi {
             }
         } else {
             if (blacklist2a7.contains(casellaDaBloccare)) {
-                int contatore = 0;
+                conta = 0;
                 for (Casella c : blacklist2a7) {
                     if (c.isBlocked()) {
-                        contatore++;
+                        conta++;
                     }
                 }
-                if (contatore >= INDICEQUATTRO) {
+                if (conta >= INDICEQUATTRO) {
                     System.out
                             .println("Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 2.");
                 } else {
@@ -461,13 +480,13 @@ public class Comandi {
                 }
             } else {
                 if (blacklist2g1.contains(casellaDaBloccare)) {
-                    int contatore = 0;
+                    conta = 0;
                     for (Casella c : blacklist2g1) {
                         if (c.isBlocked()) {
-                            contatore++;
+                            conta++;
                         }
                     }
-                    if (contatore >= INDICEQUATTRO) {
+                    if (conta >= INDICEQUATTRO) {
                         System.out.println(
                                 "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 2.");
                     } else {
@@ -476,13 +495,13 @@ public class Comandi {
                     }
                 } else {
                     if (blacklist2g7.contains(casellaDaBloccare)) {
-                        int contatore = 0;
+                        conta = 0;
                         for (Casella c : blacklist2g7) {
                             if (c.isBlocked()) {
-                                contatore++;
+                                conta++;
                             }
                         }
-                        if (contatore >= INDICEQUATTRO) {
+                        if (conta >= INDICEQUATTRO) {
                             System.out.println(
                                     "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 2.");
                         } else {

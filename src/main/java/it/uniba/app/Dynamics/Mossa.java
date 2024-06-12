@@ -18,6 +18,8 @@ import java.util.Set;
  */
 public class Mossa {
     private Comandi comando = new Comandi();
+    private int contPedineRosso = 0;
+    private int contPedineBlu = 0;
     /**
      * Funzione che effettua la mossa di tipo spostamento di una pedina.
      * @param indiciCaselle
@@ -140,8 +142,8 @@ public boolean impossibilitadiMovimento(final boolean turnoRosso, final Tavolier
      * @param tavolierePartita
      */
     public void partitaFinita(Tavoliere tavolierePartita) {
-        int contPedineRosso = 0;
-        int contPedineBlu = 0;
+        contPedineRosso = 0;
+        contPedineBlu = 0;
         System.out.println("Tavoliere pieno. La partita è finita.");
         for (int i = 0; i < (tavolierePartita.getLATO()); i++) {
             for (int j = 0; j < (tavolierePartita.getLATO()); j++) {
@@ -167,5 +169,19 @@ public boolean impossibilitadiMovimento(final boolean turnoRosso, final Tavolier
         }
         tavolierePartita.pulisciTavoliere();
         comando.setOrarioRichiesta(LocalTime.now());
+    }
+    /**
+     * Funzione che restituisce il valore dell'attributo contPedineRosso.
+     * @return
+     */
+    public int getContPedineRosso() {
+        return contPedineRosso;
+    }
+    /**
+     * Funzione che restituisce il valore dell'attributo contPedineBlu.
+     * @return
+     */
+    public int getContPedineBlu() {
+        return contPedineBlu;
     }
 }

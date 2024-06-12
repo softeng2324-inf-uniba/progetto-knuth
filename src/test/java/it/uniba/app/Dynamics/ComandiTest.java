@@ -3,8 +3,15 @@ package it.uniba.app.Dynamics;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
+import static it.uniba.app.Main.Costanti.INDICECINQUE;
+import static it.uniba.app.Main.Costanti.INDICEDUE;
+import static it.uniba.app.Main.Costanti.INDICENOVE;
+import static it.uniba.app.Main.Costanti.INDICEQUATTRO;
 import static it.uniba.app.Main.Costanti.INDICESEI;
+import static it.uniba.app.Main.Costanti.INDICETRE;
+import static it.uniba.app.Main.Costanti.INDICEUNO;
 import static it.uniba.app.Main.Costanti.INDICEZERO;
+import it.uniba.app.Dynamics.Comandi.Colore;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -20,8 +27,9 @@ import java.util.Scanner;
 import java.util.Set;
 
 import org.junit.jupiter.api.DisplayName;
+
+import it.uniba.app.Components.Casella;
 import it.uniba.app.Components.Tavoliere;
-import it.uniba.app.Dynamics.Comandi.Colore;;
 
 /**
  * Classe di test per le funzioni relative alla classe Comandi.
@@ -116,6 +124,772 @@ class ComandiTest {
 
         assertNotNull(comando.getOrarioInizio(),
         "deve restituire un orario valido, ovvero non nullo");
+    }
+    //Test per la funzione qualimosse(final Tavoliere tavolierePartita, final boolean turnoRosso)
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio"
+    + "in caso non ci sia alcuna aprtita in corso")
+    void testQualiMossePartitaNonInCorso() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Non c'è alcuna partita in corso. Iniziane una digitando il comando /gioca.";
+        comando.qualimosse(tavoliere, true);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il tavoliere atteso"
+    + "con le pedine poste in configurazione iniziale (turno: Rosso)")
+    void testQualiMosseConfIniziale() {
+        comando.gioca(tavoliere);
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        StringBuilder valoreAtteso = new StringBuilder();
+        char letter = 'a';
+        for (int j = 0; j < tavoliere.getLATO(); j++) {
+            valoreAtteso.append("  " + (letter) + " ");
+            letter++;
+        }
+        valoreAtteso.append("\n");
+        for (int j = 0; j < tavoliere.getLATO(); j++) {
+            valoreAtteso.append("|---");
+        }
+        valoreAtteso.append("|\n");
+        for (int i = 0; i < tavoliere.getLATO(); i++) {
+            for (int j = 0; j < tavoliere.getLATO(); j++) {
+                if (tavoliere.getTavoliere()[i][j].isPedinapresente()) {
+                    valoreAtteso.append("|" + tavoliere.getTavoliere()[i][j].getPedina().toString());
+                } else {
+                    boolean colorato = false;
+                    if (i == INDICEZERO && j == INDICECINQUE) {
+                        valoreAtteso.append("|" + "\033[48;5;226m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICEUNO && j == INDICECINQUE) {
+                        valoreAtteso.append("|" + "\033[48;5;226m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICEUNO && j == INDICESEI) {
+                        valoreAtteso.append("|" + "\033[48;5;226m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICEZERO && j == INDICEQUATTRO) {
+                        valoreAtteso.append("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICEUNO && j == INDICEQUATTRO) {
+                        valoreAtteso.append("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICEDUE && j == INDICEQUATTRO) {
+                        valoreAtteso.append("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICEDUE && j == INDICECINQUE) {
+                        valoreAtteso.append("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICEDUE && j == INDICESEI) {
+                        valoreAtteso.append("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+
+                    if (i == INDICESEI && j == INDICEUNO) {
+                        valoreAtteso.append("|" + "\033[48;5;226m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICECINQUE && j == INDICEUNO) {
+                        valoreAtteso.append("|" + "\033[48;5;226m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICECINQUE && j == INDICEZERO) {
+                        valoreAtteso.append("|" + "\033[48;5;226m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICESEI && j == INDICEDUE) {
+                        valoreAtteso.append("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICECINQUE && j == INDICEDUE) {
+                        valoreAtteso.append("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICEQUATTRO && j == INDICEDUE) {
+                        valoreAtteso.append("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICEQUATTRO && j == INDICEUNO) {
+                        valoreAtteso.append("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (i == INDICEQUATTRO && j == INDICEZERO) {
+                        valoreAtteso.append("|" + "\033[48;5;208m" + "   " + "\033[49m");
+                        colorato = true;
+                    }
+                    if (!colorato) {
+                        valoreAtteso.append("| " + "  ");
+                    }
+                }
+            }
+            valoreAtteso.append("| " + (i + 1) + " \n");
+            if (i != (tavoliere.getLATO())) {
+                for (int j = 0; j < tavoliere.getLATO(); j++) {
+                    valoreAtteso.append("|---");
+                }
+                valoreAtteso.append("|\n");
+            }
+        }
+        comando.qualimosse(tavoliere, true);
+        String valoreEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8);
+        assertEquals(valoreAtteso.toString(), valoreEffettivo, "le stringhe devono coincidere.");
+    }
+    //Test per la funzione confrontacolori(final Colore col1, final String colore2).
+    @Test
+    @DisplayName("Controlla che la funzione restituisca true se i colori sono uguali.")
+    void testConfrontacoloriRosso() {
+        assertTrue(comando.confrontacolori(Colore.rosso, "rosso"), "i colori devono essere uguali.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca true se i colori sono uguali.")
+    void testConfrontacoloriBlu() {
+        assertTrue(comando.confrontacolori(Colore.blu, "blu"), "i colori devono essere uguali.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca false se i colori sono diversi.")
+    void testConfrontacoloriDiversi() {
+        assertFalse(comando.confrontacolori(Colore.rosso, "blu"), "i colori devono essere diversi.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca false se i valori passati sono invalidi.")
+    void testConfrontacolore2Nulli() {
+        assertFalse(comando.confrontacolori(Colore.rosso, ""), "un colore nullo non e' valido.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca false se i valori passati sono invalidi.")
+    void testConfrontacolore1Nulli() {
+        assertFalse(comando.confrontacolori(null, "rosso"), "un colore nullo non e' valido.");
+    }
+    //Test per la funzione blocca(final String casella, Tavoliere tavolierePartita, final List<String> cronMosse).
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaaggio se non c'è un tavoliere istanziato.")
+    void testBloccaTavoliereInesistente() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Digita il comando /gioca prima di personalizzare il tuo tavoliere!";
+        List<String> cronMosse = new ArrayList<>();
+        comando.setPartitaInCorso(false);
+        comando.blocca("a2", tavoliere, cronMosse);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio se si e' nel mezzo di una partita.")
+    void testBloccaPartitaInCorso() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Non puoi bloccare una casella a partita già iniziata!";
+        List<String> cronMosse = new ArrayList<>();
+        cronMosse.add("a1-a3");
+        comando.setPartitaInCorso(true);
+        comando.blocca("a2", tavoliere, cronMosse);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio se non è stata indicata nessuna casella.")
+    void testBloccaCasellaNulla() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Non è stata indicata alcuna casella da bloccare.";
+        List<String> cronMosse = new ArrayList<>();
+        comando.setPartitaInCorso(true);
+        comando.blocca(null, tavoliere, cronMosse);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaaggio se la casella indicata e' piena.")
+    void testBloccaCasellaPiena() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Non è possibile bloccare una casella piena.";
+        List<String> cronMosse = new ArrayList<>();
+        comando.setPartitaInCorso(true);
+        tavoliere.getTavoliere()[INDICEZERO][INDICEZERO].setPedinapresente(true);
+        comando.blocca("a1", tavoliere, cronMosse);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio se la casella indicata e' gia' bloccata.")
+    void testBloccaCasellaBloccata() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Casella già bloccata.";
+        List<String> cronMosse = new ArrayList<>();
+        comando.setPartitaInCorso(true);
+        tavoliere.getTavoliere()[INDICEUNO][INDICEZERO].setBlocked(true);
+        comando.blocca("a2", tavoliere, cronMosse);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio se sono gia' state bloccate 9 caselle.")
+    void testBloccaMassimoRaggiunto() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "E' possibile bloccare un massimo di 9 caselle per partita.";
+        List<String> cronMosse = new ArrayList<>();
+        comando.setPartitaInCorso(true);
+        tavoliere.setCaselleBloccate(INDICENOVE);
+        comando.blocca("a2", tavoliere, cronMosse);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+
+    @Test
+    @DisplayName("Controlla che la funzione blocchi correttamente la casella"
+    + "se non appartiene a nessuna delle due blacklist.")
+    void testBloccaNonInBlacklistCasBloccata() {
+        List<String> cronMosse = new ArrayList<>();
+        comando.setPartitaInCorso(true);
+        comando.blocca("d3", tavoliere, cronMosse);
+        assertTrue(tavoliere.getTavoliere()[INDICEDUE][INDICETRE].isBlocked(), "la casella e' correttamente bloccata.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione incrementi correttamente il"
+    + "contatore delle caselle bloccate se la casella non appartiene a nessuna delle due blacklist.")
+    void testBloccaNonInBlacklistContIncrementato() {
+        List<String> cronMosse = new ArrayList<>();
+        comando.setPartitaInCorso(true);
+        int contprima = tavoliere.getCaselleBloccate();
+        comando.blocca("d3", tavoliere, cronMosse);
+        int contdopo = tavoliere.getCaselleBloccate();
+        assertEquals(contprima, contdopo - 1, "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione richiami correttamente casellaInBlacklist1 se necessario.")
+    void testBloccaInBlacklist1() {
+        List<String> cronMosse = new ArrayList<>();
+        comando.setPartitaInCorso(true);
+        comando.blocca("a2", tavoliere, cronMosse);
+        assertTrue(comando.isInb1(), "la funzione e' richiamata correttamente.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione richiami correttamente casellaInBlacklist2 se necessario.")
+    void testBloccaInBlacklist2() {
+        List<String> cronMosse = new ArrayList<>();
+        comando.setPartitaInCorso(true);
+        comando.blocca("c1", tavoliere, cronMosse);
+        assertTrue(comando.isInb2(), "la funzione e' richiamata correttamente.");
+    }
+    //Test per casellaInBlacklist1(final Casella casellaDaBloccare, Tavoliere tavolierePartita)
+    @Test
+    @DisplayName("Controlla che la casella sia in blacklist1a1.")
+    void testcasellaInBlacklist1a1() {
+        Set<Casella> blacklist1a1 = tavoliere.getBlacklist1a1();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEUNO][INDICEZERO];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        assertTrue(blacklist1a1.contains(casDaBloccare), "blacklist1a1 contiene la casella.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio se il"
+    + "contatore di caselle bloccate e' maggiore di 2.")
+    void testCasellaInBlacklist1a1ContMaggiore2() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 1.";
+        tavoliere.getTavoliere()[INDICEZERO][INDICEUNO].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEUNO][INDICEUNO].setBlocked(true);
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEUNO][INDICEZERO];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione blocchi la casella in blacklist1a1 se possibile")
+    void testCasellaInBlacklist1a1CasBloccata() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEUNO][INDICEZERO];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        assertTrue(tavoliere.getTavoliere()[INDICEUNO][INDICEZERO].isBlocked(), "la casella e' bloccata.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione incrementi correttamente il"
+    + "contatore delle caselle bloccate se la casella e' in blacklist1a1 e puo' essere bloccata")
+    void testCasellaInBlacklist1a1ContIncrementato() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEUNO][INDICEZERO];
+        int contaprima = tavoliere.getCaselleBloccate();
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        int contadopo = tavoliere.getCaselleBloccate();
+        assertEquals(contaprima, contadopo - 1, "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la casella non sia presente in blacklist1a1")
+    void testCasellanoninBlacklist1a1() {
+        Set<Casella> blacklist1a1 = tavoliere.getBlacklist1a1();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEDUE][INDICETRE];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        assertFalse(blacklist1a1.contains(casDaBloccare), "blacklist1a1 non contiene la casella.");
+    }
+    @Test
+    @DisplayName("Controlla che la casella sia in blacklist1a7.")
+    void testcasellaInBlacklist1a7() {
+        Set<Casella> blacklist1a7 = tavoliere.getBlacklist1a7();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICECINQUE][INDICEZERO];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        assertTrue(blacklist1a7.contains(casDaBloccare), "blacklist1a7 contiene la casella.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio se"
+    + "il contatore di caselle bloccate e' maggiore di 2.")
+    void testCasellaInBlacklist1a7ContMaggiore2() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 1.";
+        tavoliere.getTavoliere()[INDICESEI][INDICEUNO].setBlocked(true);
+        tavoliere.getTavoliere()[INDICECINQUE][INDICEUNO].setBlocked(true);
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICECINQUE][INDICEZERO];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione blocchi la casella in blacklist1a7 se possibile")
+    void testCasellaInBlacklist1a7CasBloccata() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICECINQUE][INDICEZERO];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        assertTrue(tavoliere.getTavoliere()[INDICECINQUE][INDICEZERO].isBlocked(), "la casella e' bloccata.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione incrementi correttamente il contatore"
+    + "delle caselle bloccate se la casella e' in blacklist1a7 e puo' essere bloccata")
+    void testCasellaInBlacklist1a7ContIncrementato() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICECINQUE][INDICEZERO];
+        int contaprima = tavoliere.getCaselleBloccate();
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        int contadopo = tavoliere.getCaselleBloccate();
+        assertEquals(contaprima, contadopo - 1, "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la casella non sia presente in blacklist1a7")
+    void testCasellanoninBlacklist1a7() {
+        Set<Casella> blacklist1a7 = tavoliere.getBlacklist1a7();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEDUE][INDICETRE];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        assertFalse(blacklist1a7.contains(casDaBloccare), "blacklist1a7 non contiene la casella.");
+    }
+
+    @Test
+    @DisplayName("Controlla che la casella sia in blacklist1g1.")
+    void testcasellaInBlacklist1g1() {
+        Set<Casella> blacklist1g1 = tavoliere.getBlacklist1g1();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEUNO][INDICESEI];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        assertTrue(blacklist1g1.contains(casDaBloccare), "blacklist1g1 contiene la casella.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio se il contatore"
+    + "di caselle bloccate e' maggiore di 2.")
+    void testCasellaInBlacklist1g1ContMaggiore2() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 1.";
+        tavoliere.getTavoliere()[INDICEZERO][INDICECINQUE].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEUNO][INDICECINQUE].setBlocked(true);
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEUNO][INDICESEI];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione blocchi la casella in blacklist1g1 se possibile")
+    void testCasellaInBlacklist1g1CasBloccata() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEUNO][INDICECINQUE];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        assertTrue(tavoliere.getTavoliere()[INDICEUNO][INDICECINQUE].isBlocked(), "la casella e' bloccata.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione incrementi correttamente il contatore"
+    + "delle caselle bloccate se la casella e' in blacklist1g1 e puo' essere bloccata")
+    void testCasellaInBlacklist1g1ContIncrementato() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEUNO][INDICECINQUE];
+        int contaprima = tavoliere.getCaselleBloccate();
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        int contadopo = tavoliere.getCaselleBloccate();
+        assertEquals(contaprima, contadopo - 1, "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la casella non sia presente in blacklist1g1")
+    void testCasellanoninBlacklist1g1() {
+        Set<Casella> blacklist1g1 = tavoliere.getBlacklist1g1();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEDUE][INDICETRE];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        assertFalse(blacklist1g1.contains(casDaBloccare), "blacklist1g1 non contiene la casella.");
+    }
+
+    @Test
+    @DisplayName("Controlla che la casella sia in blacklist1g7.")
+    void testcasellaInBlacklist1g7() {
+        Set<Casella> blacklist1g7 = tavoliere.getBlacklist1g7();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICECINQUE][INDICESEI];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        assertTrue(blacklist1g7.contains(casDaBloccare), "blacklist1g7 contiene la casella.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio se il contatore di"
+    + "caselle bloccate e' maggiore di 2.")
+    void testCasellaInBlacklist1g7ContMaggiore2() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 1.";
+        tavoliere.getTavoliere()[INDICESEI][INDICECINQUE].setBlocked(true);
+        tavoliere.getTavoliere()[INDICECINQUE][INDICECINQUE].setBlocked(true);
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICECINQUE][INDICESEI];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione blocchi la casella in blacklist1g7 se possibile")
+    void testCasellaInBlacklist1g7CasBloccata() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICECINQUE][INDICESEI];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        assertTrue(tavoliere.getTavoliere()[INDICECINQUE][INDICESEI].isBlocked(), "la casella e' bloccata.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione incrementi correttamente il contatore"
+    + "delle caselle bloccate se la casella e' in blacklist1g7 e puo' essere bloccata")
+    void testCasellaInBlacklist1g7ContIncrementato() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICECINQUE][INDICESEI];
+        int contaprima = tavoliere.getCaselleBloccate();
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        int contadopo = tavoliere.getCaselleBloccate();
+        assertEquals(contaprima, contadopo - 1, "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la casella non sia presente in blacklist1g7")
+    void testCasellanoninBlacklist1g7() {
+        Set<Casella> blacklist1g7 = tavoliere.getBlacklist1g7();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEDUE][INDICETRE];
+        comando.casellaInBlacklist1(casDaBloccare, tavoliere);
+        assertFalse(blacklist1g7.contains(casDaBloccare), "blacklist1g7 non contiene la casella.");
+    }
+
+    //Test per casellaInBlacklist2(final Casella casellaDaBloccare, Tavoliere tavolierePartita)
+    @Test
+    @DisplayName("Controlla che la casella sia in blacklist2a1.")
+    void testcasellaInBlacklist2a1() {
+        Set<Casella> blacklist2a1 = tavoliere.getBlacklist2a1();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEZERO][INDICEDUE];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        assertTrue(blacklist2a1.contains(casDaBloccare), "blacklist2a1 contiene la casella.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio se il contatore"
+    + "di caselle bloccate e' maggiore di 2.")
+    void testCasellaInBlacklist2a1ContMaggiore2() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 2.";
+        tavoliere.getTavoliere()[INDICEUNO][INDICEDUE].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEDUE][INDICEDUE].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEDUE][INDICEUNO].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEDUE][INDICEZERO].setBlocked(true);
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEZERO][INDICEDUE];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione blocchi la casella in blacklist2a1 se possibile")
+    void testCasellaInBlacklist2a1CasBloccata() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEZERO][INDICEDUE];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        assertTrue(tavoliere.getTavoliere()[INDICEZERO][INDICEDUE].isBlocked(), "la casella e' bloccata.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione incrementi correttamente il contatore"
+    + "delle caselle bloccate se la casella e' in blacklist2a1 e puo' essere bloccata")
+    void testCasellaInBlacklist2a1ContIncrementato() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEZERO][INDICEDUE];
+        int contaprima = tavoliere.getCaselleBloccate();
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        int contadopo = tavoliere.getCaselleBloccate();
+        assertEquals(contaprima, contadopo - 1, "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la casella non sia presente in blacklist2a1")
+    void testCasellanoninBlacklist2a1() {
+        Set<Casella> blacklist2a1 = tavoliere.getBlacklist2a1();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEDUE][INDICETRE];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        assertFalse(blacklist2a1.contains(casDaBloccare), "blacklist2a1 non contiene la casella.");
+    }
+    @Test
+    @DisplayName("Controlla che la casella sia in blacklist2a7.")
+    void testcasellaInBlacklist2a7() {
+        Set<Casella> blacklist2a7 = tavoliere.getBlacklist2a7();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICESEI][INDICEDUE];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        assertTrue(blacklist2a7.contains(casDaBloccare), "blacklist2a7 contiene la casella.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio se il contatore"
+    + "di caselle bloccate e' maggiore di 2.")
+    void testCasellaInBlacklist2a7ContMaggiore2() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 2.";
+        tavoliere.getTavoliere()[INDICECINQUE][INDICEDUE].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEQUATTRO][INDICEDUE].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEQUATTRO][INDICEUNO].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEQUATTRO][INDICEZERO].setBlocked(true);
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICESEI][INDICEDUE];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione blocchi la casella in blacklist2a7 se possibile")
+    void testCasellaInBlacklist2a7CasBloccata() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICESEI][INDICEDUE];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        assertTrue(tavoliere.getTavoliere()[INDICESEI][INDICEDUE].isBlocked(), "la casella e' bloccata.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione incrementi correttamente il contatore"
+    + "delle caselle bloccate se la casella e' in blacklist2a7 e puo' essere bloccata")
+    void testCasellaInBlacklist2a7ContIncrementato() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICESEI][INDICEDUE];
+        int contaprima = tavoliere.getCaselleBloccate();
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        int contadopo = tavoliere.getCaselleBloccate();
+        assertEquals(contaprima, contadopo - 1, "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la casella non sia presente in blacklist2a7")
+    void testCasellanoninBlacklist2a7() {
+        Set<Casella> blacklist2a7 = tavoliere.getBlacklist2a7();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEDUE][INDICETRE];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        assertFalse(blacklist2a7.contains(casDaBloccare), "blacklist2a7 non contiene la casella.");
+    }
+
+    @Test
+    @DisplayName("Controlla che la casella sia in blacklist2g1.")
+    void testcasellaInBlacklist2g1() {
+        Set<Casella> blacklist2g1 = tavoliere.getBlacklist2g1();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEZERO][INDICEQUATTRO];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        assertTrue(blacklist2g1.contains(casDaBloccare), "blacklist2g1 contiene la casella.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio se il contatore"
+    + "di caselle bloccate e' maggiore di 2.")
+    void testCasellaInBlacklist2g1ContMaggiore2() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 2.";
+        tavoliere.getTavoliere()[INDICEUNO][INDICEQUATTRO].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEDUE][INDICEQUATTRO].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEDUE][INDICECINQUE].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEDUE][INDICESEI].setBlocked(true);
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEZERO][INDICEQUATTRO];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione blocchi la casella in blacklist2g1 se possibile")
+    void testCasellaInBlacklist2g1CasBloccata() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEZERO][INDICEQUATTRO];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        assertTrue(tavoliere.getTavoliere()[INDICEZERO][INDICEQUATTRO].isBlocked(), "la casella e' bloccata.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione incrementi correttamente il contatore"
+    + "delle caselle bloccate se la casella e' in blacklist2g1 e puo' essere bloccata")
+    void testCasellaInBlacklist2g1ContIncrementato() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEZERO][INDICEQUATTRO];
+        int contaprima = tavoliere.getCaselleBloccate();
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        int contadopo = tavoliere.getCaselleBloccate();
+        assertEquals(contaprima, contadopo - 1, "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la casella non sia presente in blacklist2g1")
+    void testCasellanoninBlacklist2g1() {
+        Set<Casella> blacklist2g1 = tavoliere.getBlacklist2g1();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEDUE][INDICETRE];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        assertFalse(blacklist2g1.contains(casDaBloccare), "blacklist2g1 non contiene la casella.");
+    }
+
+    @Test
+    @DisplayName("Controlla che la casella sia in blacklist2g7.")
+    void testcasellaInBlacklist2g7() {
+        Set<Casella> blacklist2g7 = tavoliere.getBlacklist2g7();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICESEI][INDICEQUATTRO];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        assertTrue(blacklist2g7.contains(casDaBloccare), "blacklist2g7 contiene la casella.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca un messaggio se il contatore"
+    + "di caselle bloccate e' maggiore di 2.")
+    void testCasellaInBlacklist2g7ContMaggiore2() {
+        ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOriginale = System.out;
+        System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
+        String msgAtteso = "Non è possibile bloccare tutte le caselle adiacenti a una pedina a distanza 2.";
+        tavoliere.getTavoliere()[INDICECINQUE][INDICEQUATTRO].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEQUATTRO][INDICEQUATTRO].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEQUATTRO][INDICECINQUE].setBlocked(true);
+        tavoliere.getTavoliere()[INDICEQUATTRO][INDICESEI].setBlocked(true);
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICESEI][INDICEQUATTRO];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        System.setOut(outputOriginale);
+        String messaggioAtteso = msgAtteso.replace("\r\n", "\n").trim();
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo, "le due stringhe devono corrispondere");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione blocchi la casella in blacklist2g7 se possibile")
+    void testCasellaInBlacklist2g7CasBloccata() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICESEI][INDICEQUATTRO];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        assertTrue(tavoliere.getTavoliere()[INDICESEI][INDICEQUATTRO].isBlocked(), "la casella e' bloccata.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione incrementi correttamente il contatore"
+    + "delle caselle bloccate se la casella e' in blacklist2g7 e puo' essere bloccata")
+    void testCasellaInBlacklist2g7ContIncrementato() {
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICESEI][INDICEQUATTRO];
+        int contaprima = tavoliere.getCaselleBloccate();
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        int contadopo = tavoliere.getCaselleBloccate();
+        assertEquals(contaprima, contadopo - 1, "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la casella non sia presente in blacklist2g7")
+    void testCasellanoninBlacklist2g7() {
+        Set<Casella> blacklist2g7 = tavoliere.getBlacklist2g7();
+        Casella casDaBloccare = tavoliere.getTavoliere()[INDICEDUE][INDICETRE];
+        comando.casellainBlacklist2(casDaBloccare, tavoliere);
+        assertFalse(blacklist2g7.contains(casDaBloccare), "blacklist2g7 non contiene la casella.");
+    }
+    //Test per la funzione colonnaDaBloccare(final String casella).
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testCasellaDaBloccareA() {
+        assertEquals(INDICEZERO, comando.colonnaDaBloccare("a1"), "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testCasellaDaBloccareB() {
+        assertEquals(INDICEUNO, comando.colonnaDaBloccare("b1"), "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testCasellaDaBloccareC() {
+        assertEquals(INDICEDUE, comando.colonnaDaBloccare("c1"), "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testCasellaDaBloccareD() {
+        assertEquals(INDICETRE, comando.colonnaDaBloccare("d1"), "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testCasellaDaBloccareE() {
+        assertEquals(INDICEQUATTRO, comando.colonnaDaBloccare("e1"), "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testCasellaDaBloccareF() {
+        assertEquals(INDICECINQUE, comando.colonnaDaBloccare("f1"), "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testCasellaDaBloccareG() {
+        assertEquals(INDICESEI, comando.colonnaDaBloccare("g1"), "i valori devono coincidere.");
+    }
+    //Test per la funzione rigaDaBloccare(final String casella).
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testRigaDaBloccare1() {
+        assertEquals(INDICEZERO, comando.rigaDaBloccare("a1"), "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testRigaDaBloccare2() {
+        assertEquals(INDICEUNO, comando.rigaDaBloccare("a2"), "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testRigaDaBloccare3() {
+        assertEquals(INDICEDUE, comando.rigaDaBloccare("a3"), "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testRigaDaBloccare4() {
+        assertEquals(INDICETRE, comando.rigaDaBloccare("a4"), "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testRigaDaBloccare5() {
+        assertEquals(INDICEQUATTRO, comando.rigaDaBloccare("a5"), "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testRigaDaBloccare6() {
+        assertEquals(INDICECINQUE, comando.rigaDaBloccare("a6"), "i valori devono coincidere.");
+    }
+    @Test
+    @DisplayName("Controlla che la funzione restituisca il valore corretto in base all'input.")
+    void testRigaDaBloccare7() {
+        assertEquals(INDICESEI, comando.rigaDaBloccare("a7"), "i valori devono coincidere.");
     }
 
     //Test per la funzione esci()

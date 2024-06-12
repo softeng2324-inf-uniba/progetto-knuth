@@ -39,7 +39,7 @@ public class Casella {
     }
 
     /**
-     * Rimuove la pedina dalla casella, rendendo null l'attriibuto corrispondente.
+     * Rimuove la pedina dalla casella, impostando a null l'attributo corrispondente.
      */
     public void removePedina() {
         this.pedina = null;
