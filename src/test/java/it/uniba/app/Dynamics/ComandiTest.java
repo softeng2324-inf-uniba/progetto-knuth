@@ -118,7 +118,7 @@ class ComandiTest {
         "deve restituire un orario valido, ovvero non nullo");
     }
 
-    //Test per la funzione esci
+    //Test per la funzione esci()
     @Test
     @DisplayName("Controllo della funzione esci() nel caso in cui l'utente voglia uscire dall'app")
     void testEsciAccepted() {
@@ -143,7 +143,7 @@ class ComandiTest {
         assertEquals("si", result, "l'app si chiude se l'utente dà un input non comprensibile");
     }
 
-    //Test per le funzioni setAlias di Yes e di No
+    //Test per la funzione setYesAlias()
     @Test
     @DisplayName("Controllo della funzione setYesAlias() se l'elemento è presente nell'insieme")
     void testSetYesAliasElementoPresente() {
@@ -160,6 +160,7 @@ class ComandiTest {
         assertFalse(alias.contains(elPresente), "no non fa parte dell'insieme setYesAlias");
     }
 
+    //Test per la funzione setNoAlias()
     @Test
     @DisplayName("Controllo della funzione setNoAlias() se l'elemento è presente nell'insieme")
     void testSetNoAliasElementoPresente() {
