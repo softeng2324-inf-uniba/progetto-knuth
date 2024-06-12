@@ -1255,7 +1255,7 @@ class ComandiTest {
         String messaggioAtteso = stampaLocale.toString();
         messaggioAtteso = messaggioAtteso.replace("\r\n", "\n").trim();
         comando.tavoliereAttuale(tavoliere);
-        assertEquals(messaggioAtteso, contenutoDiStampa.toString(StandardCharsets.UTF_8)
+        assertEquals(messaggioAtteso, contenutoDiStampa.toString(StandardCharsets.UTF_8),
         "le stringhe devono coincidere");
     }
 
