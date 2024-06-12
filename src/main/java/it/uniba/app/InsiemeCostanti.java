@@ -1,4 +1,4 @@
-package it.uniba.app.Main;
+package it.uniba.app;
 /**
  * Classe Utility
  * Classe che contiene le costanti utilizzate dagli oggetti che compongo l'applicazione.

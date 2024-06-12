@@ -1,4 +1,4 @@
-package it.uniba.app.Main;
+package it.uniba.app;
 
 import java.util.Scanner;
 

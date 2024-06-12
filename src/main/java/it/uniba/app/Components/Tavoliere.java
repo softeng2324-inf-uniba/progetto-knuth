@@ -1,13 +1,15 @@
 package it.uniba.app.Components;
 
 import java.util.Set;
+
+import static it.uniba.app.InsiemeCostanti.INDICECINQUE;
+import static it.uniba.app.InsiemeCostanti.INDICEDUE;
+import static it.uniba.app.InsiemeCostanti.INDICEQUATTRO;
+import static it.uniba.app.InsiemeCostanti.INDICESEI;
+import static it.uniba.app.InsiemeCostanti.INDICEUNO;
+import static it.uniba.app.InsiemeCostanti.INDICEZERO;
+
 import java.util.HashSet;
-import static it.uniba.app.Main.InsiemeCostanti.INDICECINQUE;
-import static it.uniba.app.Main.InsiemeCostanti.INDICEDUE;
-import static it.uniba.app.Main.InsiemeCostanti.INDICEQUATTRO;
-import static it.uniba.app.Main.InsiemeCostanti.INDICESEI;
-import static it.uniba.app.Main.InsiemeCostanti.INDICEUNO;
-import static it.uniba.app.Main.InsiemeCostanti.INDICEZERO;
 
 /**
  * Classe entity

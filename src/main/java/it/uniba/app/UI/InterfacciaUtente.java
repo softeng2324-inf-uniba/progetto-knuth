@@ -2,6 +2,16 @@ package it.uniba.app.UI;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import static it.uniba.app.InsiemeCostanti.INDICECINQUE;
+import static it.uniba.app.InsiemeCostanti.INDICEDUE;
+import static it.uniba.app.InsiemeCostanti.INDICEMENOUNO;
+import static it.uniba.app.InsiemeCostanti.INDICEQUATTRO;
+import static it.uniba.app.InsiemeCostanti.INDICESEI;
+import static it.uniba.app.InsiemeCostanti.INDICETRE;
+import static it.uniba.app.InsiemeCostanti.INDICEUNO;
+import static it.uniba.app.InsiemeCostanti.INDICEZERO;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -10,15 +20,6 @@ import it.uniba.app.Components.Casella;
 import it.uniba.app.Components.Tavoliere;
 import it.uniba.app.Dynamics.ListaComandi;
 import it.uniba.app.Dynamics.Mossa;
-
-import static it.uniba.app.Main.InsiemeCostanti.INDICEZERO;
-import static it.uniba.app.Main.InsiemeCostanti.INDICEUNO;
-import static it.uniba.app.Main.InsiemeCostanti.INDICEDUE;
-import static it.uniba.app.Main.InsiemeCostanti.INDICETRE;
-import static it.uniba.app.Main.InsiemeCostanti.INDICEQUATTRO;
-import static it.uniba.app.Main.InsiemeCostanti.INDICECINQUE;
-import static it.uniba.app.Main.InsiemeCostanti.INDICESEI;
-import static it.uniba.app.Main.InsiemeCostanti.INDICEMENOUNO;
 
 /**
  * Class boundary
