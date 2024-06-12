@@ -320,4 +320,20 @@ class ComandiTest {
         "Non si calcola il tempo se la partita non e' in corso.");
         System.setOut(outOriginal);
     }
+
+    //Test sulla funzione turnoColor()
+    @Test
+    @DisplayName("Controllo della funzione turnoColor() nel caso nel caso in cui sia il turno del rosso")
+    void testturnoColorRosso() {
+        String colore = comando.turnoColor(true);
+        assertEquals("rosso", colore, "se turnoRosso è true, allora il turno è del rosso");
+    }
+
+    @Test
+    @DisplayName("Controllo della funzione turnoColor() nel caso nel caso in cui sia il turno del blu")
+    void testturnoColorBlu() {
+        String colore = comando.turnoColor(false);
+        assertEquals("blu", colore, "se turnoRosso è false, allora il turno è del blu");
+    }
+
 }
