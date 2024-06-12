@@ -1,13 +1,13 @@
 package it.uniba.app.Dynamics;
 
-import static it.uniba.app.Main.InsiemeCostanti.INDICEDUE;
-import static it.uniba.app.Main.InsiemeCostanti.INDICETRE;
-import static it.uniba.app.Main.InsiemeCostanti.INDICEUNO;
-import static it.uniba.app.Main.InsiemeCostanti.INDICEZERO;
-import static it.uniba.app.Main.InsiemeCostanti.INDICESEI;
-
 import it.uniba.app.Components.Tavoliere;
 import it.uniba.app.Components.Casella;
+
+import static it.uniba.app.InsiemeCostanti.INDICEDUE;
+import static it.uniba.app.InsiemeCostanti.INDICESEI;
+import static it.uniba.app.InsiemeCostanti.INDICETRE;
+import static it.uniba.app.InsiemeCostanti.INDICEUNO;
+import static it.uniba.app.InsiemeCostanti.INDICEZERO;
 
 import java.time.LocalTime;
 import java.util.LinkedHashSet;

@@ -3,8 +3,8 @@ package it.uniba.app.Components;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static it.uniba.app.Main.InsiemeCostanti.INDICEDUE;
-import static it.uniba.app.Main.InsiemeCostanti.INDICEUNO;
+import static it.uniba.app.InsiemeCostanti.INDICEDUE;
+import static it.uniba.app.InsiemeCostanti.INDICEUNO;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
