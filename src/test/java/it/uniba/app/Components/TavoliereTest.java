@@ -3,7 +3,10 @@ package it.uniba.app.Components;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static it.uniba.app.Main.Costanti.INDICEDUE;
+import static it.uniba.app.Main.Costanti.INDICEUNO;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -53,5 +56,27 @@ class TavoliereTest {
                 assertEquals(valoreAtteso.toString(), contenutoDiStampa.toString(StandardCharsets.UTF_8),
                 "le stringhe devono coincidere.");
             }
+    @Test
+    @DisplayName("Controlla che il tavoliere sia vuoto dopo il comando pulisciTavolliere.")
+    void testpulisciTavoliere() {
+        tavoliere.getTavoliere()[INDICEUNO][INDICEUNO].setPedinapresente(true);
+        tavoliere.getTavoliere()[INDICEDUE][INDICEDUE].setPedinapresente(true);
+        tavoliere.getTavoliere()[INDICEUNO][INDICEDUE].setPedinapresente(true);
+        tavoliere.getTavoliere()[INDICEDUE][INDICEUNO].setPedinapresente(true);
+
+        tavoliere.pulisciTavoliere();
+        boolean pedinaPresente = false;
+
+        for (int i = 0; i < tavoliere.getLATO(); i++) {
+            for (int j = 0; j < tavoliere.getLATO(); j++) {
+                if (tavoliere.getTavoliere()[i][j].isPedinapresente()) {
+                    pedinaPresente = true;
+                }
+            }
+        }
+
+        assertFalse(pedinaPresente, "non c'è alcuna pedina presente nel tavoliere");
     }
+
+}
 
