@@ -1255,7 +1255,9 @@ class ComandiTest {
         String messaggioAtteso = stampaLocale.toString();
         messaggioAtteso = messaggioAtteso.replace("\r\n", "\n").trim();
         comando.tavoliereAttuale(tavoliere);
-        assertEquals(messaggioAtteso, contenutoDiStampa.toString(StandardCharsets.UTF_8),
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8);
+        messaggioEffettivo = messaggioEffettivo.replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo,
         "le stringhe devono coincidere");
     }
 
@@ -1308,7 +1310,9 @@ class ComandiTest {
         String messaggioAtteso = stampaLocale.toString();
         messaggioAtteso = messaggioAtteso.replace("\r\n", "\n").trim();
         comando.tavoliereAttuale(tavoliere);
-        assertEquals(messaggioAtteso, contenutoDiStampa.toString(StandardCharsets.UTF_8),
+        String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8);
+        messaggioEffettivo = messaggioEffettivo.replace("\r\n", "\n").trim();
+        assertEquals(messaggioAtteso, messaggioEffettivo,
         "le stringhe devono coincidere");
     }
 
