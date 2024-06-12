@@ -272,7 +272,7 @@ class ComandiTest {
     void testOutputHelp() {
         ByteArrayOutputStream outputDiStampa = new ByteArrayOutputStream();
         PrintStream outputOrig = System.out;
-        System.setOut(new PrintStream(outputDiStampa, StandardCharsets.UTF_8));
+        System.setOut(new PrintStream(outputDiStampa, true, StandardCharsets.UTF_8));
         Comandi comandoHelp = new Comandi();
         comandoHelp.help();
         System.setOut(outputOrig);
@@ -301,7 +301,7 @@ class ComandiTest {
         + "\t     1. bloccare le caselle di partenza;\n"
         + "\t     2. bloccare le caselle adiacenti a quelle di partenza;\n"
         + "\t     3. bloccare le caselle a distanza 2 da quelle di partenza.\n";
-        assertEquals(expectedOutput, outputDiStampa.toString(StandardCharsets.UTF_8));
+        assertEquals(expectedOutput, outputDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim());
      }
 
     //Test della funzione tempoTrascorso()
@@ -310,12 +310,12 @@ class ComandiTest {
     void testOutputTempo() {
         ByteArrayOutputStream outputStampa = new ByteArrayOutputStream();
         PrintStream outOriginal = System.out;
-        System.setOut(new PrintStream(outputStampa, StandardCharsets.UTF_8));
+        System.setOut(new PrintStream(outputStampa, true, StandardCharsets.UTF_8));
         Comandi comandotempoTras = new Comandi();
         comandotempoTras.tempoTrascorso();
 
         String expectedOutput = "Non e' possibile visionare il tempo perche' non e' in corso nessuna partita\n";
-        assertEquals(expectedOutput, outputStampa.toString(StandardCharsets.UTF_8));
+        assertEquals(expectedOutput, outputStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim());
         System.setOut(outOriginal);
     }
 }
