@@ -74,4 +74,85 @@ class MossaTest {
            mossa.creazione(indiciCaselle, tavoliere, true);
         });
     }
+    //Test riguardanti la funzione ImpossibiilitaDiMovimento()
+    @Test
+    @DisplayName("Controlla il tavoliere, se esso è vuoto non si può svolgere nessuna mossa.")
+    void testMovimento() {
+        boolean turnoRosso = true;
+        assertEquals(true, mossa.impossibilitadiMovimento(turnoRosso, tavoliere),
+        "La pedina non può muoversi perche' il tavoliere è vuoto.");
+    }
+    @Test
+    @DisplayName("Controlla il caso in cui alcune pedine sono impossibilitate a muoversi.")
+    void testBlockedPedina() {
+        Tavoliere testTavoliere = new Tavoliere();
+        Casella[][] caselle = testTavoliere.getTavoliere();
+    
+        caselle[INDICETRE][INDICETRE].setPedina(true);
+        caselle[INDICETRE][INDICETRE].setBlocked(true);
+        caselle[INDICETRE][INDICEQUATTRO].setPedina(true);
+        caselle[INDICETRE][INDICEQUATTRO].setBlocked(true);
+        caselle[INDICEQUATTRO][INDICECSEI].setPedina(false);
+        caselle[INDICEQUATTRO][INDICESEI].setBlocked(true);
+        assertTrue(mossa.impossibilitadiMovimento(true, tavoliere));
+    }
+    @Test
+    @DisplayName("Controlla il caso in cui alcune pedine della riga 3 possono muoversi.")
+    void testMovimentoPedina3() {
+        Casella[][] caselle = tavoliere.getTavoliere();
+        Comandi comando = new Comandi();
+        comando.gioca(tavoliere);
+
+        caselle[INDICETRE][INDICEDUE].setPedina(true);
+        caselle[INDICETRE][INDICEDUE].setBlocked(false);
+        caselle[INDICETRE][INDICETRE].setPedina(true);
+        caselle[INDICETRE][INDICETRE].setBlocked(false);
+        caselle[INDICETRE][INDICEQUATTRO].setPedina(true);
+        caselle[INDICETRE][INDICEQUATTRO].setBlocked(false);
+        caselle[INDICETRE][INDICECINQUE].setPedina(true);
+        caselle[INDICETRE][INDICEQCINQUE].setBlocked(false);
+        caselle[INDICETRE][INDICESEI].setPedina(true);
+        caselle[INDICETRE][INDICESEI].setBlocked(false);
+        assertFalse(mossa.impossibilitadiMovimento(true, tavoliere));
+    }
+    @Test
+    @DisplayName("Controlla il caso in cui alcune pedine della riga 1 possono muoversi.")
+    void testMovimentoPedina1() {
+        Casella[][] caselle = tavoliere.getTavoliere();
+        Comandi comando = new Comandi();
+        comando.gioca(tavoliere);
+
+        caselle[INDICEUNO][INDICEDUE].setPedina(true);
+        caselle[INDICEUNO][INDICEDUE].setBlocked(false);
+        caselle[INDICEUNO][INDICETRE].setPedina(true);
+        caselle[INDICEUNO][INDICETRE].setBlocked(false);
+        caselle[INDICEUNO][INDICEQUATTRO].setPedina(true);
+        caselle[INDICEUNO][INDICEQUATTRO].setBlocked(false);
+        caselle[INDICEUNO][INDICECINQUE].setPedina(true);
+        caselle[INDICEUNO][INDICEQCINQUE].setBlocked(false);
+        caselle[INDICEUNO][INDICESEI].setPedina(true);
+        caselle[INDICEUNO][INDICESEI].setBlocked(false);
+        assertFalse(mossa.impossibilitadiMovimento(true, tavoliere));
+    }
+    @Test
+    @DisplayName("Controlla il caso in cui alcune pedine della riga 6 possono muoversi.")
+    void testMovimentoPedina() {
+        Casella[][] caselle = tavoliere.getTavoliere();
+        Comandi comando = new Comandi();
+        comando.gioca(tavoliere);
+    
+        caselle[INDICESEI][INDICEUNO].setPedina(true);
+        caselle[INDICESEI][INDICEUNO].setBlocked(false);
+        caselle[INDICESEI][INDICEDUE].setPedina(true);
+        caselle[INDICESEI][INDICEDUE].setBlocked(false);
+        caselle[INDICESEI][INDICETRE].setPedina(true);
+        caselle[INDICESEI][INDICETRE].setBlocked(false);
+        caselle[INDICESEI][INDICEQUATTRO].setPedina(true);
+        caselle[INDICESEI][INDICEQUATTRO].setBlocked(false);
+        caselle[INDICESEI][INDICECINQUE].setPedina(true);
+        caselle[INDICESEI][INDICEQCINQUE].setBlocked(false);
+        caselle[INDICESEI][INDICESEI].setPedina(true);
+        caselle[INDICESEI][INDICESEI].setBlocked(false);
+        assertFalse(mossa.impossibilitadiMovimento(true, tavoliere));
+    }
 }

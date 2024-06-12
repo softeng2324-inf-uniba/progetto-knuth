@@ -265,4 +265,57 @@ class ComandiTest {
         Colore colore = comando.isMyTurn(false);
         assertEquals(Colore.blu, colore, "se turnoRosso è false, allora il turno è del blu");
     }
+
+    //Test della funzione help()
+    @Test
+    @DisplayName("Controlla che l'output di /help sia mostrato per intero e correttamente.")
+    void testOutputHelp () {
+        ByteArrayOutputStream outputDiStampa = new ByteArrayOutputStream();
+        PrintStream outputOrig = System.out;
+        System.setOut(new PrintStream(outputDiStampa));
+        Comandi comandoHelp = new Comandi();
+        comandoHelp.help();
+        System.setOut(outputOrig);
+
+        String expectedOutput = "I comandi a tua disposizione sono i seguenti:\n"
+        + "/gioca: il comando mostra il tavoliere con le pedine in posizione iniziale\n"
+        + "/vuoto: il comando mostra il tavoliere con 49 caselle vuote e righe e colonne numerate.\n"
+        + "/tavoliere: il comando suggerisce /gioca se la partita non e' inziata,\n"
+        + "            in caso contrario mostra la posizione delle pedine sul tavoliere.\n"
+        + "/qualimosse: il comando suggerisce /gioca se la partita non e' inziata mentre se\n"
+        + "\t      il gioco e' iniziato mostra le mosse che puo' svolgere un giocatore evidenziando:\n"
+        + "\t     1. In giallo le caselle raggiungibili con mosse che generano una nuova pedina;\n"
+        + "\t     2. In arancione le caselle raggiungibili con mosse che contengono un salto;\n"
+        + "\t     3. In rosa le caselle raggiungibili in entrambi i modi precedenti.\n"
+        + "/abbandona: il comando permette d'abbandonare il gioco in base\n"
+        + "\t     alla risposta da parte dell'utente.\n"
+        + "\t     Se la conferma e' positiva l'app annuncia che l'avversario e' il vincitore per\n"
+        + "\t     causa abbandono e infine comunica il numero di pedine rimaste dell'avversario;\n"
+        + "\t     Se la conferma e' negativa la partita continua normalmente.\n"
+        + "/esci: il comando permette di uscire e chiudere l'app in base alla risposta del giocatore\n"
+        + "\tSe la conferma e' positiva si chiude l'app;\n"
+        + "\tSe la conferma e' negativa l'app si predispone a ricevere nuovi comandi.\n"
+        + "/mosse: il comando mostra la storia delle mosse effettuate.\n"
+        + "/tempo: il comando mostra il tempo trascorso dall'inzio partita.\n"
+        + "/blocca xn: il comando mostra le caselle non accessibili.Non e' possibile:\n"
+        + "\t     1. bloccare le caselle di partenza;\n"
+        + "\t     2. bloccare le caselle adiacenti a quelle di partenza;\n"
+        + "\t     3. bloccare le caselle a distanza 2 da quelle di partenza.\n";
+        assertEquals(expectedOutput, outputDiStampa.toString());
+     }
+
+    //Test della funzione tempoTrascorso()
+    @Test
+    @DisplayName("Controlla che output di /tempo sia giusto in caso non ci sia nessuna partita in corso.")
+    void testOutputTempo() {
+        ByteArrayOutputStream outputStampa = new ByteArrayOutputStream();
+        PrintStream outOriginal = System.out;
+        System.setOut(new PrintStream(outputStampa));
+        Comandi comandotempoTras = new Comandi();
+        comandotempoTras.tempoTrascorso();
+
+        String expectedOutput = "Non e' possibile visionare il tempo perche' non e' in corso nessuna partita\n";
+        assertEquals(expectedOutput, outputStampa.toString());
+        System.setOut(outOriginal);
+    }
 }
