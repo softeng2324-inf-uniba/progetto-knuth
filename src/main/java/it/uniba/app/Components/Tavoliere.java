@@ -131,6 +131,9 @@ public class Tavoliere {
                 letter++;
             }
         }
+        caselleBloccate = 0;
+        setBlacklist1();
+        setBlacklist2();
     }
 
     /**
