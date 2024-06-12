@@ -39,6 +39,7 @@ class ComandiTest {
 
         private Tavoliere tavoliere;
         private Comandi comando;
+        private Mossa mossa;
         private static final String PARTITAINCORSO = "Una partita e' gia' in corso, impossibile avviarne una nuova";
 
         /**
@@ -48,6 +49,7 @@ class ComandiTest {
         void setUp() {
             tavoliere = new Tavoliere();
             comando = new Comandi();
+            mossa = new Mossa();
         }
 
         @Test
