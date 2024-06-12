@@ -30,7 +30,6 @@ import org.junit.jupiter.api.DisplayName;
 
 import it.uniba.app.Components.Casella;
 import it.uniba.app.Components.Tavoliere;
-import it.uniba.app.Dynamics.Mossa;
 
 /**
  * Classe di test per le funzioni relative alla classe Comandi.
@@ -1116,7 +1115,7 @@ class ComandiTest {
     //Test sulla funzione abbandona
     @Test
     @DisplayName("Controlla che il messaggio di nessuna partita in corso venga stampato correttamente")
-    void testNessunaPartitaInCorso (){
+    void testNessunaPartitaInCorso() {
         Scanner scan = new Scanner(System.in);
         comando.setPartitaInCorso(false);
 
@@ -1126,7 +1125,7 @@ class ComandiTest {
         comando.abbandona(tavoliere, false, scan);
 
         String messaggioAtteso = "Nessuna partita in corso";
-        messaggioAtteso.replace("\r\n", "\n").trim();
+        messaggioAtteso = messaggioAtteso.replace("\r\n", "\n").trim();
         String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8).replace("\r\n", "\n").trim();
 
         assertEquals(messaggioAtteso, messaggioEffettivo,
@@ -1135,7 +1134,7 @@ class ComandiTest {
 
     @Test
     @DisplayName("Controlla che il messaggio di nessuna partita in corso venga stampato correttamente")
-    void testAbbandonaRifiutato (){
+    void testAbbandonaRifiutato() {
             Scanner scan = new Scanner("No\n");
             comando.setPartitaInCorso(true);
 
@@ -1145,7 +1144,7 @@ class ComandiTest {
             comando.abbandona(tavoliere, true, scan);
 
             String messaggioAtteso = "Giocatore rosso, vuoi abbandonare la partita? Ritorno alla partita in corso...";
-            messaggioAtteso.replace("\r\n", "\n").trim();
+            messaggioAtteso = messaggioAtteso.replace("\r\n", "\n").trim();
 
             String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8);
             String[] fraseIntera = messaggioEffettivo.split("\n");
@@ -1154,9 +1153,10 @@ class ComandiTest {
         assertEquals(messaggioAtteso, dividiFrase,
         "le due stringhe devono corrispondere.");
     }
+
     @Test
     @DisplayName("Controllo che il messaggio di nessuna partita in corso venga stampato correttamente")
-    void testAbbandonaAccettato () {
+    void testAbbandonaAccettato() {
         Scanner scan = new Scanner("Si\n");
         comando.setPartitaInCorso(true);
 
@@ -1166,7 +1166,7 @@ class ComandiTest {
         comando.abbandona(tavoliere, true, scan);
 
         String messaggioAtteso = "Giocatore rosso, vuoi abbandonare la partita? Hai abbandonato la partita";
-        messaggioAtteso.replace("\r\n", "\n").trim();
+        messaggioAtteso = messaggioAtteso.replace("\r\n", "\n").trim();
 
         String messaggioEffettivo = contenutoDiStampa.toString(StandardCharsets.UTF_8);
         String[] fraseIntera = messaggioEffettivo.split("\n");
@@ -1178,7 +1178,7 @@ class ComandiTest {
 
     @Test
     @DisplayName("Controlla che le pedine siano contate correttamente")
-    void testConteggioPedine () {
+    void testConteggioPedine() {
         String coloreGiocatore = "rosso";
         comando.gioca(tavoliere);
         int contatore = 0;
@@ -1214,7 +1214,7 @@ class ComandiTest {
     //Test sulla funzione tavoliereAttuale
     @Test
     @DisplayName("Controlla che il tavoliere con le pedine iniziali venga stampato correttamente.")
-    void testTavolierePedineIniziali () {
+    void testTavolierePedineIniziali() {
         comando.gioca(tavoliere);
         ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
         System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
@@ -1253,14 +1253,15 @@ class ComandiTest {
             }
         }
         String messaggioAtteso = stampaLocale.toString();
-        messaggioAtteso.replace("\r\n", "\n").trim();
+        messaggioAtteso = messaggioAtteso.replace("\r\n", "\n").trim();
         comando.tavoliereAttuale(tavoliere);
-        assertEquals(messaggioAtteso, contenutoDiStampa.toString(StandardCharsets.UTF_8));
+        assertEquals(messaggioAtteso, contenutoDiStampa.toString(StandardCharsets.UTF_8)
+        "le stringhe devono coincidere");
     }
 
     @Test
     @DisplayName("Controlla che il tavoliere con alcune pedine casuali venga stampato correttamente.")
-    void testTavolierePedineCasuali () {
+    void testTavolierePedineCasuali() {
         comando.gioca(tavoliere);
         ByteArrayOutputStream contenutoDiStampa = new ByteArrayOutputStream();
         System.setOut(new PrintStream(contenutoDiStampa, true, StandardCharsets.UTF_8));
@@ -1305,7 +1306,7 @@ class ComandiTest {
             }
         }
         String messaggioAtteso = stampaLocale.toString();
-        messaggioAtteso.replace("\r\n", "\n").trim();
+        messaggioAtteso = messaggioAtteso.replace("\r\n", "\n").trim();
         comando.tavoliereAttuale(tavoliere);
         assertEquals(messaggioAtteso, contenutoDiStampa.toString(StandardCharsets.UTF_8),
         "le stringhe devono coincidere");
@@ -1321,6 +1322,7 @@ class ComandiTest {
         tavoliere.getTavoliere()[INDICEZERO][INDICETRE].setPedinapresente(true);
         mossa.spostamento(indiciCaselle, tavoliere, true);
         comando.cattura(tavoliere, true, indiciCaselle);
-        assertEquals("rosso", tavoliere.getTavoliere()[INDICEZERO][INDICETRE].getPedina().getColore());
+        assertEquals("rosso", tavoliere.getTavoliere()[INDICEZERO][INDICETRE].getPedina().getColore(),
+        "le stringhe devono coincidere");
     }
 }
