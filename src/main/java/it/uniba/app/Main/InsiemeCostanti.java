@@ -3,8 +3,8 @@ package it.uniba.app.Main;
  * Classe Utility
  * Classe che contiene le costanti utilizzate dagli oggetti che compongo l'applicazione.
  */
-public final class Costanti {
-    private Costanti() {
+public final class InsiemeCostanti {
+    private InsiemeCostanti() {
     }
     public static final int INDICEMENOUNO = -1;
     public static final int INDICEZERO = 0;

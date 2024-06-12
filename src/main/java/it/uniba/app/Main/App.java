@@ -2,7 +2,7 @@ package it.uniba.app.Main;
 
 import java.util.Scanner;
 
-import it.uniba.app.Dynamics.Comandi;
+import it.uniba.app.Dynamics.ListaComandi;
 import it.uniba.app.UI.InterfacciaUtente;
 
 /**
@@ -26,7 +26,7 @@ public final class App {
         try (scan) {
             InterfacciaUtente u = InterfacciaUtente.getInstance();
             u.messageIntroduction();
-            Comandi primoComando = new Comandi();
+            ListaComandi primoComando = new ListaComandi();
             primoComando.help();
             do {
                 u.executeCommands(scan);

@@ -1,13 +1,13 @@
 package it.uniba.app.Dynamics;
 
-import static it.uniba.app.Main.Costanti.INDICECINQUE;
-import static it.uniba.app.Main.Costanti.INDICEDUE;
-import static it.uniba.app.Main.Costanti.INDICENOVE;
-import static it.uniba.app.Main.Costanti.INDICETRE;
-import static it.uniba.app.Main.Costanti.INDICEQUATTRO;
-import static it.uniba.app.Main.Costanti.INDICESEI;
-import static it.uniba.app.Main.Costanti.INDICEUNO;
-import static it.uniba.app.Main.Costanti.INDICEZERO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICECINQUE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEDUE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICENOVE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICETRE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEQUATTRO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICESEI;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEUNO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEZERO;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -20,7 +20,7 @@ import java.util.Scanner;
  * Classe Control
  * Classe che contiene i comandi invocabili dall'utente, definendo quindi la logica dell'applicazione.
 */
-public class Comandi {
+public class ListaComandi {
     /**
     * Enumerativo per i colori dei due giocatori.
     */

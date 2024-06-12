@@ -2,12 +2,12 @@ package it.uniba.app.Components;
 
 import java.util.Set;
 import java.util.HashSet;
-import static it.uniba.app.Main.Costanti.INDICECINQUE;
-import static it.uniba.app.Main.Costanti.INDICEDUE;
-import static it.uniba.app.Main.Costanti.INDICEQUATTRO;
-import static it.uniba.app.Main.Costanti.INDICESEI;
-import static it.uniba.app.Main.Costanti.INDICEUNO;
-import static it.uniba.app.Main.Costanti.INDICEZERO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICECINQUE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEDUE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEQUATTRO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICESEI;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEUNO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEZERO;
 
 /**
  * Classe entity

@@ -8,17 +8,17 @@ import java.util.Scanner;
 
 import it.uniba.app.Components.Casella;
 import it.uniba.app.Components.Tavoliere;
-import it.uniba.app.Dynamics.Comandi;
+import it.uniba.app.Dynamics.ListaComandi;
 import it.uniba.app.Dynamics.Mossa;
 
-import static it.uniba.app.Main.Costanti.INDICEZERO;
-import static it.uniba.app.Main.Costanti.INDICEUNO;
-import static it.uniba.app.Main.Costanti.INDICEDUE;
-import static it.uniba.app.Main.Costanti.INDICETRE;
-import static it.uniba.app.Main.Costanti.INDICEQUATTRO;
-import static it.uniba.app.Main.Costanti.INDICECINQUE;
-import static it.uniba.app.Main.Costanti.INDICESEI;
-import static it.uniba.app.Main.Costanti.INDICEMENOUNO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEZERO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEUNO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEDUE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICETRE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEQUATTRO;
+import static it.uniba.app.Main.InsiemeCostanti.INDICECINQUE;
+import static it.uniba.app.Main.InsiemeCostanti.INDICESEI;
+import static it.uniba.app.Main.InsiemeCostanti.INDICEMENOUNO;
 
 /**
  * Class boundary
@@ -29,7 +29,7 @@ public final class InterfacciaUtente {
     private final String regComando;
     private final String regFlag;
     private final String regMossa;
-    private final Comandi comando = new Comandi();
+    private final ListaComandi comando = new ListaComandi();
     private Tavoliere tavolierePartita = new Tavoliere();
     private Mossa mossa = new Mossa();
     private boolean turnoRosso = true;
