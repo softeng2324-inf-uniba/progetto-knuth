@@ -83,7 +83,7 @@ class MossaTest {
     @Test
     @DisplayName("Controlla il tavoliere, se esso è vuoto non si può svolgere nessuna mossa.")
     void testMovimento() {
-        boolean turnoRosso = true;
+        turnoRosso = true;
         assertEquals(true, mossa.impossibilitadiMovimento(turnoRosso, tavoliere),
         "La pedina non può muoversi perche' il tavoliere è vuoto.");
     }
@@ -92,14 +92,14 @@ class MossaTest {
     void testBlockedPedina() {
         Tavoliere testTavoliere = new Tavoliere();
         Casella[][] caselle = testTavoliere.getTavoliere();
-    
         caselle[INDICETRE][INDICETRE].setPedina(true);
         caselle[INDICETRE][INDICETRE].setBlocked(true);
         caselle[INDICETRE][INDICEQUATTRO].setPedina(true);
         caselle[INDICETRE][INDICEQUATTRO].setBlocked(true);
         caselle[INDICEQUATTRO][INDICESEI].setPedina(false);
         caselle[INDICEQUATTRO][INDICESEI].setBlocked(true);
-        assertTrue(mossa.impossibilitadiMovimento(true, tavoliere));
+        assertTrue(mossa.impossibilitadiMovimento(true, tavoliere),
+        "La pedina non puo' muoversi.");
     }
     @Test
     @DisplayName("Controlla il caso in cui alcune pedine della riga 3 possono muoversi.")
@@ -118,7 +118,8 @@ class MossaTest {
         caselle[INDICETRE][INDICECINQUE].setBlocked(false);
         caselle[INDICETRE][INDICESEI].setPedina(true);
         caselle[INDICETRE][INDICESEI].setBlocked(false);
-        assertFalse(mossa.impossibilitadiMovimento(true, tavoliere));
+        assertFalse(mossa.impossibilitadiMovimento(true, tavoliere),
+        "Le pedine possono svolgere il loro compito e muoversi.");
     }
     @Test
     @DisplayName("Controlla il caso in cui alcune pedine della riga 1 possono muoversi.")
@@ -137,7 +138,8 @@ class MossaTest {
         caselle[INDICEUNO][INDICECINQUE].setBlocked(false);
         caselle[INDICEUNO][INDICESEI].setPedina(true);
         caselle[INDICEUNO][INDICESEI].setBlocked(false);
-        assertFalse(mossa.impossibilitadiMovimento(true, tavoliere));
+        assertFalse(mossa.impossibilitadiMovimento(true, tavoliere),
+        "Le pedine possono svolgere il loro compito e muoversi.");
     }
     @Test
     @DisplayName("Controlla il caso in cui alcune pedine della riga 6 possono muoversi.")
@@ -145,7 +147,6 @@ class MossaTest {
         Casella[][] caselle = tavoliere.getTavoliere();
         Comandi comando = new Comandi();
         comando.gioca(tavoliere);
-    
         caselle[INDICESEI][INDICEUNO].setPedina(true);
         caselle[INDICESEI][INDICEUNO].setBlocked(false);
         caselle[INDICESEI][INDICEDUE].setPedina(true);
@@ -158,6 +159,7 @@ class MossaTest {
         caselle[INDICESEI][INDICECINQUE].setBlocked(false);
         caselle[INDICESEI][INDICESEI].setPedina(true);
         caselle[INDICESEI][INDICESEI].setBlocked(false);
-        assertFalse(mossa.impossibilitadiMovimento(true, tavoliere));
+        assertFalse(mossa.impossibilitadiMovimento(true, tavoliere),
+        "Le pedine possono svolgere il loro compito e muoversi.");
     }
 }
